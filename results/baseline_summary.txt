@@ -1,0 +1,55 @@
+Test set: patients (G1A), leave-one-patient-out, predictions pooled over 6 folds.
+bal_acc = balanced accuracy (0.5 = chance). CI = 95% bootstrap interval.
+
+=== 1. All models, training variant 'all' ===
+-- CTK  (n=70: 39 correct / 31 incorrect)
+   dtw_1nn        0.68 [0.55-0.78]  F1 0.68  AUC 0.77
+   hist_gboost    0.62 [0.51-0.72]  F1 0.59  AUC 0.64
+   logreg         0.46 [0.34-0.57]  F1 0.46  AUC 0.57
+   majority       0.50 [0.50-0.50]  F1 0.31  AUC 0.50
+   random_forest  0.68 [0.57-0.78]  F1 0.65  AUC 0.70
+-- ELK  (n=50: 12 correct / 38 incorrect)
+   dtw_1nn        0.24 [0.14-0.36]  F1 0.26  AUC 0.17
+   hist_gboost    0.49 [0.41-0.60]  F1 0.47  AUC 0.54
+   logreg         0.46 [0.31-0.62]  F1 0.42  AUC 0.38
+   majority       0.50 [0.50-0.50]  F1 0.43  AUC 0.50
+   random_forest  0.49 [0.46-0.50]  F1 0.43  AUC 0.54
+-- RTK  (n=43: 36 correct / 7 incorrect)
+   dtw_1nn        0.49 [0.32-0.70]  F1 0.48  AUC 0.53
+   hist_gboost    0.61 [0.39-0.83]  F1 0.54  AUC 0.76
+   logreg         0.45 [0.31-0.62]  F1 0.45  AUC 0.62
+   majority       0.50 [0.50-0.50]  F1 0.14  AUC 0.50
+   random_forest  0.45 [0.27-0.66]  F1 0.44  AUC 0.54
+-- ALL  (n=163: 87 correct / 76 incorrect)
+   dtw_1nn        0.55 [0.48-0.63]  F1 0.55  AUC 0.62
+   hist_gboost    0.65 [0.58-0.71]  F1 0.63  AUC 0.73
+   logreg         0.50 [0.43-0.57]  F1 0.50  AUC 0.53
+   majority       0.50 [0.50-0.50]  F1 0.32  AUC 0.50
+   random_forest  0.67 [0.60-0.74]  F1 0.65  AUC 0.74
+
+=== 2. Training-data variants, random forest ===
+-- CTK
+   all            0.68 [0.57-0.78]  F1 0.65  AUC 0.70
+   patients_only  0.74 [0.64-0.85]  F1 0.74  AUC 0.79
+   healthy_only   0.72 [0.64-0.80]  F1 0.67  AUC 0.60
+   g3_only        0.53 [0.50-0.57]  F1 0.36  AUC 0.51
+-- ELK
+   all            0.49 [0.46-0.50]  F1 0.43  AUC 0.54
+   patients_only  0.35 [0.23-0.48]  F1 0.36  AUC 0.29
+   healthy_only   0.49 [0.46-0.50]  F1 0.43  AUC 0.78
+   g3_only        0.50 [0.50-0.50]  F1 0.43  AUC 0.87
+-- RTK
+   all            0.45 [0.27-0.66]  F1 0.44  AUC 0.54
+   patients_only  0.52 [0.41-0.69]  F1 0.52  AUC 0.71
+   healthy_only   0.25 [0.17-0.33]  F1 0.30  AUC 0.41
+   g3_only        0.54 [0.50-0.59]  F1 0.23  AUC 0.73
+-- ALL
+   all            0.67 [0.60-0.74]  F1 0.65  AUC 0.74
+   patients_only  0.65 [0.58-0.72]  F1 0.65  AUC 0.72
+   healthy_only   0.65 [0.59-0.71]  F1 0.62  AUC 0.64
+   g3_only        0.53 [0.51-0.56]  F1 0.38  AUC 0.53
+
+=== 3. Top 8 features per exercise (random forest, variant 'all') ===
+-- CTK: wrist_height_L__p90 (0.047), wrist_height_R__p90 (0.042), wrist_height_L__max (0.036), wrist_height_R__max (0.032), wrist_height_R__mean (0.029), wrist_height_R__std (0.029), shoulder_abd_R__std (0.023), wrist_height_R__range (0.022)
+-- ELK: elbow_distance__min (0.059), trunk_lean_side__min (0.036), shoulder_abd_R__p90 (0.036), shoulder_abd_R__std (0.027), trunk_lean_side__p90 (0.026), trunk_lean_side__max (0.024), shoulder_tilt__range (0.024), elbow_distance__p10 (0.021)
+-- RTK: torso_rotation__min (0.034), wrist_height_L__max (0.032), wrist_height_L__p90 (0.031), hip_height__min (0.025), wrist_height_L__range (0.023), hip_height__range (0.021), nose_height__std (0.021), torso_rotation__range (0.021)

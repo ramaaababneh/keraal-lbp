@@ -1,0 +1,7 @@
+data/raw/
+data/extracted/
+*.npz
+*.mp4
+.venv/
+__pycache__/
+archive/

@@ -1,0 +1,70 @@
+Recordings in manifest: 2621
+
+=== Recordings per group x exercise ===
+  G1A  CTK  84
+  G1A  ELK  84
+  G1A  RTK  82
+  G1B  CTK  583
+  G1B  ELK  486
+  G1B  RTK  562
+  G2A  CTK  24
+  G2A  ELK  8
+  G2A  RTK  19
+  G2B  CTK  58
+  G2B  ELK  46
+  G2B  RTK  45
+  G3   CTK  180
+  G3   ELK  180
+  G3   RTK  180
+
+=== Missing files per group (recordings lacking each column) ===
+  G1A: path_blazepose=0, path_kinect=0, path_openpose=0, path_video=0, path_anno_A=0, path_anno_B=0
+  G1B: path_blazepose=0, path_kinect=0, path_openpose=0, path_video=0
+  G2A: path_blazepose=0, path_kinect=0, path_openpose=0, path_video=0, path_anno_A=0, path_anno_B=0
+  G2B: path_blazepose=0, path_kinect=0, path_openpose=0, path_video=0
+  G3: path_blazepose=0, path_kinect=0, path_openpose=0, path_vicon=0, path_video=0
+
+=== BlazePose frame counts per group (min / median / max) ===
+  G1A: 0 / 354 / 676  (files=250, load errors=0)
+  G1B: 0 / 402 / 871  (files=1631, load errors=0)
+  G2A: 28 / 384 / 870  (files=51, load errors=0)
+  G2B: 0 / 399 / 2673  (files=149, load errors=0)
+  G3: 91 / 212 / 264  (files=540, load errors=0)
+
+=== Annotation tracks and attributes found (count of rows) ===
+  track='Global error'  attribute=''  rows=12
+  track='Global error'  attribute='Evaluation'  rows=242
+  track='Global error'  attribute='bodyPart'  rows=236
+  track='Global error'  attribute='type'  rows=390
+  track='Global evaluation'  attribute='evaluation'  rows=602
+  track='Temporal error'  attribute=''  rows=1
+  track='Temporal error'  attribute='Evaluation'  rows=112
+  track='Temporal error'  attribute='bodyPart'  rows=112
+  track='Temporal error'  attribute='type'  rows=112
+
+=== Distinct values per attribute (first 15) ===
+  Global error / : ''=12
+  Global error / Evaluation: 'SmallError'=139, 'LargeError'=103
+  Global error / bodyPart: 'Spine'=136, 'BothArms'=88, 'RightArm'=8, 'LeftArm'=4
+  Global error / type: 'Error2'=149, 'none'=148, 'Error1'=68, 'Error3'=23, 'Other'=2
+  Global evaluation / evaluation: 'Correct'=308, 'Incorrect'=234, 'Incomplete'=56, 'Motionless'=4
+  Temporal error / : ''=1
+  Temporal error / Evaluation: 'SmallError'=72, 'LargeError'=40
+  Temporal error / bodyPart: 'Spine'=57, 'BothArms'=44, 'RightArm'=6, 'LeftArm'=5
+  Temporal error / type: 'Error2'=59, 'Error1'=30, 'Error3'=19, 'Other'=4
+
+=== Distinct ID parts per group (to work out subject IDs) ===
+  G1A id_part1: 6 distinct -> R1=42, R2=41, R3=41, R4=42, R5=42, R6=42
+  G1A id_part2: 2 distinct -> Brest=124, Roscoff=126
+  G1A id_part3: 106 distinct -> 001=2, 002=3, 003=2, 004=3, 005=1, 006=3, 007=2, 008=3, 009=2, 010=2, 011=3, 012=2, 013=2, 014=3, 015=2, 016=3, 017=3, 018=2, 019=3, 020=3, 022=3, 023=3, 024=3, 025=1, 026=1 ... (+81 more)
+  G1B id_part1: 2 distinct -> Brest=198, Roscoff=1433
+  G1B id_part2: 637 distinct -> 003=1, 005=2, 006=2, 007=3, 008=3, 009=2, 010=2, 011=2, 012=1, 013=2, 014=2, 015=3, 016=4, 017=3, 018=2, 019=2, 020=3, 021=2, 022=4, 023=5, 024=4, 025=2, 026=2, 027=3, 028=5 ... (+612 more)
+  G2A id_part1: 6 distinct -> S1=23, S2=6, S3=8, S4=7, S5=3, S6=4
+  G2A id_part2: 2 distinct -> Brest=8, Roscoff=43
+  G2A id_part3: 40 distinct -> 001=1, 003=1, 005=2, 007=1, 009=1, 010=1, 012=1, 013=1, 015=1, 018=1, 021=3, 025=2, 026=2, 029=1, 030=1, 034=1, 042=1, 043=2, 046=1, 049=1, 050=1, 051=1, 052=1, 059=1, 060=1 ... (+15 more)
+  G2B id_part1: 2 distinct -> Brest=20, Roscoff=129
+  G2B id_part2: 115 distinct -> 000=6, 001=5, 002=5, 003=3, 004=3, 005=2, 006=1, 007=1, 008=1, 009=1, 010=2, 011=1, 012=1, 013=1, 014=1, 015=1, 016=1, 017=2, 018=2, 021=1, 022=1, 023=1, 024=1, 025=1, 026=1 ... (+90 more)
+  G3 id_part1: 9 distinct -> P1T1=60, P1T2=60, P1T3=60, P2T1=60, P2T2=60, P2T3=60, P3T1=60, P3T2=60, P3T3=60
+  G3 id_part2: 1 distinct -> Unknown=540
+  G3 id_part3: 10 distinct -> C=135, E1B1=45, E1B2=45, E1B3=45, E2B1=45, E2B2=45, E2B3=45, E3B1=45, E3B2=45, E3B3=45
+  G3 id_part4: 5 distinct -> 0=108, 1=108, 2=108, 3=108, 4=108

@@ -1,0 +1,21 @@
+Recordings processed: 745  ->  X shape (745, 100, 33, 3)
+
+=== 1. Raw BlazePose x/y value range per group (0..1 means fractions of the image) ===
+  G1A: min 0.089  max 1.807
+  G2A: min 0.184  max 1.086
+  G3: min 0.235  max 0.942
+  joint names not matched to the 33 BlazePose names (file order used instead): none
+
+=== 2. Frame-rate check (median per group) ===
+  group  frames first key  key step  frames/anno_s  (last_key+1)/anno_s  kinect_rows/anno_s
+  G1A       354         1       1.0          15.00                15.04               15.00
+  G2A       384         1       1.0          15.00                15.04               15.00
+  G3        212         1       1.0            nan                  nan                 nan
+  Reading: frames/anno_s near 15 with key step 1 -> skeleton is 15 fps;
+           key step 2 and (last_key+1)/anno_s near 30 -> keys are 30 fps video frame numbers;
+           kinect_rows/anno_s near 30 confirms the annotation times are in seconds.
+
+=== 3. Missing joint values (share of NaN before interpolation) ===
+  G1A: median 0.000%  max 0.000%  recordings over 5%: 0
+  G2A: median 0.000%  max 0.000%  recordings over 5%: 0
+  G3: median 0.000%  max 0.000%  recordings over 5%: 0
