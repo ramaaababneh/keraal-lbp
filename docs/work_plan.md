@@ -2,6 +2,8 @@
 
 One phase per session. At the end of each phase: archive old outputs, commit, report, stop.
 Finding numbers (F1–F12) refer to `docs/audit.md`.
+Order: 0, 1 (done, commit 33c9d01), 4, 2, 3, 5, 6, 7, 8. Phase 4 moved forward because the
+shipped BlazePose files drop frames and may not always follow the patient.
 
 ## Phase 0 — Setup
 - Create `.venv` with `py -3.11 -m venv .venv`; write a pinned `requirements.txt`
@@ -24,11 +26,16 @@ Finding numbers (F1–F12) refer to `docs/audit.md`.
   after the last frame (expect 0); how many recordings the length QC flag now marks;
   per-exercise results next to the old patients_only results.
 
-## Phase 2 — Features (F4, F12)
-- Detect the active side per recording (ELK: raised arm; RTK: rotation direction) and mirror
-  skeletons to one canonical side before computing features.
-- Replace left/right features with active-arm / other-arm features where relevant.
-- Add duration, range-of-motion and velocity features (computed at 15 fps, before resampling).
+## Phase 2 — Executions and features (F4, F12) — run after Phase 4, on our own skeletons
+- Split each recording into its two executions (CTK: two arm openings by wrist height;
+  ELK: lean to one side then the other; RTK: rotation one way then the other). Use smoothed
+  signals and keep the split rule simple; save the split points to a CSV.
+- Check the split: success rate per exercise, plus a figure with split points for 3 recordings
+  per exercise. Recordings where it fails use side-symmetric features instead (logged).
+- Mirror each execution to one canonical side; use active-arm / other-arm features.
+- Compute features per execution, then combine to recording level: worse of the two
+  (relative to a correct movement), mean, and left-right asymmetry.
+- Add duration, range-of-motion and velocity features (at 15 fps, before resampling).
 - Re-run baselines; report per-exercise change, especially ELK.
 
 ## Phase 3 — Honest evaluation (F3, F5, F7, F8, F12)
@@ -38,13 +45,24 @@ Finding numbers (F1–F12) refer to `docs/audit.md`.
 - Run under consensus (main), strict and A-only; score the 61 disputed recordings separately.
 - Output `results/evaluation_summary.md` with clear tables.
 
-## Phase 4 — Own BlazePose extraction (F9, F10)
-- `src/extract_blazepose.py`: pinned MediaPipe Pose (same model and landmark type the demo will
-  use), every G1A video -> `data/extracted/` in the same JSON layout as the shipped files.
-- Compare with shipped skeletons: frame counts per video, per-joint agreement after alignment.
-- Compare torso rotation from BlazePose with Kinect on the same recordings.
-- Recover the 7 broken recordings if extraction works for them.
-- Report the comparison and recommend which skeletons to train on; wait for approval to switch.
+## Phase 4 — Own BlazePose extraction (F9, F10) — next
+- First settle the skeleton_check question: for 6 flagged recordings (4 R4, 1 R5, 1 R6) and
+  2 unflagged ones, draw the shipped BlazePose and the (un-mirrored) OpenPose skeletons on one
+  video frame each; save to `results/figures/skeleton_overlay/`. State which skeleton is on the
+  patient. View the images locally; do not upload them anywhere.
+- `src/extract_blazepose.py`: pinned MediaPipe Pose Landmarker (record the version and model
+  file), run on EVERY video frame, one output frame per video frame (no dropping or
+  renumbering; mark undetected frames as missing). Output `data/extracted/` in the same JSON
+  layout as the shipped files. Use the image (normalised) landmarks and also save visibility.
+- Lock onto the patient: allow several detected poses and keep the one closest to that
+  patient's usual seat position (median over their recordings), with a consistency check
+  between frames. Log recordings where the choice was uncertain.
+- Checks: frames = video frames = 15 x annotated seconds for every recording; share of
+  missing frames; agreement with shipped BlazePose on recordings where it is complete;
+  torso rotation vs Kinect on the same recordings.
+- Recover the 7 broken recordings and the 43 with missing frames.
+- Report and recommend which skeletons to train on; wait for approval before switching
+  the pipeline. Run time on CPU is expected to be long: run it in the background if needed.
 
 ## Phase 5 — Error feedback (F6)
 - CTK: Error1 vs Error3 classifier on recordings labelled incorrect (leave-one-patient-out).

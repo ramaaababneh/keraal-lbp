@@ -2,6 +2,7 @@
 
 Read this file, `docs/audit.md` and `docs/work_plan.md` at the start of every session.
 Work one phase of `docs/work_plan.md` at a time, then stop and report.
+Phase order: 0, 1 (done), 4, 2, 3, 5, 6, 7, 8.
 
 ## Goal
 Assess low back pain rehab exercises from an ordinary camera: BlazePose skeletons -> movement
@@ -18,8 +19,16 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
 ## Data facts (verified in the audit)
 - BlazePose JSON: `{"positions": {"1.0": {"Nose": [x, y, z], ...}}}`, 33 joints, x/y = image
   fractions, z = relative depth, no visibility score. Video size 480x360.
-- Skeleton frame rate is **15 fps** (frames / annotated seconds = 15.0). Do not use 30.
-- .mp4 container reports 10 fps and frame counts can differ from the skeleton: do not trust it.
+- Recordings are **15 fps**. Video, Kinect and OpenPose all have 15 x annotated seconds frames.
+  Do not use 30. The .mp4 container *label* says 10 fps and is wrong; the video frame count is right.
+- Shipped BlazePose files are unreliable: frames were dropped and the rest renumbered
+  (61 recordings lack more than 2 s; 43 of the 163 included; 41 of those from Roscoff, 33 correct),
+  so their timing cannot be trusted. Our own extraction (Phase 4) replaces them.
+- In 32 recordings the shipped BlazePose and OpenPose skeletons are in different places
+  (`results/skeleton_check.csv`, mostly R4). Which one is on the patient is NOT settled: a spot check
+  of CTK-R4-007 found BlazePose at R4's usual position and size, and OpenPose on a smaller, higher
+  figure (possibly someone else). Verify on video frames before concluding.
+- The shipped OpenPose files are mirrored left-right relative to BlazePose.
 - Annotations: `.anvil` files, UTF-16 XML, annotatorA / annotatorB. Tracks: "Global evaluation"
   (Correct | Incorrect | Incomplete | Motionless), "Global error" (type Error1/2/3/Other,
   severity, bodyPart), "Temporal error" (start/end in seconds). Ignore the stray `.anvil` file.
@@ -27,7 +36,9 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   bent to 90°. ELK E1 non-raised arm not along body, E2 does not lean sideways, E3 lifts buttocks.
   RTK E1 arms not raised to horizontal, E2 does not rotate torso enough, E3 lifts buttocks.
 - 7 recordings have broken shipped skeleton files (1–51 frames); excluded until re-extracted.
-- Patients do ELK and RTK on both sides: features must be side-invariant.
+  Keep the 60-frame minimum until then (a 51-frame file must not slip back in under 15 fps).
+- **Each recording contains two executions**: CTK two arm openings; ELK and RTK one side, then
+  the other. The physician label covers the whole recording (both executions).
 
 ## Working decisions (provisional until the supervisor answers; record any change here)
 - Labels: main rule = consensus (both physicians agree). Also report strict (incorrect if either
@@ -38,9 +49,13 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   repeat the full movement" using range-of-motion and duration checks.
 - Error feedback: CTK Error1-vs-Error3 classifier + rule checks; ELK incorrect = Error2;
   RTK rule checks. Rule thresholds are learned from training folds only.
-- Skeletons: extract our own with a pinned MediaPipe version, compare with the shipped ones,
-  and train on our own if they agree (the demo must use the same extractor and landmark type).
-- Repetitions: assume one exercise execution per recording until Phase 1 checks it.
+- Skeletons: Phase 4 runs before Phase 2. Extract our own from every video frame with a pinned
+  MediaPipe version, locked onto the patient. Train on our own skeletons once checked
+  (the demo must use the same extractor and landmark type).
+- Executions: split each recording into its two executions, mirror each to one canonical side,
+  compute features per execution, then combine them into recording-level features
+  (e.g. worse of the two, mean, asymmetry) because labels are per recording.
+  If splitting fails for a recording, fall back to side-symmetric features and log it.
 - Demo: recorded-video input first; camera input is a command-line option for later.
 - Report/presentation: use skeleton drawings, not patient video frames, unless the licence allows.
 

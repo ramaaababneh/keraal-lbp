@@ -5,3 +5,4 @@ data/extracted/
 .venv/
 __pycache__/
 archive/
+models/mediapipe/

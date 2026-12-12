@@ -36,5 +36,12 @@ SEED = 0
 # ---------------------------------------------------------------- paths
 RAW = Path("data/raw")
 PROCESSED = Path("data/processed")
+EXTRACTED = Path("data/extracted")      # our own BlazePose skeletons (Phase 4)
 RESULTS = Path("results")
 FIGURES = RESULTS / "figures"
+
+# ---------------------------------------------------------------- pose model (extraction AND demo)
+POSE_MODEL = Path("models/mediapipe/pose_landmarker_full.task")
+POSE_MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
+                  "pose_landmarker_full/float16/1/pose_landmarker_full.task")
+POSE_MODEL_SHA256 = "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1"
