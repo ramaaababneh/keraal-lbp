@@ -6,3 +6,4 @@ data/extracted/
 __pycache__/
 archive/
 models/mediapipe/
+results/figures/skeleton_overlay/

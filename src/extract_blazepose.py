@@ -19,6 +19,14 @@ Two steps, both resumable:
              of the people found near it (other people are visible in some videos).
   2. extract track one person in a square crop around the seat, on every video frame. If
              frames are missing, other crops (and playing the video backwards) fill them.
+             Only the patient is ever tracked or saved.
+
+DRAWN SKELETON: the dataset's videos have an orange skeleton drawn on the patient. It is painted
+over in memory before MediaPipe sees the frame, because other videos (the demo) do not have it.
+
+LEFT/RIGHT: with blurred faces BlazePose cannot always tell front from back, and swaps all left
+and right joints in some frames. Patients sit facing the camera, so their left side must be on
+the right of the image; frames where it is not are swapped back (swapped_share in the meta file).
 
 Output in data/extracted/ (never in data/raw):
   blazepose/<same name as shipped>.json  {"positions": {"1.0": {"Nose": [x, y, z], ...}, ...}}
@@ -49,17 +57,39 @@ from preprocess_skeletons import JOINTS
 
 # Changing anything here makes finished videos count as not done.
 SETTINGS = {
-    "version": 1,                  # raise this when the extraction code changes its results
+    "version": 3,                  # raise this when the extraction code changes its results
     "scout_frames": 16,
-    "confidence": 0.3,
-    # (crop side as a fraction of image width, play backwards), tried in this order
-    "attempts": [[0.60, 0], [0.50, 0], [0.75, 0], [0.55, 0], [0.68, 0], [0.60, 1], [0.50, 1]],
+    "scout_confidence": 0.3,
+    # [crop side (share of image width), share of the crop above the shoulders, confidence,
+    #  play backwards], tried in this order until enough frames are found
+    "attempts": [[0.60, 0.35, 0.5, 0], [0.60, 0.50, 0.3, 0], [0.75, 0.35, 0.5, 0], [0.50, 0.35, 0.3, 0],
+                 [0.60, 0.35, 0.3, 1], [0.50, 0.50, 0.3, 1], [0.75, 0.50, 0.3, 1]],
     "enough": 0.99,                # stop trying once this share of frames is found
     "max_dx": 0.12, "max_dy": 0.15,  # shoulder centre may be this far from the seat
     "seat_radius": 0.15,           # recording seat vs the patient's usual seat
 }
 MAX_JUMP = 0.06                    # shoulder-centre move between two frames that is suspicious
-L_SH, R_SH = 11, 12
+L_SH, R_SH, L_HIP, R_HIP = 11, 12, 23, 24
+
+
+def _other_side(name: str) -> str:
+    for a, b in (("Left", "Right"), ("Right", "Left"), ("left", "right"), ("right", "left")):
+        if a in name:
+            return name.replace(a, b)
+    return name
+
+
+SWAP_SIDES = [JOINTS.index(_other_side(j)) for j in JOINTS]  # pose[:, SWAP_SIDES] swaps left and right
+
+
+def fix_sides(pose: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Undo left/right swaps for somebody facing the camera. pose is (T, 33, >=1) in the orientation
+    of the video. Returns the corrected copy and which frames were swapped."""
+    gap = (pose[:, L_SH, 0] - pose[:, R_SH, 0]) + (pose[:, L_HIP, 0] - pose[:, R_HIP, 0])
+    swapped = gap < 0  # False for missing frames
+    out = pose.copy()
+    out[swapped] = pose[swapped][:, SWAP_SIDES]
+    return out, swapped
 
 
 # ------------------------------------------------------------------ files
@@ -108,14 +138,14 @@ def is_done(key: str, seat: list) -> bool:
 
 
 # ------------------------------------------------------------------ video and pose
-def read_video(path: str) -> list:
+def read_video(path: str, clean: bool = False) -> list:
     cap = cv2.VideoCapture(path)
     frames = []
     while True:
         ok, frame = cap.read()
         if not ok:
             break
-        frames.append(frame)
+        frames.append(remove_drawn_skeleton(frame) if clean else frame)
     expected = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     cap.release()
     if not frames or len(frames) != expected:
@@ -123,8 +153,17 @@ def read_video(path: str) -> list:
     return frames
 
 
-def landmarker(mode, num_poses: int):
-    c = SETTINGS["confidence"]
+def remove_drawn_skeleton(frame: np.ndarray) -> np.ndarray:
+    """Paint over the thin orange skeleton that is drawn into the dataset's videos (a copy; the
+    video file is not changed). The demo's videos have no such lines, so the model must not see them."""
+    b, g, r = (frame[..., i].astype(int) for i in range(3))
+    orange = ((b < 95) & (g > 78) & (g < 145) & (r > 165) & (r - g > 70)).astype(np.uint8)
+    thick = cv2.morphologyEx(orange, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))  # background, not lines
+    lines = orange & ~cv2.dilate(thick, np.ones((5, 5), np.uint8)) & 1
+    return cv2.inpaint(frame, cv2.dilate(lines, np.ones((5, 5), np.uint8)), 3, cv2.INPAINT_TELEA)
+
+
+def landmarker(mode, num_poses: int, c: float):
     return vision.PoseLandmarker.create_from_options(vision.PoseLandmarkerOptions(
         base_options=BaseOptions(model_asset_path=str(POSE_MODEL)), running_mode=mode, num_poses=num_poses,
         min_pose_detection_confidence=c, min_pose_presence_confidence=c, min_tracking_confidence=c))
@@ -144,19 +183,19 @@ def to_full_image(landmarks, box, w: int, h: int) -> np.ndarray:
                      for p in landmarks])
 
 
-def crop_box(seat, side_share: float, w: int, h: int):
+def crop_box(seat, side_share: float, above: float, w: int, h: int):
     side = min(int(side_share * w), h)
     x0 = int(np.clip(seat[0] * w - side / 2, 0, w - side))
-    y0 = int(np.clip(seat[1] * h - side * 0.35, 0, h - side))
+    y0 = int(np.clip(seat[1] * h - side * above, 0, h - side))
     return x0, y0, side
 
 
 # ------------------------------------------------------------------ step 1: scout
 def scout(key: str, video: str) -> None:
-    frames = read_video(video)
+    frames = read_video(video, clean=True)
     h, w = frames[0].shape[:2]
     people = []
-    with landmarker(vision.RunningMode.IMAGE, 3) as lm:
+    with landmarker(vision.RunningMode.IMAGE, 3, SETTINGS["scout_confidence"]) as lm:
         for i in np.linspace(0, len(frames) - 1, SETTINGS["scout_frames"]).astype(int):
             for x0 in (0, (w - h) // 2, w - h):  # left, middle and right square of the image
                 box = (x0, 0, h)
@@ -182,13 +221,13 @@ def find_seats(man: pd.DataFrame) -> dict:
 
 
 # ------------------------------------------------------------------ step 2: extract
-def track(frames: list, seat, side_share: float, backwards: bool) -> np.ndarray:
+def track(frames: list, seat, side_share: float, above: float, confidence: float, backwards: bool) -> np.ndarray:
     """(T, 33, 4); NaN where nobody is found or the person found is not in the patient's seat."""
     h, w = frames[0].shape[:2]
-    box = crop_box(seat, side_share, w, h)
+    box = crop_box(seat, side_share, above, w, h)
     out = np.full((len(frames), len(JOINTS), 4), np.nan)
     order = range(len(frames))[::-1] if backwards else range(len(frames))
-    with landmarker(vision.RunningMode.VIDEO, 1) as lm:
+    with landmarker(vision.RunningMode.VIDEO, 1, confidence) as lm:
         for n, t in enumerate(order):
             poses = lm.detect_for_video(crop_image(frames[t], box), int(n * 1000 / FPS)).pose_landmarks
             if poses:
@@ -201,10 +240,10 @@ def track(frames: list, seat, side_share: float, backwards: bool) -> np.ndarray:
 
 def extract(key: str, video: str, seat: list, scout_hits: int) -> dict:
     start = time.time()
-    frames = read_video(video)
+    frames = read_video(video, clean=True)
     tries = []
-    for side, backwards in SETTINGS["attempts"]:
-        tries.append(track(frames, seat, side, bool(backwards)))
+    for side, above, confidence, backwards in SETTINGS["attempts"]:
+        tries.append(track(frames, seat, side, above, confidence, bool(backwards)))
         got = [~np.isnan(a[:, 0, 0]) for a in tries]
         if np.any(got, axis=0).mean() >= SETTINGS["enough"]:
             break
@@ -213,6 +252,7 @@ def extract(key: str, video: str, seat: list, scout_hits: int) -> dict:
     for i in order[1:]:
         fill = np.isnan(pose[:, 0, 0]) & got[i]
         pose[fill] = tries[i][fill]
+    pose, swapped = fix_sides(pose)
 
     ok = ~np.isnan(pose[:, 0, 0])
     centre = pose[:, [L_SH, R_SH], :2].mean(axis=1)
@@ -235,7 +275,8 @@ def extract(key: str, video: str, seat: list, scout_hits: int) -> dict:
                                  for t, n in enumerate(names)})
     meta = {"key": key, "n_frames": len(frames), "found_share": round(float(ok.mean()), 4),
             "best_attempt_share": round(float(got[order[0]].mean()), 4), "attempts": len(tries),
-            "jumps": jumps, "scout_hits": scout_hits, "warnings": warnings,
+            "jumps": jumps, "swapped_share": round(float(swapped.sum() / max(ok.sum(), 1)), 4),
+            "scout_hits": scout_hits, "warnings": warnings,
             "seconds": round(time.time() - start, 1), "skeleton_bytes": f["skeleton"].stat().st_size,
             "signature": signature(seat=seat)}
     write_json(f["meta"], meta)
