@@ -2,17 +2,19 @@
 Step 3 - Clean labels, annotator agreement, subject IDs and data-quality checks.
 
 Usage:
-    python build_labels.py "data/processed"
+    python src/build_labels.py
 
 Reads manifest.csv and annotations_long.csv (from Step 2) and the BlazePose
 files they point to. Never changes raw data. Writes into the same folder:
 
-  labels.csv            one row per labelled recording (G1A, G2A, G3):
-                        subject, both annotators' labels, agreement flags,
-                        G3 label code, BlazePose quality figures
-  temporal_errors.csv   one row per time-stamped error (G1A, G2A)
+  labels.csv            one row per labelled recording: subject, both annotators'
+                        labels, agreement flags, BlazePose quality figures
+                        (bp_missing_frames = annotated seconds x FPS - skeleton frames)
+  temporal_errors.csv   one row per time-stamped error. start_frame / end_frame count
+                        from the start of the VIDEO at config.FPS; they only match the
+                        shipped skeleton's frame numbers where bp_missing_frames is ~0
   labels_summary.txt    label counts, annotator agreement (Cohen's kappa),
-                        subjects, G3 codes, data-quality flags
+                        subjects, data-quality flags
 
 Label names come from the official template annotate_videos/keraalSpec.xml:
   track "Global evaluation" : evaluation = Correct | Incorrect | Incomplete | Motionless
@@ -23,16 +25,15 @@ Label names come from the official template annotate_videos/keraalSpec.xml:
 """
 import json
 import re
-import sys
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-FPS = 30
+from config import FPS, GROUPS, MAX_LENGTH_DIFF_S, MIN_SKELETON_S, PROCESSED
 
-EXERCISES = {  # code -> (English name, meaning of Error1/2/3) from LabellisationDesVideos_fr.pdf
+EXERCISE_INFO = {  # code -> (English name, meaning of Error1/2/3) from LabellisationDesVideos_fr.pdf
     "CTK": ("Hiding face (breathing)", {
         "Error1": "Arm(s) not raised enough",
         "Error2": "Arms not opened wide enough during inhalation",
@@ -117,35 +118,12 @@ def main(proc: Path) -> None:
     ann["track_n"] = ann["track"].map(norm)
     ann["attr_n"] = ann["attribute"].map(norm)
 
-    lab = man[man["group"].isin(["G1A", "G2A", "G3"])].copy()
+    lab = man[man["group"].isin(GROUPS)].copy()
 
     # --- subject IDs (readme: GroupId-Modality-ExerciseName-SubjectId-RecordingId)
-    def subject(row):
-        if row["group"] in ("G1A", "G2A"):
-            sid = row["id_part1"]
-            # prefix with group: S1 in G1A (patient) and S1 in G2A (healthy) are different people
-            return pd.Series({"subject_id": sid, "subject_key": f"{row['group']}-{sid}", "trial": ""})
-        m = re.match(r"P(\d+)T(\d+)", row["id_part1"])  # G3: ParticipantIdTrialId
-        if m:
-            return pd.Series({"subject_id": f"P{m.group(1)}", "subject_key": f"G3-P{m.group(1)}",
-                              "trial": m.group(2)})
-        return pd.Series({"subject_id": "", "subject_key": "", "trial": ""})
-
-    lab = pd.concat([lab, lab.apply(subject, axis=1)], axis=1)
-    lab["exercise_name"] = lab["exercise"].map(lambda e: EXERCISES.get(e, ("?", {}))[0])
-
-    # --- G3 label code: second-to-last part of the name (e.g. C, E1B1); last part = recording id
-    def g3_code(row):
-        if row["group"] != "G3":
-            return pd.Series({"g3_code": "", "g3_error_type": "", "g3_b_code": ""})
-        parts = row["key"].split("-")
-        code = parts[-2] if len(parts) >= 2 else ""
-        m = re.fullmatch(r"E(\d+)B(\d+)", code)
-        return pd.Series({"g3_code": code,
-                          "g3_error_type": f"Error{m.group(1)}" if m else ("none" if code == "C" else "?"),
-                          "g3_b_code": m.group(2) if m else ""})
-
-    lab = pd.concat([lab, lab.apply(g3_code, axis=1)], axis=1)
+    lab["subject_id"] = lab["id_part1"]
+    lab["subject_key"] = lab["group"] + "-" + lab["subject_id"]
+    lab["exercise_name"] = lab["exercise"].map(lambda e: EXERCISE_INFO.get(e, ("?", {}))[0])
 
     # --- global labels per annotator
     for a in ("A", "B"):
@@ -160,20 +138,15 @@ def main(proc: Path) -> None:
             lambda k: int(grouped[k][grouped[k]["track_n"] == "temporal error"]["el_index"].nunique())
             if k in grouped else 0)
 
-    # correct/incorrect: annotators for G1A/G2A, file name for G3
     for a in ("A", "B"):
-        lab[f"is_correct_{a}"] = np.where(lab["group"] == "G3", "",
-                                          (lab[f"eval_{a}"] == "Correct").map({True: "1", False: "0"}))
-    lab["g3_is_correct"] = np.where(lab["group"] == "G3", (lab["g3_code"] == "C").map({True: "1", False: "0"}), "")
+        lab[f"is_correct_{a}"] = (lab[f"eval_{a}"] == "Correct").map({True: "1", False: "0"})
     for col in ("eval", "type", "severity", "bodypart"):
-        lab[f"{col}_agree"] = np.where(lab["group"] == "G3", "",
-                                       (lab[f"{col}_A"] == lab[f"{col}_B"]).map({True: "1", False: "0"}))
+        lab[f"{col}_agree"] = (lab[f"{col}_A"] == lab[f"{col}_B"]).map({True: "1", False: "0"})
 
     # meaning of the error type in plain English (handy for the demo's feedback text)
     def meaning(row, col):
-        return EXERCISES.get(row["exercise"], ("", {}))[1].get(row[col], "")
+        return EXERCISE_INFO.get(row["exercise"], ("", {}))[1].get(row[col], "")
     lab["type_A_meaning"] = lab.apply(lambda r: meaning(r, "type_A"), axis=1)
-    lab["g3_error_meaning"] = lab.apply(lambda r: meaning(r, "g3_error_type"), axis=1)
 
     # --- BlazePose quality
     q = lab["path_blazepose"].map(blazepose_quality).apply(pd.Series)
@@ -184,6 +157,7 @@ def main(proc: Path) -> None:
     glob = ann[ann["track_n"] == "global evaluation"].copy()
     glob["end_f"] = pd.to_numeric(glob["end"], errors="coerce")
     lab["anno_end_s"] = lab["key"].map(glob.groupby("key")["end_f"].max()).round(2)
+    lab["bp_missing_frames"] = (lab["anno_end_s"] * FPS - lab["bp_n_frames"]).round().clip(lower=0).astype(int)
 
     # --- temporal errors table
     te = ann[ann["track_n"] == "temporal error"]
@@ -196,7 +170,7 @@ def main(proc: Path) -> None:
                       "end_frame": int(round(end * FPS)) if pd.notna(end) else "",
                       "type": attrs.get("type", ""), "severity": attrs.get("evaluation", ""),
                       "bodypart": attrs.get("bodypart", "")})
-    temporal = pd.DataFrame(trows)
+    temporal = pd.DataFrame(trows).merge(lab[["key", "bp_n_frames", "bp_missing_frames"]], on="key", how="left")
 
     # --- quality flags
     med = lab.groupby("group")["bp_n_frames"].transform("median")
@@ -205,48 +179,44 @@ def main(proc: Path) -> None:
         f = []
         if r["bp_n_frames"] == 0:
             f.append("zero_frames")
-        elif r["bp_n_frames"] < 2 * FPS:
-            f.append("under_2s")
+        elif r["bp_n_frames"] < MIN_SKELETON_S * FPS:
+            f.append("broken_skeleton")
         if r["bp_n_frames"] > 3 * med[_]:
             f.append("over_3x_group_median")
         if r["bp_n_frames"] and r["bp_frames_33_joints"] < 0.9 * r["bp_n_frames"]:
             f.append("joints_missing_over_10pct")
         if r["bp_max_frame_gap"] not in ("", None) and r["bp_max_frame_gap"] > 5:
             f.append("frame_gap_over_5")
-        if pd.notna(r["anno_end_s"]) and r["bp_n_frames"] and abs(r["anno_end_s"] - r["bp_duration_s"]) > 2:
-            f.append("anno_vs_skeleton_length_diff_over_2s")
-        if r["group"] != "G3" and (not r["eval_A"] or not r["eval_B"]):
+        if pd.notna(r["anno_end_s"]) and r["bp_n_frames"] and abs(r["anno_end_s"] - r["bp_duration_s"]) > MAX_LENGTH_DIFF_S:
+            f.append("length_mismatch")
+        if not r["eval_A"] or not r["eval_B"]:
             f.append("missing_global_eval")
         if "|" in (r["eval_A"] + r["eval_B"]):
             f.append("several_global_evals")
         flags.append(";".join(f))
     lab["qc_flags"] = flags
 
-    keep = ["key", "group", "exercise", "exercise_name", "subject_id", "subject_key", "trial",
+    keep = ["key", "group", "exercise", "exercise_name", "subject_id", "subject_key",
             "eval_A", "eval_B", "eval_agree", "is_correct_A", "is_correct_B",
             "type_A", "type_B", "type_agree", "type_A_meaning",
             "severity_A", "severity_B", "severity_agree", "bodypart_A", "bodypart_B", "bodypart_agree",
             "n_temporal_A", "n_temporal_B",
-            "g3_code", "g3_is_correct", "g3_error_type", "g3_b_code", "g3_error_meaning",
             "bp_n_frames", "bp_frames_33_joints", "bp_max_frame_gap", "bp_duration_s", "anno_end_s",
+            "bp_missing_frames",
             "bp_top_level", "bp_file_kb", "qc_flags", "path_blazepose", "path_kinect"]
     lab[keep].to_csv(proc / "labels.csv", index=False)
     temporal.to_csv(proc / "temporal_errors.csv", index=False)
 
     # ---------------------------------------------------------------- summary
     L = []
-    ann_lab = lab[lab["group"].isin(["G1A", "G2A"])]
-    g3 = lab[lab["group"] == "G3"]
-
     L += ["=== 1. Global evaluation per group x exercise (annotator A | B) ==="]
     for a in ("A", "B"):
-        t = pd.crosstab([ann_lab["group"], ann_lab["exercise"]], ann_lab[f"eval_{a}"])
+        t = pd.crosstab([lab["group"], lab["exercise"]], lab[f"eval_{a}"])
         L += [f"-- annotator {a}", t.to_string(), ""]
 
     L += ["=== 2. Annotator agreement (A vs B) ==="]
     L.append(f"{'group':6}{'label':38}{'n':>5}{'agree%':>9}{'kappa':>8}")
-    for g, d in [("G1A", ann_lab[ann_lab.group == "G1A"]), ("G2A", ann_lab[ann_lab.group == "G2A"]),
-                 ("both", ann_lab)]:
+    for g, d in lab.groupby("group"):
         both_inc = d[(d.eval_A == "Incorrect") & (d.eval_B == "Incorrect")]
         tests = [("global evaluation (4 classes)", d.eval_A, d.eval_B),
                  ("correct vs not (binary)", d.is_correct_A, d.is_correct_B),
@@ -260,12 +230,12 @@ def main(proc: Path) -> None:
     L += ["  (kappa: <0.4 weak, 0.4-0.6 moderate, 0.6-0.8 substantial, >0.8 almost perfect)", ""]
 
     L += ["=== 3. Disagreements on global evaluation (A -> B) ==="]
-    dis = ann_lab[ann_lab.eval_A != ann_lab.eval_B]
+    dis = lab[lab.eval_A != lab.eval_B]
     L += [f"  {k[0]} -> {k[1]}: {n}" for k, n in Counter(zip(dis.eval_A, dis.eval_B)).most_common()] or ["  none"]
     L += [""]
 
     L += ["=== 4. Error types / body parts among Incorrect (annotator A) ==="]
-    inc = ann_lab[ann_lab.eval_A == "Incorrect"]
+    inc = lab[lab.eval_A == "Incorrect"]
     if len(inc):
         L += [pd.crosstab(inc["exercise"], inc["type_A"]).to_string(), "",
               pd.crosstab(inc["exercise"], inc["bodypart_A"]).to_string(), "",
@@ -274,20 +244,15 @@ def main(proc: Path) -> None:
               f"(A={int((temporal.annotator == 'A').sum()) if len(temporal) else 0}, "
               f"B={int((temporal.annotator == 'B').sum()) if len(temporal) else 0})", ""]
 
-    L += ["=== 5. G3 label codes per exercise (from file names) ==="]
-    if len(g3):
-        L += [pd.crosstab(g3["exercise"], g3["g3_code"]).to_string(),
-              "  Assumption to confirm: C = correct, E<n> = Error<n>; meaning of B<n> is not documented.", ""]
-
-    L += ["=== 6. Subjects (recordings per subject) ==="]
-    for g in ("G1A", "G2A", "G3"):
+    L += ["=== 5. Subjects (recordings per subject) ==="]
+    for g in GROUPS:
         d = lab[lab.group == g]
         c = d["subject_key"].value_counts().sort_index()
         L.append(f"  {g}: {len(c)} subjects -> " + ", ".join(f"{k.split('-', 1)[1]}={v}" for k, v in c.items()))
-    unknown = lab[lab["subject_key"] == ""]
+    unknown = lab[lab["subject_id"] == ""]
     L += [f"  recordings with no subject ID: {len(unknown)}", ""]
 
-    L += ["=== 7. Data-quality flags ==="]
+    L += ["=== 6. Data-quality flags ==="]
     fc = Counter(f for s in lab["qc_flags"] for f in s.split(";") if f)
     L += [f"  {f}: {n}" for f, n in fc.most_common()] or ["  none"]
     zero = lab[lab["bp_n_frames"] == 0]
@@ -305,6 +270,4 @@ def main(proc: Path) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit('Usage: python build_labels.py "data/processed"')
-    main(Path(sys.argv[1]))
+    main(PROCESSED)

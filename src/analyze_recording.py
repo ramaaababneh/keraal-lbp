@@ -3,9 +3,11 @@ import json
 import xml.etree.ElementTree as ET
 import matplotlib.pyplot as plt
 
+from config import GROUP_FOLDERS, RAW
+
 # File paths
-skeleton_path = "data/raw/group1A/blazepose/G1A-BP-CTK-R1-Brest-022.json"
-annotation_path = "data/raw/group1A/annotatorA/G1A-CTK-R1-Brest-022.anvil"
+skeleton_path = RAW / GROUP_FOLDERS["G1A"] / "blazepose/G1A-BP-CTK-R1-Brest-022.json"
+annotation_path = RAW / GROUP_FOLDERS["G1A"] / "annotatorA/G1A-CTK-R1-Brest-022.anvil"
 
 # Load BlazePose skeleton
 with open(skeleton_path, "r", encoding="utf-8") as file:

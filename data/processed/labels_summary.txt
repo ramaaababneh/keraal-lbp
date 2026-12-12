@@ -5,9 +5,6 @@ group exercise
 G1A   CTK            45           0         39           0
       ELK            32          10         41           1
       RTK            58          17          7           0
-G2A   CTK            16           3          5           0
-      ELK             4           1          2           1
-      RTK            15           0          4           0
 
 -- annotator B
 eval_B          Correct  Incomplete  Incorrect  Motionless
@@ -15,9 +12,6 @@ group exercise
 G1A   CTK            45           1         38           0
       ELK            13          11         59           1
       RTK            43          10         29           0
-G2A   CTK            18           2          4           0
-      ELK             4           1          2           1
-      RTK            15           0          4           0
 
 === 2. Annotator agreement (A vs B) ===
 group label                                     n   agree%   kappa
@@ -26,64 +20,44 @@ G1A   correct vs not (binary)                 250    76.8%    0.54
 G1A   error type (both said Incorrect)         79    88.6%    0.79
 G1A   severity (both said Incorrect)           79    69.6%    0.41
 G1A   body part (both said Incorrect)          79    84.8%    0.72
-G2A   global evaluation (4 classes)            51    92.2%    0.83
-G2A   correct vs not (binary)                  51    92.2%    0.81
-G2A   error type (both said Incorrect)          9    88.9%    0.62
-G2A   severity (both said Incorrect)            9    88.9%    0.77
-G2A   body part (both said Incorrect)           9    88.9%    0.76
-both  global evaluation (4 classes)           301    78.4%    0.63
-both  correct vs not (binary)                 301    79.4%    0.59
-both  error type (both said Incorrect)         88    88.6%    0.80
-both  severity (both said Incorrect)           88    71.6%    0.45
-both  body part (both said Incorrect)          88    85.2%    0.74
   (kappa: <0.4 weak, 0.4-0.6 moderate, 0.6-0.8 substantial, >0.8 almost perfect)
 
 === 3. Disagreements on global evaluation (A -> B) ===
-  Correct -> Incorrect: 46
-  Incorrect -> Correct: 9
-  Incomplete -> Correct: 6
+  Correct -> Incorrect: 45
+  Incorrect -> Correct: 7
+  Incomplete -> Correct: 5
   Incomplete -> Incorrect: 2
   Incorrect -> Incomplete: 1
   Correct -> Incomplete: 1
 
 === 4. Error types / body parts among Incorrect (annotator A) ===
-type_A    Error1  Error2  Error3  Other
-exercise                               
-CTK           26       1      17      0
-ELK            0      43       0      0
-RTK            4       6       0      1
+type_A    Error1  Error2  Error3
+exercise                        
+CTK           21       1      17
+ELK            0      41       0
+RTK            1       6       0
 
 bodypart_A  BothArms  LeftArm  LeftArm|RightArm  RightArm  Spine
 exercise                                                        
-CTK               39        3                 1         1      0
-ELK                0        0                 0         1     42
-RTK                4        0                 0         1      6
+CTK               34        3                 1         1      0
+ELK                0        0                 0         1     40
+RTK                1        0                 0         0      6
 
 severity_A  LargeError  SmallError
 exercise                          
-CTK                  8          36
-ELK                 22          21
-RTK                  5           6
+CTK                  5          34
+ELK                 22          19
+RTK                  2           5
 
-Temporal error rows: 113 (A=98, B=15)
+Temporal error rows: 101 (A=87, B=14)
 
-=== 5. G3 label codes per exercise (from file names) ===
-g3_code    C  E1B1  E1B2  E1B3  E2B1  E2B2  E2B3  E3B1  E3B2  E3B3
-exercise                                                          
-CTK       45    15    15    15    15    15    15    15    15    15
-ELK       45    15    15    15    15    15    15    15    15    15
-RTK       45    15    15    15    15    15    15    15    15    15
-  Assumption to confirm: C = correct, E<n> = Error<n>; meaning of B<n> is not documented.
-
-=== 6. Subjects (recordings per subject) ===
+=== 5. Subjects (recordings per subject) ===
   G1A: 6 subjects -> R1=42, R2=41, R3=41, R4=42, R5=42, R6=42
-  G2A: 6 subjects -> S1=23, S2=6, S3=8, S4=7, S5=3, S6=4
-  G3: 3 subjects -> P1=180, P2=180, P3=180
   recordings with no subject ID: 0
 
-=== 7. Data-quality flags ===
-  anno_vs_skeleton_length_diff_over_2s: 301
-  under_2s: 8
+=== 6. Data-quality flags ===
+  length_mismatch: 61
+  broken_skeleton: 7
   joints_missing_over_10pct: 3
 
-  Overall BlazePose JSON structure seen: wrapped in 'positions'=838, dict=3
+  Overall BlazePose JSON structure seen: wrapped in 'positions'=247, dict=3

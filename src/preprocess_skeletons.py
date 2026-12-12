@@ -2,7 +2,7 @@
 Step 5 - Turn BlazePose files into model-ready arrays.
 
 Usage:
-    python preprocess_skeletons.py "data/processed"
+    python src/preprocess_skeletons.py
 
 Reads splits.csv (Step 4) and the BlazePose files for every included recording.
 Never changes raw data. Writes into the same folder:
@@ -18,7 +18,7 @@ Never changes raw data. Writes into the same folder:
 
 Normalisation, in this order:
   1. x and z multiplied by the video's width/height ratio (BlazePose x, y are
-     fractions of image width/height, and G3 videos have a different shape)
+     fractions of image width/height)
   2. y flipped so "up" is positive
   3. centred on the AVERAGE mid-hip position over the whole recording (one fixed
      point, so hip movement such as lifting off the chair is kept)
@@ -27,14 +27,14 @@ Normalisation, in this order:
 """
 import json
 import re
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from config import EXERCISES, FPS, PROCESSED, VIDEO_SIZE
+
 T_FIXED = 100
-VIDEO_SIZE = {"G1A": (480, 360), "G2A": (480, 360), "G3": (960, 544)}  # width, height (dataset docs)
 
 JOINTS = ["Nose", "Left_eye_inner", "Left_eye", "Left_eye_outer", "Right_eye_inner", "Right_eye",
           "Right_eye_outer", "Left_ear", "Right_ear", "Mouth_left", "Mouth_right", "Left_shoulder",
@@ -111,7 +111,7 @@ def fill_missing(arr: np.ndarray) -> tuple[np.ndarray, float]:
 
 
 def normalise(arr: np.ndarray, group: str) -> np.ndarray:
-    w, h = VIDEO_SIZE.get(group, (1, 1))
+    w, h = VIDEO_SIZE[group]
     a = arr.copy()
     a[..., 0] *= w / h
     a[..., 2] *= w / h
@@ -188,9 +188,10 @@ def main(proc: Path) -> None:
     for g, d in meta.groupby("group"):
         L.append(f"  {g:5} {d.n_frames.median():>7.0f} {d.first_key.median():>9.0f} {d.median_key_step.median():>9.1f} "
                  f"{d.fps_frames.median():>14.2f} {d.fps_keys.median():>20.2f} {d.fps_kinect.median():>19.2f}")
-    L += ["  Reading: frames/anno_s near 15 with key step 1 -> skeleton is 15 fps;",
-          "           key step 2 and (last_key+1)/anno_s near 30 -> keys are 30 fps video frame numbers;",
-          "           kinect_rows/anno_s near 30 confirms the annotation times are in seconds.", ""]
+    low = (meta["fps_frames"] < 0.95 * FPS).sum()
+    L += [f"  Expected: {FPS}. Kinect rows give it for every recording (min {meta['fps_kinect'].min():.2f}, "
+          f"max {meta['fps_kinect'].max():.2f}).",
+          f"  BlazePose files more than 5% below {FPS} (missing frames): {low} of {len(meta)}", ""]
 
     L += ["=== 3. Missing joint values (share of NaN before interpolation) ==="]
     for g, d in meta.groupby("group"):
@@ -207,17 +208,17 @@ def main(proc: Path) -> None:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        fig, axes = plt.subplots(1, 3, figsize=(13, 3.6), sharey=True)
+        fig, axes = plt.subplots(1, len(EXERCISES), figsize=(13, 3.6), sharey=True)
         t = np.linspace(0, 100, T_FIXED)
         wrist = X[:, :, [L_WR, R_WR], 1].mean(axis=2)  # mean wrist height
-        for ax, ex in zip(axes, ["CTK", "ELK", "RTK"]):
+        for ax, ex in zip(axes, EXERCISES):
             for yv, name, color in ((1, "correct", "#2a7"), (0, "incorrect", "#d44")):
-                m = (sp["exercise"].values == ex) & (sp["y"].values == yv) & (sp["group"].values != "G3")
+                m = (sp["exercise"].values == ex) & (sp["y"].values == yv)
                 if m.any():
                     mu, sd = wrist[m].mean(0), wrist[m].std(0)
                     ax.plot(t, mu, color=color, label=f"{name} (n={m.sum()})")
                     ax.fill_between(t, mu - sd, mu + sd, color=color, alpha=.15)
-            ax.set_title(f"{ex}: patients + healthy (G1A, G2A)")
+            ax.set_title(f"{ex}: patients (G1A)")
             ax.set_xlabel("% of recording")
             ax.legend(fontsize=8)
         axes[0].set_ylabel("wrist height (torso lengths above mean hip)")
@@ -231,6 +232,4 @@ def main(proc: Path) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit('Usage: python preprocess_skeletons.py "data/processed"')
-    main(Path(sys.argv[1]))
+    main(PROCESSED)

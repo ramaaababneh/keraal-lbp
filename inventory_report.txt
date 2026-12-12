@@ -1,290 +1,60 @@
 KERAAL DATASET INVENTORY
 ==================================================
-raw/
+group1A/
     Files: 0
-    group1A/
-        Files: 0
-        annotatorA/
-            Files: 251
-            [no extension]: 1
-            .anvil: 250
-            Examples:
-                .anvil
-                G1A-CTK-R1-Brest-022.anvil
-                G1A-CTK-R1-Brest-038.anvil
-                G1A-CTK-R1-Brest-042.anvil
-                G1A-CTK-R1-Brest-054.anvil
-        annotatorB/
-            Files: 251
-            [no extension]: 1
-            .anvil: 250
-            Examples:
-                .anvil
-                G1A-CTK-R1-Brest-022.anvil
-                G1A-CTK-R1-Brest-038.anvil
-                G1A-CTK-R1-Brest-042.anvil
-                G1A-CTK-R1-Brest-054.anvil
-        blazepose/
-            Files: 250
-            .json: 250
-            Examples:
-                G1A-BP-CTK-R1-Brest-022.json
-                G1A-BP-CTK-R1-Brest-038.json
-                G1A-BP-CTK-R1-Brest-042.json
-                G1A-BP-CTK-R1-Brest-054.json
-                G1A-BP-CTK-R1-Brest-056.json
-        kinect/
-            Files: 250
-            .txt: 250
-            Examples:
-                G1A-Kinect-CTK-R1-Brest-022.txt
-                G1A-Kinect-CTK-R1-Brest-038.txt
-                G1A-Kinect-CTK-R1-Brest-042.txt
-                G1A-Kinect-CTK-R1-Brest-054.txt
-                G1A-Kinect-CTK-R1-Brest-056.txt
-        openpose/
-            Files: 250
-            .json: 250
-            Examples:
-                G1A-OP-CTK-R1-Brest-022.json
-                G1A-OP-CTK-R1-Brest-038.json
-                G1A-OP-CTK-R1-Brest-042.json
-                G1A-OP-CTK-R1-Brest-054.json
-                G1A-OP-CTK-R1-Brest-056.json
-        videos/
-            Files: 250
-            .mp4: 250
-            Examples:
-                G1A-Anon-CTK-R1-Brest-022.mp4
-                G1A-Anon-CTK-R1-Brest-038.mp4
-                G1A-Anon-CTK-R1-Brest-042.mp4
-                G1A-Anon-CTK-R1-Brest-054.mp4
-                G1A-Anon-CTK-R1-Brest-056.mp4
-    group1B/
-        Files: 1
-        .txt: 1
+    annotatorA/
+        Files: 251
+        [no extension]: 1
+        .anvil: 250
         Examples:
-            readme_files_format.txt
-        blazepose/
-            Files: 1631
-            .json: 1631
-            Examples:
-                G1B-BP-CTK-Brest-007.json
-                G1B-BP-CTK-Brest-008.json
-                G1B-BP-CTK-Brest-009.json
-                G1B-BP-CTK-Brest-013.json
-                G1B-BP-CTK-Brest-014.json
-        kinect/
-            Files: 1631
-            .txt: 1631
-            Examples:
-                G1B-Kinect-CTK-Brest-007.txt
-                G1B-Kinect-CTK-Brest-008.txt
-                G1B-Kinect-CTK-Brest-009.txt
-                G1B-Kinect-CTK-Brest-013.txt
-                G1B-Kinect-CTK-Brest-014.txt
-            results/
-                Files: 392
-                .txt: 392
-                Examples:
-                    G1B-Kinect-CTK-Brest-007_res.txt
-                    G1B-Kinect-CTK-Brest-027_res.txt
-                    G1B-Kinect-CTK-Brest-028_res.txt
-                    G1B-Kinect-CTK-Brest-029_res.txt
-                    G1B-Kinect-CTK-Brest-034_res.txt
-        openpose/
-            Files: 1631
-            .json: 1631
-            Examples:
-                G1B-OP-CTK-Brest-007.json
-                G1B-OP-CTK-Brest-008.json
-                G1B-OP-CTK-Brest-009.json
-                G1B-OP-CTK-Brest-013.json
-                G1B-OP-CTK-Brest-014.json
-        videos/
-            Files: 1631
-            .avi: 1631
-            Examples:
-                G1B-Anon-CTK-Brest-007.avi
-                G1B-Anon-CTK-Brest-008.avi
-                G1B-Anon-CTK-Brest-009.avi
-                G1B-Anon-CTK-Brest-013.avi
-                G1B-Anon-CTK-Brest-014.avi
-    group2A/
-        Files: 0
-        annotatorA/
-            Files: 52
-            [no extension]: 1
-            .anvil: 51
-            Examples:
-                .anvil
-                G2A-CTK-S1-Brest-029.anvil
-                G2A-CTK-S1-Brest-034.anvil
-                G2A-CTK-S1-Brest-090.anvil
-                G2A-CTK-S1-Brest-093.anvil
-        annotatorB/
-            Files: 52
-            [no extension]: 1
-            .anvil: 51
-            Examples:
-                .anvil
-                G2A-CTK-S1-Brest-029.anvil
-                G2A-CTK-S1-Brest-034.anvil
-                G2A-CTK-S1-Brest-090.anvil
-                G2A-CTK-S1-Brest-093.anvil
-        blazepose/
-            Files: 51
-            .json: 51
-            Examples:
-                G2A-BP-CTK-S1-Brest-029.json
-                G2A-BP-CTK-S1-Brest-034.json
-                G2A-BP-CTK-S1-Brest-090.json
-                G2A-BP-CTK-S1-Brest-093.json
-                G2A-BP-CTK-S1-Brest-096.json
-        kinect/
-            Files: 51
-            .txt: 51
-            Examples:
-                G2A-Kinect-CTK-S1-Brest-029.txt
-                G2A-Kinect-CTK-S1-Brest-034.txt
-                G2A-Kinect-CTK-S1-Brest-090.txt
-                G2A-Kinect-CTK-S1-Brest-093.txt
-                G2A-Kinect-CTK-S1-Brest-096.txt
-        openpose/
-            Files: 51
-            .json: 51
-            Examples:
-                G2A-OP-CTK-S1-Brest-029.json
-                G2A-OP-CTK-S1-Brest-034.json
-                G2A-OP-CTK-S1-Brest-090.json
-                G2A-OP-CTK-S1-Brest-093.json
-                G2A-OP-CTK-S1-Brest-096.json
-        videos/
-            Files: 51
-            .mp4: 51
-            Examples:
-                G2A-Anon-CTK-S1-Brest-029.mp4
-                G2A-Anon-CTK-S1-Brest-034.mp4
-                G2A-Anon-CTK-S1-Brest-090.mp4
-                G2A-Anon-CTK-S1-Brest-093.mp4
-                G2A-Anon-CTK-S1-Brest-096.mp4
-    group2B/
-        Files: 1
-        .txt: 1
+            .anvil
+            G1A-CTK-R1-Brest-022.anvil
+            G1A-CTK-R1-Brest-038.anvil
+            G1A-CTK-R1-Brest-042.anvil
+            G1A-CTK-R1-Brest-054.anvil
+    annotatorB/
+        Files: 251
+        [no extension]: 1
+        .anvil: 250
         Examples:
-            readme_files_format.txt
-        blazepose/
-            Files: 149
-            .json: 149
-            Examples:
-                G2B-BP-CTK-Brest-000.json
-                G2B-BP-CTK-Brest-001.json
-                G2B-BP-CTK-Brest-002.json
-                G2B-BP-CTK-Brest-022.json
-                G2B-BP-CTK-Brest-023.json
-        kinect/
-            Files: 149
-            .txt: 149
-            Examples:
-                G2B-Kinect-CTK-Brest-000.txt
-                G2B-Kinect-CTK-Brest-001.txt
-                G2B-Kinect-CTK-Brest-002.txt
-                G2B-Kinect-CTK-Brest-022.txt
-                G2B-Kinect-CTK-Brest-023.txt
-        openpose/
-            Files: 149
-            .json: 149
-            Examples:
-                G2B-OP-CTK-Brest-000.json
-                G2B-OP-CTK-Brest-001.json
-                G2B-OP-CTK-Brest-002.json
-                G2B-OP-CTK-Brest-022.json
-                G2B-OP-CTK-Brest-023.json
-        videos/
-            Files: 149
-            .avi: 149
-            Examples:
-                G2B-Anon-CTK-Brest-000.avi
-                G2B-Anon-CTK-Brest-001.avi
-                G2B-Anon-CTK-Brest-002.avi
-                G2B-Anon-CTK-Brest-022.avi
-                G2B-Anon-CTK-Brest-023.avi
-    group3/
-        Files: 1
-        .txt: 1
+            .anvil
+            G1A-CTK-R1-Brest-022.anvil
+            G1A-CTK-R1-Brest-038.anvil
+            G1A-CTK-R1-Brest-042.anvil
+            G1A-CTK-R1-Brest-054.anvil
+    blazepose/
+        Files: 250
+        .json: 250
         Examples:
-            readme_files_format.txt
-        blazepose/
-            Files: 540
-            .json: 540
-            Examples:
-                G3-BP-CTK-P1T1-Unknown-C-0.json
-                G3-BP-CTK-P1T1-Unknown-C-1.json
-                G3-BP-CTK-P1T1-Unknown-C-2.json
-                G3-BP-CTK-P1T1-Unknown-C-3.json
-                G3-BP-CTK-P1T1-Unknown-C-4.json
-        kinect/
-            Files: 540
-            .txt: 540
-            Examples:
-                G3-Kinect-CTK-P1T1-Unknown-C-0.txt
-                G3-Kinect-CTK-P1T1-Unknown-C-1.txt
-                G3-Kinect-CTK-P1T1-Unknown-C-2.txt
-                G3-Kinect-CTK-P1T1-Unknown-C-3.txt
-                G3-Kinect-CTK-P1T1-Unknown-C-4.txt
-        openpose/
-            Files: 540
-            .json: 540
-            Examples:
-                G3-OP-CTK-P1T1-Unknown-C-0.json
-                G3-OP-CTK-P1T1-Unknown-C-1.json
-                G3-OP-CTK-P1T1-Unknown-C-2.json
-                G3-OP-CTK-P1T1-Unknown-C-3.json
-                G3-OP-CTK-P1T1-Unknown-C-4.json
-        vicon/
-            Files: 540
-            .txt: 540
-            Examples:
-                G3-Vicon-CTK-P1T1-Unknown-C-0.txt
-                G3-Vicon-CTK-P1T1-Unknown-C-1.txt
-                G3-Vicon-CTK-P1T1-Unknown-C-2.txt
-                G3-Vicon-CTK-P1T1-Unknown-C-3.txt
-                G3-Vicon-CTK-P1T1-Unknown-C-4.txt
-        videos/
-            Files: 540
-            .avi: 540
-            Examples:
-                G3-Anon-CTK-P1T1-Unknown-C-0.avi
-                G3-Anon-CTK-P1T1-Unknown-C-1.avi
-                G3-Anon-CTK-P1T1-Unknown-C-2.avi
-                G3-Anon-CTK-P1T1-Unknown-C-3.avi
-                G3-Anon-CTK-P1T1-Unknown-C-4.avi
-    poppyMovements/
-        Files: 1
-        .txt: 1
+            G1A-BP-CTK-R1-Brest-022.json
+            G1A-BP-CTK-R1-Brest-038.json
+            G1A-BP-CTK-R1-Brest-042.json
+            G1A-BP-CTK-R1-Brest-054.json
+            G1A-BP-CTK-R1-Brest-056.json
+    kinect/
+        Files: 250
+        .txt: 250
         Examples:
-            readme_files_format.txt
-        poppyMovements/
-            Files: 1
-            [no extension]: 1
-            Examples:
-                .DS_Store
-            exo/
-                Files: 4
-                [no extension]: 1
-                .json: 3
-                Examples:
-                    .DS_Store
-                    cacheTeteKine.json
-                    etirementLaterauxKine.json
-                    rotationTroncKine.json
-            mov/
-                Files: 16
-                [no extension]: 1
-                .json: 15
-                Examples:
-                    .DS_Store
-                    cacheTeteBras.json
-                    cacheTeteBrasRev.json
-                    cacheTeteInspi.json
-                    cacheTeteInspiRev.json
+            G1A-Kinect-CTK-R1-Brest-022.txt
+            G1A-Kinect-CTK-R1-Brest-038.txt
+            G1A-Kinect-CTK-R1-Brest-042.txt
+            G1A-Kinect-CTK-R1-Brest-054.txt
+            G1A-Kinect-CTK-R1-Brest-056.txt
+    openpose/
+        Files: 250
+        .json: 250
+        Examples:
+            G1A-OP-CTK-R1-Brest-022.json
+            G1A-OP-CTK-R1-Brest-038.json
+            G1A-OP-CTK-R1-Brest-042.json
+            G1A-OP-CTK-R1-Brest-054.json
+            G1A-OP-CTK-R1-Brest-056.json
+    videos/
+        Files: 250
+        .mp4: 250
+        Examples:
+            G1A-Anon-CTK-R1-Brest-022.mp4
+            G1A-Anon-CTK-R1-Brest-038.mp4
+            G1A-Anon-CTK-R1-Brest-042.mp4
+            G1A-Anon-CTK-R1-Brest-054.mp4
+            G1A-Anon-CTK-R1-Brest-056.mp4

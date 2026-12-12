@@ -1,15 +1,15 @@
 """
-Step 2 - Build a master index (manifest) of the Keraal dataset.
+Step 2 - Build a master index (manifest) of the Keraal recordings in scope (config.GROUPS).
 
 Usage:
-    python build_manifest.py "data/raw" "data/processed"
+    python src/build_manifest.py
 
 Reads file names, BlazePose frame counts and the .anvil annotation files.
-It never changes the raw data. Writes three files into the output folder:
+It never changes the raw data. Writes three files into data/processed:
 
   manifest.csv            one row per recording: group, exercise, ID parts,
                           paths to every modality and to both annotators' files,
-                          BlazePose frame count
+                          BlazePose frame count (paths are relative, with /)
   annotations_long.csv    every annotation element from every .anvil file, one
                           row per (recording, annotator, track, element, attribute)
   manifest_summary.txt    counts per group/exercise, missing files, frame stats
@@ -21,7 +21,8 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
-GROUPS = ["group1A", "group1B", "group2A", "group2B", "group3"]
+from config import GROUP_FOLDERS, GROUPS, PROCESSED, RAW
+
 # folder name -> (column name, token in the file name to remove to get the recording key)
 MODALITIES = {
     "blazepose": ("path_blazepose", "BP"),
@@ -82,11 +83,10 @@ def main(raw: Path, out: Path) -> None:
     records = defaultdict(dict)
     anno_rows = []
 
-    for group in GROUPS:
+    for group in (GROUP_FOLDERS[g] for g in GROUPS):
         gdir = raw / group
         if not gdir.is_dir():
-            print(f"WARNING: {gdir} not found, skipped")
-            continue
+            sys.exit(f"{gdir} not found. Run this from the project root.")
         for folder, (col, token) in MODALITIES.items():
             mdir = gdir / folder
             if not mdir.is_dir():
@@ -94,7 +94,7 @@ def main(raw: Path, out: Path) -> None:
             for f in sorted(mdir.iterdir()):  # direct children only (skips kinect/results)
                 if f.is_file() and not f.name.startswith("."):
                     key = recording_key(f.stem, token)
-                    records[key][col] = str(f)
+                    records[key][col] = f.as_posix()
                     records[key]["group_folder"] = group
         for folder, col in ANNOTATORS.items():
             adir = gdir / folder
@@ -104,7 +104,7 @@ def main(raw: Path, out: Path) -> None:
                 if f.name.startswith("."):  # skips the stray '.anvil' file
                     continue
                 key = f.stem
-                records[key][col] = str(f)
+                records[key][col] = f.as_posix()
                 records[key]["group_folder"] = group
                 for row in parse_anvil(f):
                     anno_rows.append({"key": key, "annotator": folder[-1], **row})
@@ -198,6 +198,4 @@ def main(raw: Path, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        sys.exit('Usage: python build_manifest.py "data/raw" "data/processed"')
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(RAW, PROCESSED)

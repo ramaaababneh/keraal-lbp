@@ -2,7 +2,8 @@
 import os
 from collections import Counter
 
-ROOT = "data/raw"
+from config import GROUP_FOLDERS, GROUPS, RAW
+
 REPORT_FILE = "inventory_report.txt"
 
 data_types = {
@@ -41,14 +42,15 @@ def inspect_folder(path, report):
 def main():
     report = []
 
-    if not os.path.exists(ROOT):
-        print(f"Folder not found: {ROOT}")
+    if not RAW.exists():
+        print(f"Folder not found: {RAW}")
         return
 
     report.append("KERAAL DATASET INVENTORY")
     report.append("=" * 50)
 
-    inspect_folder(ROOT, report)
+    for group in GROUPS:
+        inspect_folder(str(RAW / GROUP_FOLDERS[group]), report)
 
     report_text = "\n".join(report)
 

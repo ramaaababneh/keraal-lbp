@@ -1,0 +1,40 @@
+"""
+Shared settings. Every script reads these from here; never redefine them elsewhere.
+
+Paths are relative to the project root, so run scripts from there,
+e.g. python src/build_splits.py
+"""
+from pathlib import Path
+
+# ---------------------------------------------------------------- scope
+GROUPS = ["G1A"]                        # only group in scope (6 patients, R1-R6)
+GROUP_FOLDERS = {"G1A": "group1A"}      # group code -> folder name in data/raw
+EXERCISES = ["CTK", "ELK", "RTK"]
+
+# ---------------------------------------------------------------- data facts
+# Skeleton frames per second. Video, Kinect and OpenPose all have 15 x annotated seconds
+# frames. Shipped BlazePose files can have fewer: frames were dropped and the rest renumbered.
+FPS = 15
+VIDEO_SIZE = {"G1A": (480, 360)}        # width, height in pixels
+
+# ---------------------------------------------------------------- labels
+# which rating is the "truth" for correct (1) / incorrect (0):
+#   consensus : only recordings where annotators A and B agree
+#   A         : annotator A alone
+#   strict    : incorrect if EITHER annotator says Incorrect
+LABEL_POLICY = "consensus"
+
+# ---------------------------------------------------------------- quality control
+# Shorter skeletons are broken files (1-51 frames for videos of 26-35 s) and are excluded.
+MIN_SKELETON_S = 4
+# Annotated length and skeleton length may differ by this much before a recording is flagged.
+MAX_LENGTH_DIFF_S = 2
+
+# ---------------------------------------------------------------- reproducibility
+SEED = 0
+
+# ---------------------------------------------------------------- paths
+RAW = Path("data/raw")
+PROCESSED = Path("data/processed")
+RESULTS = Path("results")
+FIGURES = RESULTS / "figures"
