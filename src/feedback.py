@@ -1,0 +1,181 @@
+"""
+Phase 5 - Say what was wrong, in plain English.
+
+Usage:
+    python src/feedback.py
+
+Reads splits.csv, labels.csv and results/features.csv. Writes into the results folder:
+
+  feedback_predictions.csv   rule checks for every recording, limits from the other patients
+  feedback_summary.md        how often the checks are right
+
+Three parts, all learned from training patients only:
+  1. Movement?  Hardly any movement, or far too short a recording, gives "repeat the full
+                movement". Recordings the physicians call incomplete mostly look like complete
+                ones in these measurements, so only clear cases are caught.
+  2. Rule per error, one measurement each, taken from the written error definitions (RULES).
+                With enough examples of the error (MIN_EXAMPLES, from 2 patients) the limit is
+                the best one between correct and error recordings. Otherwise it is the edge of
+                the correct recordings (EDGE), so the rule means "unlike the correct ones".
+  3. CTK error type, the only exercise with two common errors: arms too low (the Error1 rule
+                fires) is Error1, any other incorrect recording is Error3 (elbows not at 90
+                degrees). A trained Error1/Error3 classifier on all clinical measurements was
+                tried first and was worse than guessing on unseen patients (0.35).
+Error types come from physician A.
+"""
+import warnings
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import balanced_accuracy_score
+
+from config import EXERCISES, PROCESSED, RESULTS
+from evaluate import best_threshold, table
+
+MIN_EXAMPLES, EDGE = 5, 5  # recordings; percent of the correct training recordings
+# exercise -> error -> (measurement, direction that is better, message)
+RULES = {
+    "CTK": {"Error1": ("open_arm_angle__worse", 1, "Raise your arms higher when you open them."),
+            "Error2": ("open_width__worse", 1, "Open your arms wider."),
+            "Error3": ("open_elbow_off90__worse", -1, "Keep your elbows bent at a right angle (90 degrees).")},
+    "ELK": {"Error1": ("other_arm_angle__worse", -1, "Keep the lower arm down, along your body."),
+            "Error2": ("lean_max__worse", 1, "Lean further to the side."),
+            "Error3": ("hip_tilt__worse", -1, "Keep both buttocks on the chair.")},
+    "RTK": {"Error1": ("low_wrist_height__worse", 1, "Lift your arms up to shoulder height."),
+            "Error2": ("shoulder_width_min__worse", -1, "Turn your upper body further to each side."),
+            "Error3": ("hip_tilt__worse", -1, "Keep both buttocks on the chair.")},
+}
+# said when the recording is judged incorrect but no rule stands out: the usual error
+USUAL = "Error2"                       # RTK
+MOVEMENT = {"CTK": "range__worse", "ELK": "range__worse", "RTK": "speed__mean"}
+HARDLY = 0.4                            # share of the smallest usual movement or duration
+GOOD = "Well done, the movement looks correct."
+INCOMPLETE = "The movement looks incomplete. Please repeat the full movement, twice."
+
+
+class Rules:
+    """Limits for one exercise, learned from training recordings."""
+
+    def __init__(self, exercise: str):
+        self.exercise = exercise
+
+    def fit(self, X: pd.DataFrame, y: np.ndarray, error: np.ndarray, patients: np.ndarray):
+        """y: 1 correct, 0 incorrect; error: "Error1".. for incorrect recordings."""
+        self.limits = {}
+        for name, (col, better, _) in RULES[self.exercise].items():
+            v = better * X[col].values
+            good, bad = y == 1, (y == 0) & (error == name)
+            self.learned = bad.sum() >= MIN_EXAMPLES and len(np.unique(patients[bad])) >= 2
+            limit = (best_threshold(y[good | bad], v[good | bad]) if self.learned
+                     else np.percentile(v[good], EDGE))
+            spread = np.subtract(*np.percentile(v[good], [75, 25])) + 1e-9
+            self.limits[name] = (float(limit), float(spread), bool(self.learned))
+        return self.fit_movement(X)
+
+    def fit_movement(self, X: pd.DataFrame):
+        """Every rated recording is a complete movement, correct or not."""
+        self.least_movement = HARDLY * float(np.percentile(X[MOVEMENT[self.exercise]], EDGE))
+        self.least_seconds = HARDLY * float(np.percentile(X["duration_s__mean"], EDGE))
+        return self
+
+    def excess(self, f) -> dict:
+        """How far each measurement is past its limit, in spreads of correct movements (> 0 = error)."""
+        out = {}
+        for name, (col, better, _) in RULES[self.exercise].items():
+            limit, spread, _ = self.limits[name]
+            out[name] = float((limit - better * f[col]) / spread)
+        return out
+
+    def incomplete(self, f) -> bool:
+        return bool(f[MOVEMENT[self.exercise]] < self.least_movement or f["duration_s__mean"] < self.least_seconds)
+
+
+def ctk_error(excess: dict) -> str:
+    return "Error1" if excess["Error1"] > 0 else "Error3"
+
+
+def messages(exercise: str, correct: bool, incomplete: bool, excess: dict) -> list[str]:
+    """What the patient is told: at most two pieces of advice, most important first."""
+    if incomplete:
+        return [INCOMPLETE]
+    if correct:
+        return [GOOD]
+    if exercise == "ELK":
+        errors = ["Error2"]                              # 40 of the 41 ELK errors
+    elif exercise == "CTK":
+        errors = [ctk_error(excess)]
+    else:
+        errors = sorted((e for e in excess if excess[e] > 0), key=lambda e: -excess[e])[:2] or [USUAL]
+    return [RULES[exercise][e][2] for e in errors]
+
+
+def load() -> pd.DataFrame:
+    sp = pd.read_csv(PROCESSED / "splits.csv", dtype={"error_type": str}).fillna({"error_type": ""})
+    typ = pd.read_csv(PROCESSED / "labels.csv", dtype=str)[["key", "type_A"]].fillna("")
+    cols = ["key", "subject_key", "exercise", "fold", "include", "y", "eval_A", "eval_B", "exclude_reason"]
+    F = pd.read_csv(RESULTS / "features.csv").drop(columns=["exercise", "subject_key", "fold", "include", "y"])
+    return sp[cols].merge(typ, on="key").merge(F, on="key")
+
+
+def main() -> None:
+    warnings.filterwarnings("ignore", category=FutureWarning)
+    D = load()
+    rows = []
+    for ex in EXERCISES:
+        d = D[D["exercise"] == ex].reset_index(drop=True)
+        inc, pat = (d["include"] == 1).values, d["subject_key"].values
+        typ = d["type_A"].values
+        for p in np.unique(pat):
+            tr = inc & (pat != p)
+            rules = Rules(ex).fit(d[tr], d["y"].values[tr].astype(int), typ[tr], pat[tr])
+            for i in np.flatnonzero(pat == p):
+                f = d.loc[i]
+                r = {k: f[k] for k in ("key", "exercise", "subject_key", "include", "y", "eval_A", "eval_B",
+                                       "type_A", "exclude_reason")}
+                r["incomplete"] = int(rules.incomplete(f))
+                excess = rules.excess(f)
+                r |= {f"excess_{e}": round(v, 3) for e, v in excess.items()}
+                if ex == "CTK":
+                    r["ctk_error"] = ctk_error(excess)
+                rows.append(r)
+    P = pd.DataFrame(rows)
+    P.to_csv(RESULTS / "feedback_predictions.csv", index=False)
+
+    L = ["# Error feedback, tested on unseen patients", "",
+         "Limits are learned from the other five patients. Error types come from physician A; recordings "
+         "both physicians rated the same way are used.", "", "## Rule checks", "",
+         "Hit: the rule fires on recordings with that error. False alarm: it fires on correct recordings.", ""]
+    out, inc = [], P[P["include"] == 1]
+    for ex in EXERCISES:
+        g = inc[inc["exercise"] == ex]
+        for e, (col, _, msg) in RULES[ex].items():
+            bad, good = g[(g["y"] == 0) & (g["type_A"] == e)], g[g["y"] == 1]
+            hit = f"{(bad[f'excess_{e}'] > 0).mean():.0%} of {len(bad)}" if len(bad) else "no examples"
+            out.append([ex, e, col, msg, hit, f"{(good[f'excess_{e}'] > 0).mean():.0%} of {len(good)}"])
+    L += table(["exercise", "error", "measurement", "message", "hit", "false alarm"], out)
+
+    g = inc[(inc["exercise"] == "CTK") & (inc["y"] == 0) & inc["type_A"].isin(["Error1", "Error3"])]
+    ba = balanced_accuracy_score(g["type_A"], g["ctk_error"])
+    L += ["## CTK: arms too low (Error1) or elbows not at 90 degrees (Error3)", "",
+          f"Balanced accuracy {ba:.2f} on {len(g)} incorrect recordings (guessing: 0.50).", ""]
+    ct = pd.crosstab(g["type_A"], g["ctk_error"]).reindex(columns=["Error1", "Error3"], fill_value=0)
+    L += table(["physician says", "rule says Error1", "rule says Error3"],
+               [[i, r["Error1"], r["Error3"]] for i, r in ct.iterrows()])
+    pt = g.assign(ok=g["type_A"] == g["ctk_error"]).groupby("subject_key")["ok"].agg(["sum", "size"])
+    L += ["Right per patient: " + ", ".join(f"{p} {r['sum']}/{r['size']}" for p, r in pt.iterrows()) + ".", ""]
+
+    L += ["## Incomplete movements", "", "Flagged as incomplete, by what the physicians said.", ""]
+    P["kind"] = np.where(P["eval_A"].isin(["Incomplete", "Motionless"]) & P["eval_B"].isin(["Incomplete", "Motionless"]),
+                         "both say incomplete", np.where(P["exclude_reason"].eq("incomplete_or_motionless"),
+                                                         "one says incomplete", "complete"))
+    kinds = ["complete", "one says incomplete", "both say incomplete"]
+    L += table(["exercise"] + kinds, [[ex] + [f"{x['incomplete'].sum()} of {len(x)}" for x in
+                                              (P[(P["exercise"] == ex) & (P["kind"] == k)] for k in kinds)]
+                                      for ex in EXERCISES])
+    text = "\n".join(L)
+    (RESULTS / "feedback_summary.md").write_text(text, encoding="utf-8")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()
