@@ -207,6 +207,28 @@ def scores(y, score, pred) -> dict:
             "auc": roc_auc_score(y, score) if two else np.nan}
 
 
+def same_patient_pairs(g: pd.DataFrame, n_shuffles: int = 2000) -> dict:
+    """Of all pairs of one correct and one incorrect recording of the SAME patient, the share in which the
+    correct one scores higher (0.5 = guessing). p: how often shuffling the labels inside each patient does
+    as well. Patients with one kind of recording say nothing here."""
+    groups = [(q["y_true"].values, q["score"].values) for _, q in g.groupby("subject_key")
+              if q["y_true"].nunique() == 2]
+    if not groups:
+        return {"pairs": 0, "patients": 0, "share": np.nan, "p": np.nan}
+
+    def share(labels):
+        n = k = 0
+        for y, (_, s) in zip(labels, groups):
+            a, b = s[y == 1][:, None], s[y == 0]
+            n, k = n + a.size * b.size, k + (a > b).sum() + .5 * (a == b).sum()
+        return k / n, n
+
+    rng = np.random.default_rng(SEED)
+    real, n = share([y for y, _ in groups])
+    hits = sum(share([rng.permutation(y) for y, _ in groups])[0] >= real - 1e-12 for _ in range(n_shuffles))
+    return {"pairs": n, "patients": len(groups), "share": real, "p": (hits + 1) / (n_shuffles + 1)}
+
+
 def patient_bootstrap(g: pd.DataFrame) -> dict:
     """95% interval of balanced accuracy per exercise and of their mean, drawing whole patients."""
     rng = np.random.default_rng(SEED)
@@ -359,8 +381,18 @@ def report(P: pd.DataFrame, R: pd.DataFrame, T: pd.DataFrame) -> str:
     ms = [f"{r.fold_acc_mean:.2f} ± {r.fold_acc_sd:.2f}" for r in (get(main, FINAL_MODEL, ex) for ex in EXERCISES)]
     L += table(["patient"] + EXERCISES, rows + [["mean ± SD over patients"] + ms])
 
-    L += ["## Which model and measurement were chosen per fold", ""]
     q = P[(P["policy"] == LABEL_POLICY) & (P["role"] == "test")]
+    L += [f"## Good against bad from the same patient ({FINAL_MODEL})", "",
+          "The scores above can be high just because patients differ. Here only pairs of one correct and one "
+          "incorrect recording of the same patient count: how often does the correct one score higher? "
+          "0.50 is guessing; p is the chance of doing as well with shuffled labels.", ""]
+    rows = []
+    for ex in EXERCISES:
+        w = same_patient_pairs(q[(q["model"] == FINAL_MODEL) & (q["exercise"] == ex)])
+        rows.append([ex, w["pairs"], w["patients"], f"{w['share']:.2f}", ("below 0.001" if w['p'] < .001 else f"{w['p']:.3f}") if w["pairs"] >= 10 else
+                     "too few pairs"])
+    L += table(["exercise", "pairs", "patients", "correct one scores higher", "p"], rows)
+    L += ["## Which model and measurement were chosen per fold", ""]
     a = q[q["model"] == "selected"].drop_duplicates(["exercise", "subject_key"])
     b = q[q["model"] == "clinical_rule"].drop_duplicates(["exercise", "subject_key"])
     rows = []

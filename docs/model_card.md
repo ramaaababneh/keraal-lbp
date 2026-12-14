@@ -63,6 +63,28 @@ Some single model types score higher in the comparison (random forest 0.88). The
 result, because choosing one for that reason would be choosing on the test patients. The figure may still
 be slightly high: some measurement settings were chosen with all six patients in view (see Limits).
 
+**Good against bad from the same patient.** Of all pairs of one correct and one incorrect recording of the
+same patient, how often does the correct one score higher (0.50 = guessing)? This cannot be explained by
+differences between patients.
+
+| | pairs | patients | correct one scores higher |
+|---|---|---|---|
+| CTK | 141 | 6 | 0.87 (below 0.001 by chance) |
+| RTK | 18 | 1 | 1.00 (about 0.01 by chance) |
+| ELK | 2 | 1 | too few pairs to say |
+
+So the CTK model does see the difference within a person; part of its errors come from one pass mark that
+does not suit everybody. For ELK nobody can tell yet whether the score is more than telling patients apart.
+
+**Stability.** With five random seeds the average stays between 0.78 and 0.80.
+
+**Tried and not used** (decided by rules set before looking at the test scores, or because it did not help):
+
+- Averaging all models: 0.85 to 0.86 on the test patients, but the training patients preferred it in none of
+  16 folds. A candidate to test on new patients.
+- Judging a CTK recording against one correct example of the same patient: 0.65 instead of 0.71.
+- Correcting our elbow angles towards the Kinect: hardly better on unseen patients.
+
 Error messages (physician A's error types, unseen patients):
 
 | message | found | false alarm on correct recordings |
@@ -100,9 +122,8 @@ Full tables: `results/evaluation_summary.md`, `results/feedback_summary.md`, `re
   incorrect and 5 correct. The note also appears on 6 of the 38 correct RTK and 1 of the 12 correct ELK
   recordings, so it does not change the verdict. It is off for CTK (no examples).
 - **Live camera.** Tested with a simulated camera (same verdict and score as the video), not a real one.
-- **Difficult videos.** The demo finds the seat from one video, the main analysis from all videos of a
-  patient. Scores agree within 0.02 on 17 of 18 test recordings; on one with blank frames they differed
-  by 0.38 (same verdict).
+- **Demo.** Run on 18 recordings (one per patient and exercise, model without that patient), it agrees with
+  the physicians on 14. Its scores match the main analysis within 0.02.
 - **Filming.** All training videos show one seated patient from the front at about the same distance,
   480x360 pixels, with a blurred face. Other views, standing patients or wide clothes are untested.
 - No new patients, other hospitals or healthy people were tested.

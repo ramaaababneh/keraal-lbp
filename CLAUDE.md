@@ -61,6 +61,9 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   row (macro .79). Never switch to a model because its test score is higher.
 - Body size: lengths are in torso lengths as seen in the picture, WITHOUT depth (fixed 2026-12-14; old
   outputs in `archive/2026-12-14_before_scale_fix/`). `src/self_check.py` guards this; run it after changes.
+- Pose tracking: `best_pose()` in `src/extract_blazepose.py` is the only routine; the demo uses it too.
+- Same-patient pairs (`evaluate.same_patient_pairs`): CTK .87 of 141 pairs, RTK 1.00 of 18 (one patient),
+  ELK only 2 pairs, so the ELK score may only tell patients apart. Say so when quoting it.
 - Incomplete: "hardly any movement" gives the verdict incomplete. In ELK and RTK, one side cut short
   (`side_ratio`) only adds a note, because it has false alarms; it never changes the verdict.
 - Skeletons: train on our own (`data/extracted/`), approved by the user on 2026-12-14. Never mix them
@@ -76,7 +79,9 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   (e.g. worse of the two, mean, asymmetry) because labels are per recording.
   If splitting fails for a recording, fall back to side-symmetric features and log it.
 - Demo: recorded video or `--camera`; the camera was only tested with a simulated one (no camera here).
-- Tried and dropped: correcting our elbow angles towards the Kinect (agreement .67 -> .70 on unseen
+- Tried and dropped: averaging all models (test .85, but the training patients preferred it in 0 of 16
+  folds; rule set beforehand; try it on new patients), judging against one correct example of the same
+  patient (CTK .65 instead of .71), correcting our elbow angles towards the Kinect (agreement .67 -> .70 on unseen
   patients). CTK R2 fails because 9 of the 13 elbow errors are R2's, not because of bad skeletons.
 - Report/presentation: use skeleton drawings, not patient video frames, unless the licence allows.
 

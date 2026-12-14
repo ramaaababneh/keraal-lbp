@@ -48,6 +48,7 @@ import json
 import os
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -251,10 +252,13 @@ def track_both_ways(frames: list, seat, *how) -> tuple[np.ndarray, np.ndarray]:
     Left and right are corrected in each pass first. Returns the pose and, per frame, whether
     sides were swapped in either pass.
     """
-    pose, swapped = fix_sides(track(frames, seat, *how))
     if not SETTINGS["mirror"]:
-        return pose, swapped
-    flipped = track([np.ascontiguousarray(f[:, ::-1]) for f in frames], [1 - seat[0], seat[1]], *how)
+        return fix_sides(track(frames, seat, *how))
+    mirrored = [np.ascontiguousarray(f[:, ::-1]) for f in frames]
+    with ThreadPoolExecutor(2) as pool:                 # both passes at once; same result, less waiting
+        one = pool.submit(track, frames, seat, *how)
+        two = pool.submit(track, mirrored, [1 - seat[0], seat[1]], *how)
+        (pose, swapped), flipped = fix_sides(one.result()), two.result()
     flipped = flipped[:, SWAP_SIDES]
     flipped[..., 0] = 1 - flipped[..., 0]
     flipped, swapped2 = fix_sides(flipped)
@@ -263,9 +267,9 @@ def track_both_ways(frames: list, seat, *how) -> tuple[np.ndarray, np.ndarray]:
     return both, swapped | swapped2
 
 
-def extract(key: str, video: str, seat: list, scout_hits: int) -> dict:
-    start = time.time()
-    frames = read_video(video, clean=True)
+def best_pose(frames: list, seat) -> tuple[np.ndarray, np.ndarray, list]:
+    """All attempts combined: the most complete one, its gaps filled from the others. Used for the
+    training data and by the demo. Returns pose, swapped frames and the share found per attempt."""
     tries, swaps = [], []
     for side, above, confidence, backwards in SETTINGS["attempts"]:
         pose, swapped = track_both_ways(frames, seat, side, above, confidence, bool(backwards))
@@ -279,7 +283,13 @@ def extract(key: str, video: str, seat: list, scout_hits: int) -> dict:
     for i in order[1:]:
         fill = np.isnan(pose[:, 0, 0]) & got[i]
         pose[fill], swapped[fill] = tries[i][fill], swaps[i][fill]
+    return pose, swapped, [float(got[i].mean()) for i in order]
 
+
+def extract(key: str, video: str, seat: list, scout_hits: int) -> dict:
+    start = time.time()
+    frames = read_video(video, clean=True)
+    pose, swapped, shares = best_pose(frames, seat)
     ok = ~np.isnan(pose[:, 0, 0])
     centre = pose[:, [L_SH, R_SH], :2].mean(axis=1)
     jumps = int(np.nansum(np.linalg.norm(np.diff(centre, axis=0), axis=1) > MAX_JUMP))
@@ -300,7 +310,7 @@ def extract(key: str, video: str, seat: list, scout_hits: int) -> dict:
     write_json(f["visibility"], {n: [round(float(v), 4) for v in pose[t, :, 3]] if ok[t] else []
                                  for t, n in enumerate(names)})
     meta = {"key": key, "n_frames": len(frames), "found_share": round(float(ok.mean()), 4),
-            "best_attempt_share": round(float(got[order[0]].mean()), 4), "attempts": len(tries),
+            "best_attempt_share": round(shares[0], 4), "attempts": len(shares),
             "jumps": jumps, "swapped_share": round(float(swapped.sum() / max(ok.sum(), 1)), 4),
             "scout_hits": scout_hits, "warnings": warnings,
             "seconds": round(time.time() - start, 1), "skeleton_bytes": f["skeleton"].stat().st_size,

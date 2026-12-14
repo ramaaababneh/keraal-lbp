@@ -36,7 +36,7 @@ import extract_blazepose as bp
 from config import EXERCISES, FPS, MODELS, VIDEO_SIZE
 from feedback import messages
 from features import MIN_EXECUTION_S, recording_features
-from preprocess_skeletons import JOINTS, clean
+from preprocess_skeletons import clean
 from mediapipe.tasks.python import vision
 
 OUT = Path("demo_output")
@@ -162,18 +162,6 @@ def find_person(frames: list) -> list:
     return np.median(xy[near[near.sum(1).argmax()]], axis=0).tolist()
 
 
-def get_pose(frames: list, seat: list) -> np.ndarray:
-    """(T, 33, 4) with the extractor's own settings, like extract_blazepose.extract()."""
-    pose = np.full((len(frames), len(JOINTS), 4), np.nan)
-    for side, above, conf, backwards in bp.SETTINGS["attempts"]:
-        new, _ = bp.track_both_ways(frames, seat, side, above, conf, bool(backwards))
-        fill = np.isnan(pose[:, 0, 0])
-        pose[fill] = new[fill]
-        if (~np.isnan(pose[:, 0, 0])).mean() >= bp.SETTINGS["enough"]:
-            break
-    return pose
-
-
 # ------------------------------------------------------------------ assessment
 def assess(pose: np.ndarray, exercise: str, model: dict) -> dict:
     missing = float(np.isnan(pose[:, 0, 0]).mean())
@@ -284,7 +272,7 @@ def main() -> None:
             frames = [bp.remove_drawn_skeleton(f) for f in frames]
         print(f"{len(frames) / FPS:.1f} s of video. Finding the person and measuring the movement ...", flush=True)
         frames = to_training_view(frames)
-        pose = get_pose(frames, find_person(frames))
+        pose, _, _ = bp.best_pose(frames, find_person(frames))
         r = assess(pose, exercise, model)
     except CannotJudge as e:
         sys.exit(f"Cannot judge this recording: {e}")

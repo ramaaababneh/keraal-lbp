@@ -46,6 +46,16 @@ Correct / incorrect recordings in brackets. Most patients have only one kind per
 | G1A-R6 | 0.80 (8/2) | 1.00 (9/0) | 1.00 (11/0) |
 | mean ± SD over patients | 0.72 ± 0.33 | 0.68 ± 0.42 | 0.86 ± 0.20 |
 
+## Good against bad from the same patient (selected)
+
+The scores above can be high just because patients differ. Here only pairs of one correct and one incorrect recording of the same patient count: how often does the correct one score higher? 0.50 is guessing; p is the chance of doing as well with shuffled labels.
+
+| exercise | pairs | patients | correct one scores higher | p |
+|---|---|---|---|---|
+| CTK | 141 | 6 | 0.87 | below 0.001 |
+| ELK | 2 | 1 | 0.50 | too few pairs |
+| RTK | 18 | 1 | 1.00 | 0.009 |
+
 ## Which model and measurement were chosen per fold
 
 | exercise |  | folds |
