@@ -31,7 +31,7 @@ Right per patient: G1A-R1 7/7, G1A-R2 10/11, G1A-R3 4/7, G1A-R4 4/4, G1A-R5 1/1,
 
 ## Incomplete movements
 
-Flagged as incomplete, by what the physicians said.
+Recordings where the patient is told that the movement was incomplete or one side was cut short, by what the physicians said. A side cut short is a note next to the verdict.
 
 | exercise | complete | one says incomplete | both say incomplete |
 |---|---|---|---|

@@ -34,7 +34,9 @@ Sit on a chair facing the camera, 2 to 3 m away, alone in the picture, with both
 The result is printed and saved in `demo_output` as a video with the skeleton drawn on it.
 
 - `--skeleton-only` hides the person in the saved video.
-- `--camera 0` records from a camera (not tested yet: the development PC has none).
+- `--camera 0` records from a camera. You get 8 seconds to sit down (`--countdown`), and recording stops
+  after 60 seconds (`--seconds`) or when you press q. Tested with a simulated camera only, because the
+  development PC has none.
 
 ## Check this copy
 

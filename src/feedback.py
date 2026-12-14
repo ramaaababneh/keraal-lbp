@@ -109,18 +109,20 @@ def ctk_error(excess: dict) -> str:
 
 
 def messages(exercise: str, correct: bool, incomplete: str, excess: dict) -> list[str]:
-    """What the patient is told: at most two pieces of advice, most important first."""
-    if incomplete:
-        return [INCOMPLETE[incomplete]]
+    """What the patient is told: at most two pieces of advice, most important first, and a note if
+    one side was cut short. That check has false alarms, so it adds to the verdict, not replaces it."""
+    if incomplete == "movement":
+        return [INCOMPLETE["movement"]]
+    note = [INCOMPLETE["side"]] if incomplete == "side" else []
     if correct:
-        return [GOOD]
+        return [GOOD] + note
     if exercise == "ELK":
         errors = ["Error2"]                              # 40 of the 41 ELK errors
     elif exercise == "CTK":
         errors = [ctk_error(excess)]
     else:
         errors = sorted((e for e in excess if excess[e] > 0), key=lambda e: -excess[e])[:2] or [USUAL]
-    return [RULES[exercise][e][2] for e in errors]
+    return [RULES[exercise][e][2] for e in errors] + note
 
 
 def load() -> pd.DataFrame:
@@ -178,7 +180,8 @@ def main() -> None:
     pt = g.assign(ok=g["type_A"] == g["ctk_error"]).groupby("subject_key")["ok"].agg(["sum", "size"])
     L += ["Right per patient: " + ", ".join(f"{p} {r['sum']}/{r['size']}" for p, r in pt.iterrows()) + ".", ""]
 
-    L += ["## Incomplete movements", "", "Flagged as incomplete, by what the physicians said.", ""]
+    L += ["## Incomplete movements", "", "Recordings where the patient is told that the movement was incomplete or one side was cut short, "
+          "by what the physicians said. A side cut short is a note next to the verdict.", ""]
     P["kind"] = np.where(P["eval_A"].isin(["Incomplete", "Motionless"]) & P["eval_B"].isin(["Incomplete", "Motionless"]),
                          "both say incomplete", np.where(P["exclude_reason"].eq("incomplete_or_motionless"),
                                                          "one says incomplete", "complete"))

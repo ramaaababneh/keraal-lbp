@@ -3,7 +3,7 @@ Phase 8 - Demo: watch one exercise and say whether it was done correctly.
 
 Usage:
     python src/demo.py --exercise ELK --video my_video.mp4
-    python src/demo.py --exercise CTK --camera 0            press q to stop recording
+    python src/demo.py --exercise CTK --camera 0            8 s to sit down; q stops
     python src/demo.py --video G1A-Anon-CTK-R4-....mp4       test on a dataset recording
 
   --skeleton-only   draw the skeleton on an empty background (no picture of the person)
@@ -35,7 +35,7 @@ import pandas as pd
 import extract_blazepose as bp
 from config import EXERCISES, FPS, MODELS, VIDEO_SIZE
 from feedback import messages
-from features import recording_features
+from features import MIN_EXECUTION_S, recording_features
 from preprocess_skeletons import JOINTS, clean
 from mediapipe.tasks.python import vision
 
@@ -44,6 +44,8 @@ W, H = VIDEO_SIZE["G1A"]                # the picture is brought to the size use
 BONES = [(11, 12), (11, 13), (13, 15), (12, 14), (14, 16), (11, 23), (12, 24), (23, 24)]
 NAMES = {"CTK": "Hiding face / opening arms", "ELK": "Flank stretch", "RTK": "Torso rotation"}
 MAX_MISSING = 0.2                       # share of frames without a pose
+MAX_HEIGHT = 480                        # pixels; larger pictures are made smaller while reading
+MIN_SECONDS, MAX_SECONDS = 2 * MIN_EXECUTION_S, 120
 
 
 class CannotJudge(Exception):
@@ -56,45 +58,74 @@ def load_video(path: Path, fps: float | None) -> list:
     if not cap.isOpened():
         sys.exit(f"Cannot open {path}")
     fps = fps or cap.get(cv2.CAP_PROP_FPS) or 30
-    frames = []
-    while True:
-        ok, f = cap.read()
-        if not ok:
-            break
-        frames.append(f)
+
+    def stream():
+        n = 0
+        while True:
+            ok, f = cap.read()
+            if not ok or n / fps > MAX_SECONDS:
+                break
+            yield f, n / fps
+            n += 1
+        if ok:
+            print(f"Only the first {MAX_SECONDS} s of the video are used.")
+
+    frames = to_15_fps(stream())
     cap.release()
-    return to_15_fps(frames, np.arange(len(frames)) / fps)
+    return frames
 
 
-def record_camera(index: int, seconds: float) -> list:
+def record_camera(index: int, seconds: float, countdown: float) -> list:
     cap = cv2.VideoCapture(index)
     if not cap.isOpened():
         sys.exit(f"Cannot open camera {index}")
-    frames, times, start = [], [], cv2.getTickCount()
-    print("Recording. Do the exercise twice, then press q in the video window.")
-    while True:
-        ok, f = cap.read()
-        t = (cv2.getTickCount() - start) / cv2.getTickFrequency()
-        if not ok or t > seconds:
-            break
-        frames.append(f)
-        times.append(t)
-        cv2.imshow("Recording - press q to stop", cv2.flip(f, 1))
-        if cv2.waitKey(1) & 0xFF == ord("q"):
-            break
-    cap.release()
-    cv2.destroyAllWindows()
-    return to_15_fps(frames, np.array(times))
+    print(f"Sit down: recording starts in {countdown:.0f} s and stops after {seconds:.0f} s, "
+          "or when q is pressed in the video window. Do the exercise twice.", flush=True)
+
+    def stream():
+        start = cv2.getTickCount()
+        while True:
+            ok, f = cap.read()
+            t = (cv2.getTickCount() - start) / cv2.getTickFrequency() - countdown
+            if not ok or t > seconds:
+                break
+            view = cv2.flip(f, 1)
+            text = f"Starts in {-t:.0f} s" if t < 0 else f"Recording {t:.0f} s - q to stop"
+            cv2.putText(view, text, (20, 50), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (40, 90, 230), 3, cv2.LINE_AA)
+            cv2.imshow("Keraal demo", view)
+            if cv2.waitKey(1) & 0xFF == ord("q"):
+                break
+            if t >= 0:
+                yield f, t
+
+    try:
+        return to_15_fps(stream())
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
 
 
-def to_15_fps(frames: list, times: np.ndarray) -> list:
-    """The frame nearest to every 1/15 s."""
-    if len(frames) < 2:
-        raise CannotJudge("The video has no usable frames.")
-    want = np.arange(0, times[-1] + 1e-6, 1 / FPS)
-    i = np.clip(np.searchsorted(times, want), 1, len(times) - 1)
-    i -= (want - times[i - 1]) < (times[i] - want)
-    return [frames[k] for k in i]
+def smaller(f: np.ndarray) -> np.ndarray:
+    """At most MAX_HEIGHT high, so that a minute of HD video fits in memory."""
+    h, w = f.shape[:2]
+    return f if h <= MAX_HEIGHT else cv2.resize(f, (round(w * MAX_HEIGHT / h), MAX_HEIGHT), interpolation=cv2.INTER_AREA)
+
+
+def to_15_fps(stream) -> list:
+    """From (frame, seconds) pairs, the frame nearest to every 1/15 s. Keeps only those in memory."""
+    out, last, first = [], None, None
+    for f, t in stream:
+        first = t if first is None else first
+        t, f = t - first, smaller(f)
+        while len(out) / FPS <= t:
+            want = len(out) / FPS
+            out.append(last[0] if last and want - last[1] < t - want else f)
+        last = (f, t)
+    if last and len(out) / FPS <= last[1] + 1e-6:
+        out.append(last[0])
+    if len(out) < MIN_SECONDS * FPS:
+        raise CannotJudge(f"The video is shorter than {MIN_SECONDS} s. Do the whole exercise, twice.")
+    return out
 
 
 # ------------------------------------------------------------------ pose
@@ -157,7 +188,7 @@ def assess(pose: np.ndarray, exercise: str, model: dict) -> dict:
     score = float(m["model"].score(X[m["columns"]])[0])
     correct = score >= m["threshold"]
     excess, incomplete = m["rules"].excess(f), m["rules"].incomplete(f)
-    return {"exercise": exercise, "result": "incomplete" if incomplete else "correct" if correct else "incorrect",
+    return {"exercise": exercise, "result": "incomplete" if incomplete == "movement" else "correct" if correct else "incorrect",
             "feedback": messages(exercise, correct, incomplete, excess),
             "score": round(score, 3), "threshold": round(float(m["threshold"]), 3), "model": m["name"],
             "split_ok": bool(split["ok"]), "split_s": round(split["split"] / FPS, 1),
@@ -231,6 +262,7 @@ def main() -> None:
     ap.add_argument("--model", type=Path)
     ap.add_argument("--fps", type=float)
     ap.add_argument("--seconds", type=float, default=60, help="longest camera recording")
+    ap.add_argument("--countdown", type=float, default=8, help="seconds to sit down before the camera records")
     ap.add_argument("--skeleton-only", action="store_true")
     args = ap.parse_args()
 
@@ -246,7 +278,7 @@ def main() -> None:
     model = joblib.load(model_path)
 
     try:
-        frames = record_camera(args.camera, args.seconds) if args.video is None else \
+        frames = record_camera(args.camera, args.seconds, args.countdown) if args.video is None else \
             load_video(args.video, args.fps or (FPS if known else None))
         if known:                                       # these videos have a skeleton drawn on them
             frames = [bp.remove_drawn_skeleton(f) for f in frames]

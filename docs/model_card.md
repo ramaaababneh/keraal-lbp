@@ -14,7 +14,7 @@ Input: a video of one person sitting on a chair, facing the camera, doing one ex
 | RTK | torso rotation | one side, then the other |
 
 Output: *correct*, *incorrect* with one or two sentences saying what to change, or *incomplete* when
-there is hardly any movement or, in ELK and RTK, when one side was cut short.
+there is hardly any movement. In ELK and RTK a note is added when one side was cut short.
 
 Steps: video at 15 frames per second -> BlazePose skeleton (MediaPipe 1.4.0, heavy model) locked onto
 the seated person -> split into the two executions -> measurements per execution -> one model per
@@ -87,15 +87,22 @@ Full tables: `results/evaluation_summary.md`, `results/feedback_summary.md`, `re
   be more certain than its labels. On those recordings this system sides with physician A in 54% and
   with the stricter physician B in 46%.
 - **Whole patients can go wrong.** For CTK, 11 of the 12 recordings of patient R2 are misjudged when the
-  system has not seen that patient: incorrect movements are called correct.
+  system has not seen that patient: incorrect movements are called correct. The skeletons are not the
+  cause (the Kinect shows the same movement). This patient opens the elbows too wide, an error the other
+  five rarely make: 9 of the 13 such recordings are theirs. More patients are needed to learn it.
 - **Choices made on all six patients.** Kinect data of all six patients (not their labels) was used to
   choose the pose settings, the split signal and the RTK measurements. Which measurements belong to
   which error comes from the written definitions, but results were seen while the list was finalised. The idea
   for the cut-short check came from the incomplete recordings of all patients (its limit is learned from
   training patients only). The body-size fix of 2026-12-14 was chosen without labels or scores.
 - **Incomplete movements are only partly caught.** Of the 21 recordings both physicians call incomplete or
-  motionless, 12 are flagged, 4 are called incorrect and 5 are called correct. The check also flags 6 of
-  the 38 correct RTK and 1 of the 12 correct ELK recordings. It is off for CTK (no examples).
+  motionless, 12 are told so, mostly as a note that one side was cut short. Of the other 9, 4 are called
+  incorrect and 5 correct. The note also appears on 6 of the 38 correct RTK and 1 of the 12 correct ELK
+  recordings, so it does not change the verdict. It is off for CTK (no examples).
+- **Live camera.** Tested with a simulated camera (same verdict and score as the video), not a real one.
+- **Difficult videos.** The demo finds the seat from one video, the main analysis from all videos of a
+  patient. Scores agree within 0.02 on 17 of 18 test recordings; on one with blank frames they differed
+  by 0.38 (same verdict).
 - **Filming.** All training videos show one seated patient from the front at about the same distance,
   480x360 pixels, with a blurred face. Other views, standing patients or wide clothes are untested.
 - No new patients, other hospitals or healthy people were tested.
