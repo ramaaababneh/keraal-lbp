@@ -37,8 +37,15 @@ SEED = 0
 RAW = Path("data/raw")
 PROCESSED = Path("data/processed")
 EXTRACTED = Path("data/extracted")      # our own BlazePose skeletons (Phase 4)
+MODELS = Path("models")                 # trained models for the demo
 RESULTS = Path("results")
 FIGURES = RESULTS / "figures"
+
+# ---------------------------------------------------------------- skeletons used for training
+#   own     : data/extracted, made by extract_blazepose.py (the demo uses the same extractor)
+#   shipped : the dataset's own BlazePose files (faulty, kept for comparison)
+# Never mix the two: the source would give away patient and label.
+SKELETON_SOURCE = "own"
 
 # ---------------------------------------------------------------- pose model (extraction AND demo)
 # "heavy" follows the arms clearly better than "full" here and still runs at about 25 fps on this PC.

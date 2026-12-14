@@ -1,4 +1,4 @@
-Label policy: consensus | dropped flags: ['broken_skeleton', 'joints_missing_over_10pct'] | leave-one-patient-out (6 folds: G1A-R1, G1A-R2, G1A-R3, G1A-R4, G1A-R5, G1A-R6)
+Label policy: consensus | dropped flags: ['zero_frames', 'broken_skeleton', 'missing_over_20pct'] | leave-one-patient-out (6 folds: G1A-R1, G1A-R2, G1A-R3, G1A-R4, G1A-R5, G1A-R6)
 
 === 1. Correct(1) / Incorrect(0) counts under each policy, before quality exclusions ===
 -- y_consensus
@@ -25,18 +25,16 @@ G1A   CTK            39         44
 === 2. Final dataset used (include=1) ===
 y               correct  incorrect  All
 group exercise                         
-G1A   CTK            39         31   70
-      ELK            12         38   50
-      RTK            36          7   43
-All                  87         76  163
+G1A   CTK            39         32   71
+      ELK            12         40   52
+      RTK            38          7   45
+All                  89         79  168
 
 === 3. Excluded recordings by reason ===
-group                                              G1A
-exclude_reason                                        
-annotator_disagreement                              51
-incomplete_or_motionless                            29
-quality:broken_skeleton                              4
-quality:broken_skeleton+joints_missing_over_10pct    3
+group                     G1A
+exclude_reason               
+annotator_disagreement     52
+incomplete_or_motionless   30
 
 === 4. Per test patient: correct / incorrect per exercise (a fold needs both to measure accuracy) ===
 y                     correct  incorrect
@@ -51,56 +49,46 @@ G1A-R3      CTK             2          7
             ELK             2          1
             RTK             0          4
 G1A-R4      CTK            10          4
-            ELK             0         11
-            RTK            12          0
+            ELK             0         13
+            RTK            13          0
 G1A-R5      CTK            11          1
             ELK             0         13
             RTK             5          0
-G1A-R6      CTK             8          1
+G1A-R6      CTK             8          2
             ELK             9          0
-            RTK            10          0
+            RTK            11          0
 
   patient-exercise cells with only one class: 10 of 18
 
 === 5. Error type and body part among included incorrect recordings ===
 error_type      Error1  Error2  Error3
 group exercise                        
-G1A   CTK           18       0      13
-      ELK            0      38       0
+G1A   CTK           18       1      13
+      ELK            0      40       0
       RTK            1       6       0
 
 body_part       BothArms  LeftArm  RightArm  Spine
 group exercise                                    
-G1A   CTK             29        2         0      0
-      ELK              0        0         1     37
+G1A   CTK             29        2         1      0
+      ELK              0        0         1     39
       RTK              1        0         0      6
 
 === 6. Timing check: annotation time vs skeleton length (needed before temporal localisation) ===
-  G1A: anno_end / skeleton_duration  min/q1/median/q3/max = [1.0, 1.0, 1.0, 1.068, 453.286]
-  G1A: anno_end - skeleton_duration (s) min/median/max = [0.0, 0.0, 34.4]
+  G1A: anno_end / skeleton_duration  min/q1/median/q3/max = [1.0, 1.0, 1.0, 1.0, 1.0]
+  G1A: anno_end - skeleton_duration (s) min/median/max = [0.0, 0.0, 0.0]
   Examples (key | skeleton frames | skeleton s at 15fps | annotated end s):
-    G1A-RTK-R5-Roscoff-034 | 414 | 27.6 | 29.33
+    G1A-RTK-R5-Roscoff-034 | 440 | 29.33 | 29.33
     G1A-ELK-R3-Brest-070 | 391 | 26.07 | 26.07
     G1A-ELK-R1-Brest-059 | 374 | 24.93 | 24.93
-    G1A-ELK-R6-Roscoff-018 | 469 | 31.27 | 37.33
-    G1A-ELK-R6-Roscoff-006 | 516 | 34.4 | 35.0
-    G1A-ELK-R6-Roscoff-044 | 209 | 13.93 | 36.07
-  temporal errors ending after the last skeleton frame: 5 of 101
-    G1A-CTK-R6-Roscoff-040 | ends at frame 262 | skeleton has 233
-    G1A-CTK-R6-Roscoff-082 | ends at frame 129 | skeleton has 3
-    G1A-ELK-R4-Roscoff-009 | ends at frame 89 | skeleton has 2
-    G1A-ELK-R4-Roscoff-036 | ends at frame 83 | skeleton has 1
-    G1A-RTK-R6-Roscoff-045 | ends at frame 407 | skeleton has 320
+    G1A-ELK-R6-Roscoff-018 | 560 | 37.33 | 37.33
+    G1A-ELK-R6-Roscoff-006 | 525 | 35.0 | 35.0
+    G1A-ELK-R6-Roscoff-044 | 541 | 36.07 | 36.07
+  temporal errors ending after the last skeleton frame: 0 of 101
 
 === 7. Skeletons with over 2 s of frames missing (flag length_mismatch) ===
-  Frames were dropped and the rest renumbered, so frame numbers do not match annotation times.
-  all recordings: 61 of 250;  included recordings: 43 of 163
+  Only the shipped files do this: frames were dropped there and the rest renumbered.
+  all recordings: 0 of 250;  included recordings: 0 of 168
 
-subject_key         G1A-R1  G1A-R4  G1A-R5  G1A-R6  All
-exercise y                                             
-CTK      correct         0       2       0       7    9
-         incorrect       0       0       0       1    1
-ELK      correct         0       0       0       8    8
-         incorrect       2       4       3       0    9
-RTK      correct         0       8       1       7   16
-All                      2      14       4      23   43
+Empty DataFrame
+Columns: []
+Index: []

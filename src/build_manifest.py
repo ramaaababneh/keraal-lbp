@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from config import GROUP_FOLDERS, GROUPS, PROCESSED, RAW
+from config import EXTRACTED, GROUP_FOLDERS, GROUPS, PROCESSED, RAW, SKELETON_SOURCE
 
 # folder name -> (column name, token in the file name to remove to get the recording key)
 MODALITIES = {
@@ -125,6 +125,10 @@ def main(raw: Path, out: Path) -> None:
         }
         for c in path_cols:
             row[c] = rec.get(c, "")
+        # the skeleton the whole pipeline uses (our files have the same names as the shipped ones)
+        shipped = rec.get("path_blazepose", "")
+        own = EXTRACTED / "blazepose" / Path(shipped).name
+        row["path_skeleton"] = own.as_posix() if SKELETON_SOURCE == "own" and shipped else shipped
         row["n_frames_blazepose"] = count_frames(Path(rec["path_blazepose"])) if rec.get("path_blazepose") else ""
         manifest.append(row)
 

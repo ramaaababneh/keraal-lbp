@@ -7,3 +7,4 @@ __pycache__/
 archive/
 models/mediapipe/
 results/figures/skeleton_overlay/
+demo_output/

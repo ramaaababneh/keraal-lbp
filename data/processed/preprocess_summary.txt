@@ -1,14 +1,14 @@
-Recordings processed: 163  ->  X shape (163, 100, 33, 3)
+Recordings processed: 250, of which included: 168  ->  X shape (168, 100, 33, 3)
 
 === 1. Raw BlazePose x/y value range per group (0..1 means fractions of the image) ===
-  G1A: min 0.089  max 1.807
+  G1A: min 0.003  max 0.978
   joint names not matched to the 33 BlazePose names (file order used instead): none
 
 === 2. Frame-rate check (median per group) ===
   group  frames first key  key step  frames/anno_s  (last_key+1)/anno_s  kinect_rows/anno_s
-  G1A       354         1       1.0          15.00                15.04               15.00
+  G1A       390         1       1.0          15.00                15.04               15.00
   Expected: 15. Kinect rows give it for every recording (min 15.00, max 15.00).
-  BlazePose files more than 5% below 15 (missing frames): 45 of 163
+  BlazePose files more than 5% below 15 (missing frames): 0 of 250
 
 === 3. Missing joint values (share of NaN before interpolation) ===
-  G1A: median 0.000%  max 0.000%  recordings over 5%: 0
+  G1A: median 0.000%  max 9.273%  recordings over 5%: 14

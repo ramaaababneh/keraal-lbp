@@ -17,14 +17,15 @@ right mixed up are corrected in the same way as ours (bp_wrist_r_as_shipped = wi
 Kinect is the independent reference: another sensor, with every frame for every recording.
 Columns starting with own_ are our skeletons, bp_ the shipped BlazePose; *_r are correlations
 over time with Kinect, rot_*_mae is the mean absolute difference in degrees after removing each
-signal's median. The shipped files are only compared where they have all their frames.
+signal's median. blank_frames are video frames without any picture (one flat colour): nobody can be
+found there, so missing_visible counts only missing frames that do have a picture. The shipped files are only compared where they have all their frames.
 """
 import numpy as np
 import pandas as pd
 from scipy.ndimage import median_filter
 
 from config import EXERCISES, FPS, PROCESSED, RESULTS, VIDEO_SIZE
-from extract_blazepose import SWAP_SIDES, fix_sides, outputs, read_json
+from extract_blazepose import SWAP_SIDES, fix_sides, outputs, read_json, read_video
 from preprocess_skeletons import fill_missing, load_blazepose
 
 L_SH, R_SH, L_WR, R_WR, L_HIP, R_HIP = 11, 12, 15, 16, 23, 24
@@ -33,6 +34,7 @@ MAIN = [0, 11, 12, 13, 14, 15, 16, 23, 24]  # nose, shoulders, elbows, wrists, h
 K_L_SH, K_R_SH, K_L_WR, K_R_WR, K_L_HIP, K_R_HIP = 4, 8, 6, 10, 12, 16
 COMPLETE = 2        # a shipped file lacking at most this many frames counts as complete
 SMOOTH = 9          # frames, median filter before comparing signals
+BLANK = 3           # grey levels, a frame varying less than this is blank
 JUMP = 0.25         # torso lengths between two frames (shoulder centre)
 
 
@@ -83,6 +85,7 @@ def check(r) -> dict:
     meta = read_json(outputs(r.key)["meta"])
     own_raw, _, _ = load_blazepose(outputs(r.key)["skeleton"])
     found = ~np.isnan(own_raw[:, 0, 0])
+    blank = np.array([f.std(axis=(0, 1)).max() < BLANK for f in read_video(r.path_video)])
     own, _ = fill_missing(own_raw)
     own = scaled(own, r.group)
     k = np.loadtxt(r.path_kinect).reshape(-1, 25, 7)[:, :, :3]
@@ -93,6 +96,7 @@ def check(r) -> dict:
            "video_frames": meta["n_frames"], "own_frames": len(own), "kinect_frames": len(k),
            "annotated_frames": round(r.anno_end_s * FPS), "swapped_share": meta["swapped_share"],
            "missing_share": float((~found).mean()),
+           "blank_frames": int(blank.sum()), "missing_visible": int((~found & ~blank).sum()),
            "jumps": int((np.linalg.norm(np.diff(centre, axis=0), axis=1) > JUMP * torso).sum()),
            "bp_missing_frames": r.bp_missing_frames, **compare("own", own, k)}
     if r.bp_missing_frames <= COMPLETE:
@@ -114,6 +118,7 @@ def check(r) -> dict:
 def main() -> None:
     lab = pd.read_csv(PROCESSED / "labels.csv")
     lab = lab.merge(pd.read_csv(PROCESSED / "splits.csv")[["key", "include"]], on="key")
+    lab = lab.merge(pd.read_csv(PROCESSED / "manifest.csv")[["key", "path_video"]], on="key")
     todo = [k for k in lab["key"] if not outputs(k)["meta"].is_file()]
     if todo:
         print(f"WARNING: {len(todo)} recordings are not extracted yet and are left out")
@@ -127,6 +132,9 @@ def main() -> None:
          f"  frames = video frames = {FPS} x annotated seconds (within 1): {ok.sum()} of {len(d)}",
          f"  frames with nobody found: {(d.missing_share * d.own_frames).sum():.0f} of {d.own_frames.sum()}; "
          f"recordings missing over 5%: {(d.missing_share > .05).sum()}; worst {d.missing_share.max():.1%}",
+         f"  blank video frames: {d.blank_frames.sum()} in {(d.blank_frames > 0).sum()} recordings; "
+         f"missing although there is a picture: {d.missing_visible.sum()} frames, "
+         f"at most {d.missing_visible.max()} in one recording",
          f"  recordings with position jumps: {(d.jumps > 0).sum()}; over 5 jumps: {(d.jumps > 5).sum()}", "",
          "=== 2. Wrist movement vs Kinect (median correlation; 1 = same movement) ===",
          d.pivot_table(index="exercise", columns="patient", values="own_wrist_r", aggfunc="median")

@@ -25,10 +25,16 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   (61 recordings lack more than 2 s; 43 of the 163 included; 41 of those from Roscoff, 33 correct),
   so their timing cannot be trusted. Our own extraction (Phase 4) replaces them.
 - In 32 recordings the shipped BlazePose and OpenPose skeletons are in different places
-  (`results/skeleton_check.csv`, mostly R4). Which one is on the patient is NOT settled: a spot check
-  of CTK-R4-007 found BlazePose at R4's usual position and size, and OpenPose on a smaller, higher
-  figure (possibly someone else). Verify on video frames before concluding.
-- The shipped OpenPose files are mirrored left-right relative to BlazePose.
+  (`results/skeleton_check.csv`, mostly R4). Settled in Phase 4: either one can be wrong. Shipped
+  BlazePose often follows a second person at the image edge; OpenPose often locks onto a fixed spot
+  (0.64, 0.28) in R4. Our own skeletons are on the patient (checked by the user on overlay images).
+- The shipped BlazePose files are mirrored left-right compared with the video; OpenPose matches it.
+- The videos have an **orange skeleton drawn on the patient**. It makes MediaPipe lose the patient and
+  mix up left and right, so `extract_blazepose.py` paints it over in memory. The demo's videos have none.
+- Faces are blurred in the videos. Wrists are unreliable while the hands are at the face (CTK).
+- BlazePose (shipped and ours) swaps left and right in some frames; `fix_sides()` corrects this
+  because patients face the camera. The shipped ELK R1 files are badly affected.
+- Some R4/R5 videos have blank (flat grey) frames, about one in 12; nobody can be found there.
 - Annotations: `.anvil` files, UTF-16 XML, annotatorA / annotatorB. Tracks: "Global evaluation"
   (Correct | Incorrect | Incomplete | Motionless), "Global error" (type Error1/2/3/Other,
   severity, bodyPart), "Temporal error" (start/end in seconds). Ignore the stray `.anvil` file.
@@ -49,9 +55,13 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   repeat the full movement" using range-of-motion and duration checks.
 - Error feedback: CTK Error1-vs-Error3 classifier + rule checks; ELK incorrect = Error2;
   RTK rule checks. Rule thresholds are learned from training folds only.
-- Skeletons: Phase 4 runs before Phase 2. Extract our own from every video frame with a pinned
-  MediaPipe version, locked onto the patient. Train on our own skeletons once checked
-  (the demo must use the same extractor and landmark type).
+- Skeletons: train on our own (`data/extracted/`), approved by the user on 2026-12-14. Never mix them
+  with the shipped ones: which source a recording came from would give away patient and label.
+  The demo must use the same extractor (`src/extract_blazepose.py`) and settings.
+- Torso rotation: use the shoulder line alone, not shoulders relative to hips (hip depth is too noisy;
+  checked against Kinect).
+- Working mode: the user asked on 2026-12-14 to go on through the remaining phases without waiting for
+  approval. Still commit and report after each phase.
 - Executions: split each recording into its two executions, mirror each to one canonical side,
   compute features per execution, then combine them into recording-level features
   (e.g. worse of the two, mean, asymmetry) because labels are per recording.

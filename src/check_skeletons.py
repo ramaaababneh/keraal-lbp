@@ -49,7 +49,7 @@ def main() -> None:
         dist = dist[~np.isnan(dist)]
         off = float((dist > OFF_LIMIT).mean()) if len(dist) else np.nan
         rows.append({"key": r.key, "exercise": r.exercise, "subject_key": r.subject_key, "include": r.include,
-                     "y": r.y, "bp_n_frames": r.bp_n_frames, "bp_missing_frames": r.bp_missing_frames,
+                     "y": r.y, "bp_missing_frames": r.bp_missing_frames,
                      "offset_median": round(float(np.median(dist)), 2) if len(dist) else np.nan,
                      "share_off": round(off, 3), "other_position": int(off > 0.5)})
     d = pd.DataFrame(rows)

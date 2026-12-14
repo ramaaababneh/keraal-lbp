@@ -4,17 +4,23 @@ Step 5 - Turn BlazePose files into model-ready arrays.
 Usage:
     python src/preprocess_skeletons.py
 
-Reads splits.csv (Step 4) and the BlazePose files for every included recording.
+Reads splits.csv (Step 4) and the skeleton files (config.SKELETON_SOURCE).
 Never changes raw data. Writes into the same folder:
 
   skeletons_fixed.npz      X: (N, 100, 33, 3) float32, every recording resampled
                            to 100 time steps, plus keys, y, fold, group, exercise,
-                           error_type, subject_key in the same order
+                           error_type, subject_key in the same order; included
+                           recordings only
   skeletons_raw.npz        one normalised (T, 33, 3) array per recording at its
-                           original length, stored under its key (for DTW / timing work)
+                           original length, stored under its key; every recording with a
+                           usable skeleton, also the ones excluded for their label (the
+                           disputed ones are scored separately)
   preprocess_summary.txt   coordinate ranges, frame-rate check, missing data
   sanity_wrist_height.png  mean wrist height over time, correct vs incorrect,
                            per exercise: a quick check that the signal is there
+
+First, missing frames are filled by straight lines between their neighbours, and a short
+median filter (MEDIAN_FRAMES) removes jumps of one or two frames.
 
 Normalisation, in this order:
   1. x and z multiplied by the video's width/height ratio (BlazePose x, y are
@@ -31,10 +37,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.ndimage import median_filter
 
 from config import EXERCISES, FPS, PROCESSED, VIDEO_SIZE
 
 T_FIXED = 100
+MEDIAN_FRAMES = 5       # 1/3 s
 
 JOINTS = ["Nose", "Left_eye_inner", "Left_eye", "Left_eye_outer", "Right_eye_inner", "Right_eye",
           "Right_eye_outer", "Left_ear", "Right_ear", "Mouth_left", "Mouth_right", "Left_shoulder",
@@ -110,6 +118,12 @@ def fill_missing(arr: np.ndarray) -> tuple[np.ndarray, float]:
     return flat.reshape(arr.shape), nan_share
 
 
+def clean(arr: np.ndarray, group: str = "G1A") -> np.ndarray:
+    """Raw (T, 33, 3) skeleton -> filled, jump-free and normalised. The demo uses this too."""
+    filled = median_filter(fill_missing(arr)[0], size=(MEDIAN_FRAMES, 1, 1), mode="nearest")
+    return normalise(filled, group)
+
+
 def normalise(arr: np.ndarray, group: str) -> np.ndarray:
     w, h = VIDEO_SIZE[group]
     a = arr.copy()
@@ -141,16 +155,16 @@ def count_lines(path) -> int:
 
 def main(proc: Path) -> None:
     sp = pd.read_csv(proc / "splits.csv", dtype={"error_type": str}).fillna({"error_type": ""})
-    sp = sp[sp["include"] == 1].reset_index(drop=True)
+    sp = sp[~sp["exclude_reason"].fillna("").str.startswith("quality")].reset_index(drop=True)
     lab = pd.read_csv(proc / "labels.csv")[["key", "anno_end_s"]]
     sp = sp.merge(lab, on="key", how="left")
 
     fixed, raw, rows = [], {}, []
     for r in sp.itertuples():
-        arr, fkeys, info = load_blazepose(r.path_blazepose)
+        arr, fkeys, info = load_blazepose(r.path_skeleton)
         raw_range = (np.nanmin(arr[..., :2]), np.nanmax(arr[..., :2])) if np.isfinite(arr).any() else (np.nan, np.nan)
-        arr, nan_share = fill_missing(arr)
-        norm = normalise(arr, r.group)
+        nan_share = fill_missing(arr)[1]
+        norm = clean(arr, r.group)
         raw[r.key] = norm.astype(np.float32)
         fixed.append(resample(norm))
         steps = np.diff(fkeys)
@@ -161,8 +175,10 @@ def main(proc: Path) -> None:
                      "anno_end_s": r.anno_end_s, "kinect_rows": count_lines(r.path_kinect),
                      "nan_share": nan_share, "raw_min_xy": raw_range[0], "raw_max_xy": raw_range[1],
                      "unmatched": ";".join(info["unmatched_names"])})
-    X = np.stack(fixed)
+    used = (sp["include"] == 1).values
+    X = np.stack(fixed)[used]
     meta = pd.DataFrame(rows)
+    n_all, sp = len(sp), sp[used].reset_index(drop=True)
 
     np.savez_compressed(proc / "skeletons_fixed.npz", X=X, keys=sp["key"].values, y=sp["y"].values,
                         fold=sp["fold"].values, group=sp["group"].values, exercise=sp["exercise"].values,
@@ -171,7 +187,7 @@ def main(proc: Path) -> None:
     meta.to_csv(proc / "preprocess_meta.csv", index=False)
 
     # ------------------------------------------------ summary
-    L = [f"Recordings processed: {len(X)}  ->  X shape {X.shape}", ""]
+    L = [f"Recordings processed: {n_all}, of which included: {len(X)}  ->  X shape {X.shape}", ""]
     L += ["=== 1. Raw BlazePose x/y value range per group (0..1 means fractions of the image) ==="]
     for g, d in meta.groupby("group"):
         L.append(f"  {g}: min {d.raw_min_xy.min():.3f}  max {d.raw_max_xy.max():.3f}")

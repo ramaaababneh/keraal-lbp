@@ -56,8 +56,6 @@ Temporal error rows: 101 (A=87, B=14)
   recordings with no subject ID: 0
 
 === 6. Data-quality flags ===
-  length_mismatch: 61
-  broken_skeleton: 7
-  joints_missing_over_10pct: 3
+  none
 
   Overall BlazePose JSON structure seen: wrapped in 'positions'=247, dict=3

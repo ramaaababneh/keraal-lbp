@@ -9,10 +9,11 @@ files they point to. Never changes raw data. Writes into the same folder:
 
   labels.csv            one row per labelled recording: subject, both annotators'
                         labels, agreement flags, BlazePose quality figures
-                        (bp_missing_frames = annotated seconds x FPS - skeleton frames)
+                        sk_* columns describe the skeleton used for training
+                        (config.SKELETON_SOURCE), bp_* columns the shipped BlazePose file;
+                        *_missing_frames = annotated seconds x FPS - frames with a pose
   temporal_errors.csv   one row per time-stamped error. start_frame / end_frame count
-                        from the start of the VIDEO at config.FPS; they only match the
-                        shipped skeleton's frame numbers where bp_missing_frames is ~0
+                        from the start of the VIDEO at config.FPS, like our own skeletons
   labels_summary.txt    label counts, annotator agreement (Cohen's kappa),
                         subjects, data-quality flags
 
@@ -151,13 +152,19 @@ def main(proc: Path) -> None:
     # --- BlazePose quality
     q = lab["path_blazepose"].map(blazepose_quality).apply(pd.Series)
     lab = pd.concat([lab, q], axis=1)
+    q = lab["path_skeleton"].map(blazepose_quality).apply(pd.Series)
+    lab["sk_n_frames"] = q["bp_n_frames"]          # all frames, also those without a pose
+    lab["sk_found_frames"] = q["bp_frames_33_joints"]
+    lab["sk_max_frame_gap"] = q["bp_max_frame_gap"]
+    lab["sk_duration_s"] = (lab["sk_n_frames"] / FPS).round(2)
     lab["bp_duration_s"] = (lab["bp_n_frames"] / FPS).round(2)
 
     # annotated video length (end of the global element) vs skeleton length
     glob = ann[ann["track_n"] == "global evaluation"].copy()
     glob["end_f"] = pd.to_numeric(glob["end"], errors="coerce")
     lab["anno_end_s"] = lab["key"].map(glob.groupby("key")["end_f"].max()).round(2)
-    lab["bp_missing_frames"] = (lab["anno_end_s"] * FPS - lab["bp_n_frames"]).round().clip(lower=0).astype(int)
+    for name, n in (("bp", lab["bp_n_frames"]), ("sk", lab["sk_found_frames"])):
+        lab[f"{name}_missing_frames"] = (lab["anno_end_s"] * FPS - n).round().clip(lower=0).astype(int)
 
     # --- temporal errors table
     te = ann[ann["track_n"] == "temporal error"]
@@ -170,24 +177,24 @@ def main(proc: Path) -> None:
                       "end_frame": int(round(end * FPS)) if pd.notna(end) else "",
                       "type": attrs.get("type", ""), "severity": attrs.get("evaluation", ""),
                       "bodypart": attrs.get("bodypart", "")})
-    temporal = pd.DataFrame(trows).merge(lab[["key", "bp_n_frames", "bp_missing_frames"]], on="key", how="left")
+    temporal = pd.DataFrame(trows).merge(lab[["key", "sk_n_frames", "sk_missing_frames"]], on="key", how="left")
 
     # --- quality flags
-    med = lab.groupby("group")["bp_n_frames"].transform("median")
+    med = lab.groupby("group")["sk_n_frames"].transform("median")
     flags = []
     for _, r in lab.iterrows():
         f = []
-        if r["bp_n_frames"] == 0:
+        if r["sk_found_frames"] == 0:
             f.append("zero_frames")
-        elif r["bp_n_frames"] < MIN_SKELETON_S * FPS:
+        elif r["sk_found_frames"] < MIN_SKELETON_S * FPS:
             f.append("broken_skeleton")
-        if r["bp_n_frames"] > 3 * med[_]:
+        if r["sk_n_frames"] > 3 * med[_]:
             f.append("over_3x_group_median")
-        if r["bp_n_frames"] and r["bp_frames_33_joints"] < 0.9 * r["bp_n_frames"]:
-            f.append("joints_missing_over_10pct")
-        if r["bp_max_frame_gap"] not in ("", None) and r["bp_max_frame_gap"] > 5:
+        if r["sk_n_frames"] and r["sk_found_frames"] < 0.8 * r["sk_n_frames"]:
+            f.append("missing_over_20pct")
+        if r["sk_max_frame_gap"] not in ("", None) and r["sk_max_frame_gap"] > 5:
             f.append("frame_gap_over_5")
-        if pd.notna(r["anno_end_s"]) and r["bp_n_frames"] and abs(r["anno_end_s"] - r["bp_duration_s"]) > MAX_LENGTH_DIFF_S:
+        if pd.notna(r["anno_end_s"]) and r["sk_n_frames"] and abs(r["anno_end_s"] - r["sk_duration_s"]) > MAX_LENGTH_DIFF_S:
             f.append("length_mismatch")
         if not r["eval_A"] or not r["eval_B"]:
             f.append("missing_global_eval")
@@ -202,8 +209,9 @@ def main(proc: Path) -> None:
             "severity_A", "severity_B", "severity_agree", "bodypart_A", "bodypart_B", "bodypart_agree",
             "n_temporal_A", "n_temporal_B",
             "bp_n_frames", "bp_frames_33_joints", "bp_max_frame_gap", "bp_duration_s", "anno_end_s",
-            "bp_missing_frames",
-            "bp_top_level", "bp_file_kb", "qc_flags", "path_blazepose", "path_kinect"]
+            "bp_missing_frames", "bp_top_level", "bp_file_kb",
+            "sk_n_frames", "sk_found_frames", "sk_missing_frames", "sk_duration_s", "qc_flags",
+            "path_skeleton", "path_blazepose", "path_kinect"]
     lab[keep].to_csv(proc / "labels.csv", index=False)
     temporal.to_csv(proc / "temporal_errors.csv", index=False)
 
@@ -255,7 +263,7 @@ def main(proc: Path) -> None:
     L += ["=== 6. Data-quality flags ==="]
     fc = Counter(f for s in lab["qc_flags"] for f in s.split(";") if f)
     L += [f"  {f}: {n}" for f, n in fc.most_common()] or ["  none"]
-    zero = lab[lab["bp_n_frames"] == 0]
+    zero = lab[lab["sk_found_frames"] == 0]
     if len(zero):
         L += ["", "  Zero-frame BlazePose files (key | file size KB | JSON top level | annotated length s):"]
         L += [f"    {r.key} | {r.bp_file_kb} | {r.bp_top_level} | {r.anno_end_s}" for r in zero.itertuples()]

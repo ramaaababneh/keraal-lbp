@@ -22,7 +22,7 @@ import pandas as pd
 from config import FPS, LABEL_POLICY, MAX_LENGTH_DIFF_S, PROCESSED, SEED
 
 # recordings with these Step 3 quality flags are excluded ("length_mismatch" is reported, not excluded)
-DROP_FLAGS = ["broken_skeleton", "joints_missing_over_10pct"]
+DROP_FLAGS = ["zero_frames", "broken_skeleton", "missing_over_20pct"]
 # global evaluations that are not part of the correct/incorrect task
 NON_TASK_EVALS = ["Incomplete", "Motionless"]
 TASK = {"Correct": 1, "Incorrect": 0}
@@ -75,7 +75,8 @@ def main(proc: Path) -> None:
 
     out_cols = ["key", "group", "exercise", "exercise_name", "subject_key", "fold", "include",
                 "exclude_reason", "y", "y_consensus", "y_A", "y_strict", "error_type", "body_part", "severity",
-                "eval_A", "eval_B", "bp_n_frames", "bp_missing_frames", "path_blazepose", "path_kinect"]
+                "eval_A", "eval_B", "sk_n_frames", "sk_missing_frames", "bp_missing_frames",
+                "path_skeleton", "path_blazepose", "path_kinect"]
     lab[out_cols].to_csv(proc / "splits.csv", index=False)
 
     # ---------------- summary
@@ -110,9 +111,9 @@ def main(proc: Path) -> None:
           pd.crosstab([bad["group"], bad["exercise"]], bad["body_part"].replace("", "(none)")).to_string(), ""]
 
     L += ["=== 6. Timing check: annotation time vs skeleton length (needed before temporal localisation) ==="]
-    t6 = lab[lab["bp_n_frames"] > 0].copy()
-    t6["ratio"] = t6["anno_end_s"] / t6["bp_duration_s"]
-    t6["diff_s"] = t6["anno_end_s"] - t6["bp_duration_s"]
+    t6 = lab[lab["sk_n_frames"] > 0].copy()
+    t6["ratio"] = t6["anno_end_s"] / t6["sk_duration_s"]
+    t6["diff_s"] = t6["anno_end_s"] - t6["sk_duration_s"]
     for g, d in t6.groupby("group"):
         q = d["ratio"].quantile([0, .25, .5, .75, 1]).round(3).tolist()
         dq = d["diff_s"].quantile([0, .5, 1]).round(2).tolist()
@@ -120,15 +121,15 @@ def main(proc: Path) -> None:
         L.append(f"  {g}: anno_end - skeleton_duration (s) min/median/max = {dq}")
     L.append(f"  Examples (key | skeleton frames | skeleton s at {FPS}fps | annotated end s):")
     for r in t6.sample(min(6, len(t6)), random_state=SEED).itertuples():
-        L.append(f"    {r.key} | {r.bp_n_frames} | {r.bp_duration_s} | {r.anno_end_s}")
+        L.append(f"    {r.key} | {r.sk_n_frames} | {r.sk_duration_s} | {r.anno_end_s}")
     if len(te):
-        beyond = te[te["end_frame"] > te["bp_n_frames"]]
+        beyond = te[te["end_frame"] > te["sk_n_frames"]]
         L.append(f"  temporal errors ending after the last skeleton frame: {len(beyond)} of {len(te)}")
-        L += [f"    {r.key} | ends at frame {r.end_frame} | skeleton has {r.bp_n_frames}" for r in beyond.itertuples()]
+        L += [f"    {r.key} | ends at frame {r.end_frame} | skeleton has {r.sk_n_frames}" for r in beyond.itertuples()]
     L += [""]
 
     L += [f"=== 7. Skeletons with over {MAX_LENGTH_DIFF_S} s of frames missing (flag length_mismatch) ===",
-          "  Frames were dropped and the rest renumbered, so frame numbers do not match annotation times."]
+          "  Only the shipped files do this: frames were dropped there and the rest renumbered."]
     gap = lab[lab["qc_flags"].str.contains("length_mismatch")]
     ginc = gap[gap["include"] == 1]
     L += [f"  all recordings: {len(gap)} of {len(lab)};  included recordings: {len(ginc)} of {len(inc)}", "",
