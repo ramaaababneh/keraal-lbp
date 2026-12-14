@@ -2,6 +2,7 @@
 
 One phase per session. At the end of each phase: archive old outputs, commit, report, stop.
 Finding numbers (F1–F12) refer to `docs/audit.md`.
+Status 2026-12-14: all phases done; results and limits in `docs/model_card.md`.
 Order: 0, 1 (done, commit 33c9d01), 4, 2, 3, 5, 6, 7, 8. Phase 4 moved forward because the
 shipped BlazePose files drop frames and may not always follow the patient.
 

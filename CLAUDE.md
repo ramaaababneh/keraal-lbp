@@ -2,7 +2,7 @@
 
 Read this file, `docs/audit.md` and `docs/work_plan.md` at the start of every session.
 Work one phase of `docs/work_plan.md` at a time, then stop and report.
-Phase order: 0, 1 (done), 4, 2, 3, 5, 6, 7, 8.
+Phase order: 0, 1, 4, 2, 3, 5, 6, 7, 8: all done on 2026-12-14. Results: `docs/model_card.md`.
 
 ## Goal
 Assess low back pain rehab exercises from an ordinary camera: BlazePose skeletons -> movement
@@ -53,17 +53,21 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
 - Error-type labels come from annotator A (A did 98 of 113 temporal annotations).
 - Incomplete / Motionless: excluded from training; the demo reports them as "movement incomplete,
   repeat the full movement" using range-of-motion and duration checks.
-- Error feedback: CTK Error1-vs-Error3 classifier + rule checks; ELK incorrect = Error2;
-  RTK rule checks. Rule thresholds are learned from training folds only.
+- Error feedback: rule checks (`src/feedback.py`), limits learned from training folds only.
+  CTK: arms too low = Error1, otherwise Error3 (a trained classifier was worse than guessing);
+  ELK incorrect = Error2; RTK rules.
+- Final model: `clinical_logreg` for every exercise (`FINAL_MODEL` in config). Fixed after seeing
+  results, so always quote the cautious estimate ("selected") next to it.
 - Skeletons: train on our own (`data/extracted/`), approved by the user on 2026-12-14. Never mix them
   with the shipped ones: which source a recording came from would give away patient and label.
   The demo must use the same extractor (`src/extract_blazepose.py`) and settings.
-- Torso rotation: use the shoulder line alone, not shoulders relative to hips (hip depth is too noisy;
-  checked against Kinect).
+- Torso rotation: BlazePose depth gives the timing but not the size of a rotation (checked against
+  Kinect). The size is measured by how much the shoulder line narrows and the arms shorten in the
+  picture. Where an angle is still used, take the shoulder line alone (hip depth is too noisy).
 - Working mode: the user asked on 2026-12-14 to go on through the remaining phases without waiting for
   approval. Still commit and report after each phase.
 - Executions: split each recording into its two executions, mirror each to one canonical side,
-  compute features per execution, then combine them into recording-level features
+  (`src/features.py`) compute features per execution, then combine them into recording-level features
   (e.g. worse of the two, mean, asymmetry) because labels are per recording.
   If splitting fails for a recording, fall back to side-symmetric features and log it.
 - Demo: recorded-video input first; camera input is a command-line option for later.
