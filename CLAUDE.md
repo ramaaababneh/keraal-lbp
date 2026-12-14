@@ -1,8 +1,9 @@
 # Keraal LBP rehabilitation assessment — project guide
 
-Read this file, `docs/audit.md` and `docs/work_plan.md` at the start of every session.
-Work one phase of `docs/work_plan.md` at a time, then stop and report.
-Phase order: 0, 1, 4, 2, 3, 5, 6, 7, 8: all done on 2026-12-14. Results: `docs/model_card.md`.
+Read this file and `docs/handoff.md` (current state, open points, moving to another computer) at the
+start of every session; `docs/audit.md` and `docs/work_plan.md` when the background is needed.
+All phases (0, 1, 4, 2, 3, 5, 6, 7, 8) were done on 2026-12-14. Results: `docs/model_card.md`.
+Update `docs/handoff.md` at the end of every working session.
 
 ## Goal
 Assess low back pain rehab exercises from an ordinary camera: BlazePose skeletons -> movement
@@ -73,7 +74,7 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   Kinect). The size is measured by how much the shoulder line narrows and the arms shorten in the
   picture. Where an angle is still used, take the shoulder line alone (hip depth is too noisy).
 - Working mode: the user asked on 2026-12-14 to go on through the remaining phases without waiting for
-  approval. Still commit and report after each phase.
+  approval. Still commit and report after each phase. When the user only asks a question, change nothing.
 - Executions: split each recording into its two executions, mirror each to one canonical side,
   (`src/features.py`) compute features per execution, then combine them into recording-level features
   (e.g. worse of the two, mean, asymmetry) because labels are per recording.
