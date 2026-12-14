@@ -14,26 +14,26 @@ Input: a video of one person sitting on a chair, facing the camera, doing one ex
 | RTK | torso rotation | one side, then the other |
 
 Output: *correct*, *incorrect* with one or two sentences saying what to change, or *incomplete* when
-there is hardly any movement.
+there is hardly any movement or, in ELK and RTK, when one side was cut short.
 
 Steps: video at 15 frames per second -> BlazePose skeleton (MediaPipe 1.4.0, heavy model) locked onto
-the seated person -> split into the two executions -> a few measurements per execution -> logistic
-regression per exercise -> error rules -> message.
+the seated person -> split into the two executions -> measurements per execution -> one model per
+exercise -> error rules -> message.
 
-## What it measures
+## The models
 
-Only what the written error definitions ask for:
+For each exercise, the model type that did best in cross-validation inside the training patients is
+used. No type was picked by looking at test results. With all six patients this gives:
 
-| exercise | measurements |
-|---|---|
-| CTK | arm angle, elbow height, wrist height, opening width and elbow angle while the arms are open |
-| ELK | side lean (typical and largest), angle of the lower arm, tilt of the hips |
-| RTK | narrowing of the shoulder line and shortening of the arms in the picture (both show how far the torso turns), wrist height, tilt of the hips |
+| exercise | model in `keraal_final.joblib` | uses |
+|---|---|---|
+| CTK | random forest | all measurements of both executions, including speed and duration |
+| ELK | one limit | largest side lean |
+| RTK | logistic regression | narrowing of the shoulder line and shortening of the arms in the picture (both show how far the torso turns), wrist height, tilt of the hips |
 
-Recording length and speed are left out on purpose: in this data they mostly tell patients apart.
-
-BlazePose depth follows the timing of a torso rotation, but not its size (correlation with the Kinect
-range 0.1). The narrowing of the shoulder line does follow it (about 0.6 to 0.7), so RTK uses that.
+Lengths are measured in torso lengths **as seen in the picture**. BlazePose depth is not used for size:
+with it, one patient's shoulder width differed by 23% between recordings, without it by 5%. Depth does
+follow the timing of a torso rotation, but not its size (correlation with the Kinect range 0.1).
 
 ## Training data
 
@@ -51,18 +51,17 @@ incomplete or motionless.
 
 ## Results on unseen patients
 
-Leave-one-patient-out: each patient is judged by a model trained on the other five. Balanced accuracy,
-0.50 = guessing. Brackets: 95% interval from drawing patients with replacement.
+Leave-one-patient-out: each patient is judged by a model trained, and chosen, on the other five.
+Balanced accuracy, 0.50 = guessing. Brackets: 95% interval from drawing patients with replacement.
 
 | | CTK | ELK | RTK | average |
 |---|---|---|---|---|
-| this model | 0.78 [0.64-0.94] | 0.88 [0.50-1.00] | 0.92 [0.83-1.00] | 0.86 [0.68-0.96] |
-| cautious estimate | 0.71 [0.53-0.91] | 0.75 [0.42-0.87] | 0.80 [0.69-0.97] | 0.76 [0.59-0.89] |
+| this system | 0.71 [0.51-0.92] | 0.84 [0.42-0.98] | 0.83 [0.71-0.99] | **0.79 [0.59-0.93]** |
 | always the more common answer | 0.37 | 0.50 | 0.50 | 0.46 |
 
-**Read the first row with care.** The model type was fixed after seeing results on these same six
-patients, so it is somewhat optimistic. In the cautious estimate the model type is picked automatically
-inside the five training patients. A new patient will probably fall between the two.
+Some single model types score higher in the comparison (random forest 0.88). They are not quoted as the
+result, because choosing one for that reason would be choosing on the test patients. The figure may still
+be slightly high: some measurement settings were chosen with all six patients in view (see Limits).
 
 Error messages (physician A's error types, unseen patients):
 
@@ -85,13 +84,18 @@ Full tables: `results/evaluation_summary.md`, `results/feedback_summary.md`, `re
   same label. This is strongest for ELK: it mostly tests whether the patients who lean are told apart
   from those who do not, not whether good and bad tries of one person are told apart.
 - **The physicians disagree** on correct or incorrect in 52 of 220 complete recordings. No model can
-  be more certain than its labels. On those recordings this model sides with the stricter physician (B)
-  in 63%.
+  be more certain than its labels. On those recordings this system sides with physician A in 54% and
+  with the stricter physician B in 46%.
+- **Whole patients can go wrong.** For CTK, 11 of the 12 recordings of patient R2 are misjudged when the
+  system has not seen that patient: incorrect movements are called correct.
 - **Choices made on all six patients.** Kinect data of all six patients (not their labels) was used to
   choose the pose settings, the split signal and the RTK measurements. Which measurements belong to
-  which error comes from the written definitions, but results were seen while the list was finalised.
-- **Incomplete movements are mostly missed.** Only a patient who hardly moves is caught (1 of the 21
-  recordings both physicians call incomplete or motionless).
+  which error comes from the written definitions, but results were seen while the list was finalised. The idea
+  for the cut-short check came from the incomplete recordings of all patients (its limit is learned from
+  training patients only). The body-size fix of 2026-12-14 was chosen without labels or scores.
+- **Incomplete movements are only partly caught.** Of the 21 recordings both physicians call incomplete or
+  motionless, 12 are flagged, 4 are called incorrect and 5 are called correct. The check also flags 6 of
+  the 38 correct RTK and 1 of the 12 correct ELK recordings. It is off for CTK (no examples).
 - **Filming.** All training videos show one seated patient from the front at about the same distance,
   480x360 pixels, with a blurred face. Other views, standing patients or wide clothes are untested.
 - No new patients, other hospitals or healthy people were tested.
@@ -106,6 +110,8 @@ physiotherapist. Everything runs on the local computer; no video is sent anywher
 From the project folder, with the Python 3.11 environment in `.venv`:
 
 ```
+python src/run_all.py                 (all steps below, in order; --from NAME starts at a later one)
+
 python src/build_manifest.py
 python src/extract_blazepose.py       (about 1.5 hours with three copies sharing the work, e.g. --only=-R1-)
 python src/build_labels.py
@@ -116,5 +122,5 @@ python src/evaluate.py
 python src/feedback.py
 python src/sequence_model.py
 python src/final_model.py
-python src/demo.py --exercise ELK --video my_video.mp4
+python src/self_check.py              (measurements behave, saved models repeat the reported scores)
 ```

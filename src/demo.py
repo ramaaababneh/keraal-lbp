@@ -4,7 +4,7 @@ Phase 8 - Demo: watch one exercise and say whether it was done correctly.
 Usage:
     python src/demo.py --exercise ELK --video my_video.mp4
     python src/demo.py --exercise CTK --camera 0            press q to stop recording
-    python src/demo.py --video data/raw/.../G1A-CTK-R4-....mp4   test on a dataset recording
+    python src/demo.py --video G1A-Anon-CTK-R4-....mp4       test on a dataset recording
 
   --skeleton-only   draw the skeleton on an empty background (no picture of the person)
   --model PATH      default: models/keraal_final.joblib; for a dataset recording, the model
@@ -23,6 +23,7 @@ This is a research demo trained on six patients. It does not replace a physician
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -32,7 +33,7 @@ import numpy as np
 import pandas as pd
 
 import extract_blazepose as bp
-from config import EXERCISES, FPS, MODELS, RAW, VIDEO_SIZE
+from config import EXERCISES, FPS, MODELS, VIDEO_SIZE
 from feedback import messages
 from features import recording_features
 from preprocess_skeletons import JOINTS, clean
@@ -214,16 +215,14 @@ def write_video(path: Path, frames: list, pose: np.ndarray, r: dict, skeleton_on
 
 # ------------------------------------------------------------------ run
 def dataset_recording(video: Path) -> tuple[str, str] | None:
-    """(exercise, patient key) if the video belongs to the training data."""
-    if RAW.resolve() not in video.resolve().parents:
-        return None
-    parts = video.stem.split("-")
-    ex = next((p for p in parts if p in EXERCISES), "")
-    patient = next((p for p in parts if len(p) == 2 and p[0] == "R" and p[1].isdigit()), "")
-    return ex, f"G1A-{patient}"
+    """(exercise, patient key) if the file name is that of a Keraal group 1A recording, wherever it is stored."""
+    m = re.match(r"G1A-(?:Anon-)?(CTK|ELK|RTK)-(R[1-6])-", video.name)
+    return (m[1], f"G1A-{m[2]}") if m else None
 
 
 def main() -> None:
+    if not bp.POSE_MODEL.is_file():
+        sys.exit(f"The pose model is missing. Download {bp.POSE_MODEL_URL}\nand save it as {bp.POSE_MODEL.as_posix()}")
     ap = argparse.ArgumentParser(description="Assess one exercise from a video or the camera.")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--video", type=Path)

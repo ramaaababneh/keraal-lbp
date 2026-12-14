@@ -1,0 +1,67 @@
+# Keraal: checking low back pain exercises with an ordinary camera
+
+A patient does one of three exercises in front of a camera. The program says whether the movement was
+correct and, if not, what to change. It was trained on recordings rated by physicians and tested on
+patients it had never seen.
+
+**Start here:** `docs/progress_report.pdf` (what was done and why) and `docs/model_card.md` (results and
+limits). This is a research project, not a medical device.
+
+## Set up
+
+You need Windows and Python 3.11 (not a newer version). In the project folder:
+
+```
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+If `models/mediapipe/pose_landmarker_heavy.task` is missing, the demo prints the download address.
+
+## Try the demo
+
+```
+.venv\Scripts\python.exe src/demo.py --exercise ELK --video my_video.mp4
+```
+
+| code | exercise | what to do |
+|---|---|---|
+| CTK | hiding the face, then opening the arms | open the arms twice |
+| ELK | flank stretch | lean to one side, then the other |
+| RTK | torso rotation | turn to one side, then the other |
+
+Sit on a chair facing the camera, 2 to 3 m away, alone in the picture, with both stretched arms in view.
+The result is printed and saved in `demo_output` as a video with the skeleton drawn on it.
+
+- `--skeleton-only` hides the person in the saved video.
+- `--camera 0` records from a camera (not tested yet: the development PC has none).
+
+## Check this copy
+
+```
+.venv\Scripts\python.exe src/self_check.py
+```
+
+Needs no videos. It checks that the measurements behave as they should and that the saved models give
+exactly the reported scores.
+
+## Rebuild the results
+
+```
+.venv\Scripts\python.exe src/run_all.py --from preprocess_skeletons
+```
+
+starts from the extracted skeletons. Without `--from`, it starts from the original recordings, which
+must be in `data/raw/group1A` (from the Keraal website; not included in shared copies). Extracting the
+skeletons then takes several hours and can be stopped and resumed.
+
+## What is where
+
+| folder | contents |
+|---|---|
+| `src` | all scripts; shared settings are in `src/config.py` |
+| `data/extracted` | our skeletons, one file per recording |
+| `data/processed` | ratings, patient folds and cleaned skeletons |
+| `results` | accuracy tables (`evaluation_summary.md`, `feedback_summary.md`) and figures |
+| `models` | the final model, and six versions that each leave one patient out |
+| `docs` | progress report, model card, starting audit and work plan |

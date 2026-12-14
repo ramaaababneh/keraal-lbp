@@ -56,8 +56,12 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
 - Error feedback: rule checks (`src/feedback.py`), limits learned from training folds only.
   CTK: arms too low = Error1, otherwise Error3 (a trained classifier was worse than guessing);
   ELK incorrect = Error2; RTK rules.
-- Final model: `clinical_logreg` for every exercise (`FINAL_MODEL` in config). Fixed after seeing
-  results, so always quote the cautious estimate ("selected") next to it.
+- Final model: chosen automatically per exercise by the inner loop (`FINAL_MODEL = "selected"`), since
+  2026-12-14 (evening); before that `clinical_logreg`, fixed after seeing results. Quote the "selected"
+  row (macro .79). Never switch to a model because its test score is higher.
+- Body size: lengths are in torso lengths as seen in the picture, WITHOUT depth (fixed 2026-12-14; old
+  outputs in `archive/2026-12-14_before_scale_fix/`). `src/self_check.py` guards this; run it after changes.
+- Incomplete: besides "hardly any movement", ELK and RTK flag one side cut short (`side_ratio`).
 - Skeletons: train on our own (`data/extracted/`), approved by the user on 2026-12-14. Never mix them
   with the shipped ones: which source a recording came from would give away patient and label.
   The demo must use the same extractor (`src/extract_blazepose.py`) and settings.

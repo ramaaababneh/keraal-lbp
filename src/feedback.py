@@ -11,8 +11,12 @@ Reads splits.csv, labels.csv and results/features.csv. Writes into the results f
 
 Three parts, all learned from training patients only:
   1. Movement?  Hardly any movement, or far too short a recording, gives "repeat the full
-                movement". Recordings the physicians call incomplete mostly look like complete
-                ones in these measurements, so only clear cases are caught.
+                movement". In ELK and RTK, so does one side that was cut short: the shorter
+                side takes a smaller share of the longer one than in EDGE percent of the
+                complete training recordings. CTK has no recording both physicians call
+                incomplete, so this check could not be tested there and is left out.
+                The idea came from looking at the incomplete recordings of all patients; the
+                limit uses the same EDGE as the rules below and was not tuned.
   2. Rule per error, one measurement each, taken from the written error definitions (RULES).
                 With enough examples of the error (MIN_EXAMPLES, from 2 patients) the limit is
                 the best one between correct and error recordings. Otherwise it is the edge of
@@ -50,7 +54,13 @@ USUAL = "Error2"                       # RTK
 MOVEMENT = {"CTK": "range__worse", "ELK": "range__worse", "RTK": "speed__mean"}
 HARDLY = 0.4                            # share of the smallest usual movement or duration
 GOOD = "Well done, the movement looks correct."
-INCOMPLETE = "The movement looks incomplete. Please repeat the full movement, twice."
+INCOMPLETE = {"movement": "The movement looks incomplete. Please repeat the full movement, twice.",
+              "side": "One side was much shorter than the other. Please do the full movement on both sides."}
+
+
+def side_ratio(f):
+    """Length of the shorter execution as a share of the longer one (1 if the split failed)."""
+    return (f["duration_s__mean"] - f["duration_s__diff"] / 2) / (f["duration_s__mean"] + f["duration_s__diff"] / 2)
 
 
 class Rules:
@@ -76,6 +86,7 @@ class Rules:
         """Every rated recording is a complete movement, correct or not."""
         self.least_movement = HARDLY * float(np.percentile(X[MOVEMENT[self.exercise]], EDGE))
         self.least_seconds = HARDLY * float(np.percentile(X["duration_s__mean"], EDGE))
+        self.least_ratio = 0. if self.exercise == "CTK" else float(np.percentile(side_ratio(X), EDGE))
         return self
 
     def excess(self, f) -> dict:
@@ -86,18 +97,21 @@ class Rules:
             out[name] = float((limit - better * f[col]) / spread)
         return out
 
-    def incomplete(self, f) -> bool:
-        return bool(f[MOVEMENT[self.exercise]] < self.least_movement or f["duration_s__mean"] < self.least_seconds)
+    def incomplete(self, f) -> str:
+        """Why the movement counts as incomplete (a key of INCOMPLETE), or "" if it is complete."""
+        if f[MOVEMENT[self.exercise]] < self.least_movement or f["duration_s__mean"] < self.least_seconds:
+            return "movement"
+        return "side" if side_ratio(f) < self.least_ratio else ""
 
 
 def ctk_error(excess: dict) -> str:
     return "Error1" if excess["Error1"] > 0 else "Error3"
 
 
-def messages(exercise: str, correct: bool, incomplete: bool, excess: dict) -> list[str]:
+def messages(exercise: str, correct: bool, incomplete: str, excess: dict) -> list[str]:
     """What the patient is told: at most two pieces of advice, most important first."""
     if incomplete:
-        return [INCOMPLETE]
+        return [INCOMPLETE[incomplete]]
     if correct:
         return [GOOD]
     if exercise == "ELK":
@@ -132,7 +146,7 @@ def main() -> None:
                 f = d.loc[i]
                 r = {k: f[k] for k in ("key", "exercise", "subject_key", "include", "y", "eval_A", "eval_B",
                                        "type_A", "exclude_reason")}
-                r["incomplete"] = int(rules.incomplete(f))
+                r["incomplete"] = int(bool(rules.incomplete(f)))
                 excess = rules.excess(f)
                 r |= {f"excess_{e}": round(v, 3) for e, v in excess.items()}
                 if ex == "CTK":

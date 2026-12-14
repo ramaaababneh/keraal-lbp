@@ -31,9 +31,10 @@ MIN_SKELETON_S = 4
 MAX_LENGTH_DIFF_S = 2
 
 # ---------------------------------------------------------------- final model
-# One simple model for all exercises: logistic regression on the few measurements the written
-# error definitions ask for (see features.CLINICAL and docs/model_card.md for why).
-FINAL_MODEL = "clinical_logreg"
+# "selected": per exercise, the model type that does best in the inner loop on the training
+# patients (evaluate.pick_model). Its test score is the score of exactly this procedure, so no
+# model was picked by looking at test results. A model name (e.g. "clinical_logreg") fixes the type.
+FINAL_MODEL = "selected"
 
 # ---------------------------------------------------------------- reproducibility
 SEED = 0

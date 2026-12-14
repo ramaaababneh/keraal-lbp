@@ -9,11 +9,11 @@ Hit: the rule fires on recordings with that error. False alarm: it fires on corr
 | exercise | error | measurement | message | hit | false alarm |
 |---|---|---|---|---|---|
 | CTK | Error1 | open_arm_angle__worse | Raise your arms higher when you open them. | 89% of 18 | 13% of 39 |
-| CTK | Error2 | open_width__worse | Open your arms wider. | 100% of 1 | 13% of 39 |
+| CTK | Error2 | open_width__worse | Open your arms wider. | 100% of 1 | 21% of 39 |
 | CTK | Error3 | open_elbow_off90__worse | Keep your elbows bent at a right angle (90 degrees). | 62% of 13 | 23% of 39 |
 | ELK | Error1 | other_arm_angle__worse | Keep the lower arm down, along your body. | no examples | 17% of 12 |
 | ELK | Error2 | lean_max__worse | Lean further to the side. | 92% of 40 | 17% of 12 |
-| ELK | Error3 | hip_tilt__worse | Keep both buttocks on the chair. | no examples | 33% of 12 |
+| ELK | Error3 | hip_tilt__worse | Keep both buttocks on the chair. | no examples | 75% of 12 |
 | RTK | Error1 | low_wrist_height__worse | Lift your arms up to shoulder height. | 0% of 1 | 11% of 38 |
 | RTK | Error2 | shoulder_width_min__worse | Turn your upper body further to each side. | 100% of 6 | 5% of 38 |
 | RTK | Error3 | hip_tilt__worse | Keep both buttocks on the chair. | no examples | 8% of 38 |
@@ -36,5 +36,5 @@ Flagged as incomplete, by what the physicians said.
 | exercise | complete | one says incomplete | both say incomplete |
 |---|---|---|---|
 | CTK | 0 of 83 | 0 of 1 | 0 of 0 |
-| ELK | 0 of 72 | 0 of 1 | 1 of 11 |
-| RTK | 0 of 65 | 0 of 7 | 0 of 10 |
+| ELK | 5 of 72 | 0 of 1 | 5 of 11 |
+| RTK | 8 of 65 | 6 of 7 | 7 of 10 |

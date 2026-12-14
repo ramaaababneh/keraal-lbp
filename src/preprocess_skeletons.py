@@ -28,7 +28,9 @@ Normalisation, in this order:
   2. y flipped so "up" is positive
   3. centred on the AVERAGE mid-hip position over the whole recording (one fixed
      point, so hip movement such as lifting off the chair is kept)
-  4. scaled by the median torso length (mid-shoulder to mid-hip)
+  4. scaled by the median torso length (mid-shoulder to mid-hip) as seen in the picture.
+     Depth is left out on purpose: with it, one patient's shoulder width differed by 23% between
+     recordings; without it, by 5%
   No rotation: torso rotation is what RTK measures, so it must stay in the data.
 """
 import json
@@ -133,7 +135,7 @@ def normalise(arr: np.ndarray, group: str) -> np.ndarray:
     mid_hip = (a[:, L_HIP] + a[:, R_HIP]) / 2
     mid_sh = (a[:, L_SH] + a[:, R_SH]) / 2
     a -= mid_hip.mean(axis=0)
-    torso = np.median(np.linalg.norm(mid_sh - mid_hip, axis=1))
+    torso = np.median(np.linalg.norm((mid_sh - mid_hip)[:, :2], axis=1))
     return a / torso if torso > 1e-6 else a
 
 

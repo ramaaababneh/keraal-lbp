@@ -4,6 +4,7 @@ Phase 3 - Honest comparison of models for correct vs incorrect, tested on unseen
 Usage:
     python src/evaluate.py             all label rules (a few minutes)
     python src/evaluate.py --quick     main label rule only
+    python src/evaluate.py --report    only rewrite the summary from the saved predictions
 
 Reads splits.csv, skeletons_raw.npz (Step 5) and results/features.csv (features.py).
 Writes into the results folder:
@@ -19,9 +20,10 @@ Protocol
     (highest AUC of the pooled inner predictions) and then the decision threshold (highest
     balanced accuracy of the same predictions).
   - "selected" is the whole procedure including the choice of model: per fold and exercise it
-    uses the feature model with the best inner AUC (dtw_1nn is only a comparison). No human
-    choice is involved, so this is the cautious estimate. The final model (config.FINAL_MODEL)
-    was fixed after seeing results, so its own row is somewhat optimistic.
+    uses the feature model with the best inner AUC (dtw_1nn is only a comparison). No model
+    is picked by looking at test results. The final model (config.FINAL_MODEL) is made this
+    way, so this is its score. A single model's row is somewhat optimistic if it is quoted
+    because it came out best.
   - If the inner loop cannot be scored (only one training patient has incorrect recordings),
     the first setting and threshold 0.5 are used; the report counts these cases.
   - scores are calculated per exercise over the pooled 6 test folds, then averaged over the
@@ -328,9 +330,9 @@ def report(P: pd.DataFrame, R: pd.DataFrame, T: pd.DataFrame) -> str:
          f"Main label rule: {LABEL_POLICY} ({POLICY_NAMES[LABEL_POLICY]}). Leave-one-patient-out, 6 patients. "
          "Balanced accuracy: 0.50 is guessing, 1.00 is perfect. Brackets: 95% interval from drawing patients "
          "with replacement; with 6 patients it is rough.", "",
-         f"**Final model: `{FINAL_MODEL}`.** It was fixed after looking at results, so its row is somewhat "
-         "optimistic. `selected` is the cautious estimate: there the model type is chosen automatically inside "
-         "the training patients, which is unstable with only five of them. Expect the truth in between.", "",
+         f"**Final model: `{FINAL_MODEL}`.** With `selected`, the model type is chosen automatically inside the "
+         "training patients, per exercise, and the saved model is made the same way. Quote this row. Single models "
+         "can score higher, but choosing one for that reason would be choosing on the test patients.", "",
          "## Balanced accuracy per exercise", ""]
     cell = lambda r: f"{r.bal_acc:.2f} [{r.ci_low:.2f}-{r.ci_high:.2f}]"  # noqa: E731
     get = lambda R, m, ex: next(R[(R["model"] == m) & (R["exercise"] == ex)].itertuples())  # noqa: E731
@@ -379,7 +381,7 @@ def report(P: pd.DataFrame, R: pd.DataFrame, T: pd.DataFrame) -> str:
         for pol in POLICIES:
             r = R[R["policy"] == pol]
             rows += [[f"{pol} ({POLICY_NAMES[pol]})", f"{get(r, 'majority', 'MACRO').n:.0f}", m]
-                     + [cell(get(r, m, ex)) for ex in EXERCISES + ["MACRO"]] for m in (FINAL_MODEL, "selected")]
+                     + [cell(get(r, m, ex)) for ex in EXERCISES + ["MACRO"]] for m in dict.fromkeys((FINAL_MODEL, "selected"))]
         L += table(["label rule", "recordings", "model"] + EXERCISES + ["macro average"], rows)
 
     L += ["## Recordings the physicians disagree on", "",
@@ -405,13 +407,16 @@ def report(P: pd.DataFrame, R: pd.DataFrame, T: pd.DataFrame) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Compare models on unseen patients.")
     ap.add_argument("--quick", action="store_true", help="main label rule only")
+    ap.add_argument("--report", action="store_true", help="only rewrite the summary from the saved predictions")
     args = ap.parse_args()
     warnings.filterwarnings("ignore", category=FutureWarning)
-    data = load()
-    rows = []
-    for policy in ([LABEL_POLICY] if args.quick else POLICIES):
-        rows += run_policy(policy, data)
-    P = pd.DataFrame(rows)
+    if args.report:
+        P = pd.read_csv(RESULTS / "evaluation_predictions.csv").fillna({"note": ""})
+    else:
+        data, rows = load(), []
+        for policy in ([LABEL_POLICY] if args.quick else POLICIES):
+            rows += run_policy(policy, data)
+        P = pd.DataFrame(rows)
     R, T = summarise(P)
     P.to_csv(RESULTS / "evaluation_predictions.csv", index=False)
     R.round(4).to_csv(RESULTS / "evaluation_results.csv", index=False)
