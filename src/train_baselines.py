@@ -4,14 +4,15 @@ Step 6 - Baseline models for correct vs incorrect, leave-one-patient-out.
 Usage:
     python src/train_baselines.py
 
-Reads skeletons_fixed.npz (Step 5). Writes into the results folder:
+Reads skeletons_fixed.npz (Step 5) and results/features.csv (features.py). The feature models
+run twice: on simple statistics of the whole recording ("whole") and on the features measured
+per execution ("execution"). Writes into the results folder:
 
-  features.csv                 hand-made features per recording (reusable)
-  baseline_results.csv         one row per model x exercise: balanced accuracy
+  baseline_results.csv         one row per model x features x exercise: balanced accuracy
                                (+95% bootstrap CI), macro-F1, ROC-AUC; plus the
                                macro average over exercises
   baseline_predictions.csv     every test prediction (for later error analysis)
-  feature_importance.csv       which features the random forest relies on, per exercise
+  feature_importance.csv       which execution features the random forest relies on
   baseline_summary.txt         the same results as readable tables
 
 Protocol (fixed for the whole project):
@@ -20,6 +21,7 @@ Protocol (fixed for the whole project):
   - one model per exercise
   - predictions from the 6 folds are pooled, then scored per exercise
 """
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -149,8 +151,9 @@ def main(proc: Path, out: Path) -> None:
     meta.insert(0, "key", d["keys"])
     meta["fold"] = meta["fold"].astype(int)
 
-    F = features(X)
-    pd.concat([meta, pd.Series(y, name="y"), F], axis=1).to_csv(out / "features.csv", index=False)
+    per_exec = pd.read_csv(out / "features.csv").set_index("key").loc[meta["key"]]
+    per_exec = per_exec.drop(columns=["exercise", "subject_key", "fold", "include", "y", "split_ok"])
+    sets = {"whole": features(X), "execution": per_exec.reset_index(drop=True)}
     S = signal_stack(X)
 
     preds, importances = [], []
@@ -163,9 +166,9 @@ def main(proc: Path, out: Path) -> None:
                 continue
             y_tr = y[tr]
 
-            def add(model, score, pred):
+            def add(model, score, pred, feats="-"):
                 for i, sc, p in zip(np.where(te)[0], score, pred):
-                    preds.append({"exercise": ex, "fold": k, "model": model, "key": meta["key"].iat[i],
+                    preds.append({"exercise": ex, "fold": k, "model": model, "features": feats, "key": meta["key"].iat[i],
                                   "y_true": y[i], "score": sc, "y_pred": int(p)})
 
             maj = np.full(te.sum(), np.bincount(y_tr, minlength=2).argmax())
@@ -173,11 +176,12 @@ def main(proc: Path, out: Path) -> None:
             if len(np.unique(y_tr)) < 2:
                 print(f"  skip {ex}/fold{k}: training data has one class only")
                 continue
-            for name, m in models().items():
+            for (feats, F), (name, m) in product(sets.items(), models().items()):
+                F = F.loc[:, F[tr].notna().all()]          # columns that exist for this exercise
                 m.fit(F[tr], y_tr)
                 p = m.predict_proba(F[te])[:, 1]
-                add(name, p, p >= 0.5)
-                if name == "random_forest":
+                add(name, p, p >= 0.5, feats)
+                if name == "random_forest" and feats == "execution":
                     importances.append(pd.Series(m.feature_importances_, index=F.columns, name=f"{ex}_{k}"))
 
             flat = S[tr].reshape(-1, S.shape[-1])
@@ -190,12 +194,12 @@ def main(proc: Path, out: Path) -> None:
     P.to_csv(out / "baseline_predictions.csv", index=False)
 
     rows = []
-    for model, g in P.groupby("model"):
-        per_ex = [{"model": model, "exercise": ex,
+    for (model, feats), g in P.groupby(["model", "features"]):
+        per_ex = [{"model": model, "features": feats, "exercise": ex,
                    **metrics(gg["y_true"].values, gg["score"].values, gg["y_pred"].values)}
                   for ex, gg in g.groupby("exercise")]
         macro = {c: np.mean([r[c] for r in per_ex]) for c in ("bal_acc", "f1_macro", "auc")}
-        rows += per_ex + [{"model": model, "exercise": "MACRO", "n": len(g),
+        rows += per_ex + [{"model": model, "features": feats, "exercise": "MACRO", "n": len(g),
                            "n_correct": int((g["y_true"] == 1).sum()),
                            "n_incorrect": int((g["y_true"] == 0).sum()), **macro}]
     R = pd.DataFrame(rows)
@@ -215,12 +219,12 @@ def main(proc: Path, out: Path) -> None:
         tt = R[R["exercise"] == ex]
         n = tt.iloc[0]
         L.append(f"-- {ex}  (n={n.n}: {n.n_correct} correct / {n.n_incorrect} incorrect)")
-        for r in tt.sort_values("model").itertuples():
+        for r in tt.sort_values(["model", "features"]).itertuples():
             ci = "" if pd.isna(r.bal_acc_ci_low) else f" [{r.bal_acc_ci_low:.2f}-{r.bal_acc_ci_high:.2f}]"
-            L.append(f"   {r.model:14} {r.bal_acc:.2f}{ci}  F1 {r.f1_macro:.2f}  AUC {r.auc:.2f}")
+            L.append(f"   {r.model:14} {r.features:10} {r.bal_acc:.2f}{ci}  F1 {r.f1_macro:.2f}  AUC {r.auc:.2f}")
     L += ["", "=== 2. Top 8 features per exercise (random forest) ==="]
     for ex in fi.columns:
-        top = fi[ex].sort_values(ascending=False).head(8)
+        top = fi[ex].dropna().sort_values(ascending=False).head(8)
         L.append(f"-- {ex}: " + ", ".join(f"{k} ({v:.3f})" for k, v in top.items()))
     summary = "\n".join(L)
     (out / "baseline_summary.txt").write_text(summary, encoding="utf-8")

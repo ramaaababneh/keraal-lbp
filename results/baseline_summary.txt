@@ -5,32 +5,44 @@ bal_acc = balanced accuracy (0.5 = chance). CI = 95% bootstrap over recordings
 MACRO = plain mean of the three exercises.
 
 === 1. All models ===
--- CTK  (n=70: 39 correct / 31 incorrect)
-   dtw_1nn        0.66 [0.54-0.76]  F1 0.66  AUC 0.74
-   hist_gboost    0.76 [0.65-0.85]  F1 0.76  AUC 0.81
-   logreg         0.61 [0.50-0.72]  F1 0.61  AUC 0.56
-   majority       0.38 [0.29-0.45]  F1 0.31  AUC 0.38
-   random_forest  0.74 [0.64-0.85]  F1 0.74  AUC 0.79
--- ELK  (n=50: 12 correct / 38 incorrect)
-   dtw_1nn        0.34 [0.24-0.47]  F1 0.36  AUC 0.38
-   hist_gboost    0.04 [0.00-0.15]  F1 0.02  AUC 0.08
-   logreg         0.22 [0.15-0.31]  F1 0.25  AUC 0.16
-   majority       0.50 [0.50-0.50]  F1 0.43  AUC 0.50
-   random_forest  0.35 [0.23-0.48]  F1 0.36  AUC 0.29
--- RTK  (n=43: 36 correct / 7 incorrect)
-   dtw_1nn        0.69 [0.46-0.90]  F1 0.65  AUC 0.63
-   hist_gboost    0.36 [0.28-0.43]  F1 0.38  AUC 0.32
-   logreg         0.55 [0.38-0.75]  F1 0.54  AUC 0.59
-   majority       0.50 [0.50-0.50]  F1 0.46  AUC 0.50
-   random_forest  0.52 [0.41-0.69]  F1 0.52  AUC 0.71
--- MACRO  (n=163: 87 correct / 76 incorrect)
-   dtw_1nn        0.56  F1 0.55  AUC 0.58
-   hist_gboost    0.39  F1 0.39  AUC 0.40
-   logreg         0.46  F1 0.47  AUC 0.44
-   majority       0.46  F1 0.40  AUC 0.46
-   random_forest  0.54  F1 0.54  AUC 0.60
+-- CTK  (n=71: 39 correct / 32 incorrect)
+   dtw_1nn        -          0.60 [0.50-0.70]  F1 0.60  AUC 0.74
+   hist_gboost    execution  0.78 [0.67-0.88]  F1 0.78  AUC 0.85
+   hist_gboost    whole      0.80 [0.70-0.89]  F1 0.80  AUC 0.88
+   logreg         execution  0.73 [0.63-0.83]  F1 0.73  AUC 0.74
+   logreg         whole      0.63 [0.51-0.74]  F1 0.62  AUC 0.69
+   majority       -          0.37 [0.29-0.45]  F1 0.31  AUC 0.37
+   random_forest  execution  0.80 [0.71-0.89]  F1 0.81  AUC 0.90
+   random_forest  whole      0.79 [0.69-0.89]  F1 0.79  AUC 0.85
+-- ELK  (n=52: 12 correct / 40 incorrect)
+   dtw_1nn        -          0.43 [0.33-0.54]  F1 0.42  AUC 0.56
+   hist_gboost    execution  0.01 [0.00-0.04]  F1 0.02  AUC 0.01
+   hist_gboost    whole      0.22 [0.08-0.36]  F1 0.11  AUC 0.43
+   logreg         execution  0.73 [0.56-0.87]  F1 0.73  AUC 0.65
+   logreg         whole      0.81 [0.66-0.95]  F1 0.79  AUC 0.87
+   majority       -          0.50 [0.50-0.50]  F1 0.43  AUC 0.50
+   random_forest  execution  0.49 [0.41-0.61]  F1 0.47  AUC 0.79
+   random_forest  whole      0.81 [0.65-0.94]  F1 0.79  AUC 0.82
+-- RTK  (n=45: 38 correct / 7 incorrect)
+   dtw_1nn        -          0.61 [0.40-0.81]  F1 0.58  AUC 0.63
+   hist_gboost    execution  0.43 [0.38-0.49]  F1 0.42  AUC 0.31
+   hist_gboost    whole      0.63 [0.48-0.81]  F1 0.66  AUC 0.63
+   logreg         execution  0.62 [0.46-0.81]  F1 0.64  AUC 0.88
+   logreg         whole      0.78 [0.56-0.95]  F1 0.72  AUC 0.83
+   majority       -          0.50 [0.50-0.50]  F1 0.46  AUC 0.50
+   random_forest  execution  0.64 [0.50-0.83]  F1 0.69  AUC 0.99
+   random_forest  whole      0.46 [0.41-0.50]  F1 0.44  AUC 0.71
+-- MACRO  (n=168: 89 correct / 79 incorrect)
+   dtw_1nn        -          0.55  F1 0.54  AUC 0.64
+   hist_gboost    execution  0.41  F1 0.41  AUC 0.39
+   hist_gboost    whole      0.55  F1 0.52  AUC 0.64
+   logreg         execution  0.69  F1 0.70  AUC 0.75
+   logreg         whole      0.74  F1 0.71  AUC 0.80
+   majority       -          0.46  F1 0.40  AUC 0.46
+   random_forest  execution  0.65  F1 0.66  AUC 0.89
+   random_forest  whole      0.69  F1 0.67  AUC 0.80
 
 === 2. Top 8 features per exercise (random forest) ===
--- CTK: wrist_height_R__max (0.078), wrist_height_R__p90 (0.054), wrist_height_L__max (0.037), trunk_lean_fwd__mean (0.035), wrist_height_L__p90 (0.034), shoulder_abd_L__p90 (0.028), trunk_lean_fwd__p90 (0.026), trunk_lean_side__p10 (0.024)
--- ELK: trunk_lean_side__min (0.072), trunk_lean_side__std (0.065), trunk_lean_side__p90 (0.051), trunk_lean_side__range (0.050), wrist_height_R__mean (0.032), nose_height__p10 (0.031), hip_height__max (0.030), nose_height__std (0.029)
--- RTK: shoulder_tilt__p10 (0.121), trunk_lean_side__range (0.051), trunk_lean_side__std (0.049), shoulder_abd_R__max (0.047), shoulder_abd_L__range (0.037), elbow_distance__min (0.029), nose_height__p10 (0.029), shoulder_abd_L__max (0.025)
+-- CTK: open_wrist_height__worse (0.121), open_wrist_height__mean (0.120), open_elbow_height__worse (0.073), open_elbow_height__mean (0.070), open_arm_angle__mean (0.063), open_arm_angle__worse (0.058), open_elbow_off90__mean (0.051), open_elbow_off90__worse (0.048)
+-- ELK: lean_max__worse (0.166), lean_max__mean (0.123), hip_tilt__mean (0.102), duration_s__mean (0.050), hip_tilt__worse (0.040), active_arm_angle__mean (0.038), hip_lift__mean (0.026), range__mean (0.026)
+-- RTK: speed__mean (0.143), low_arm_angle__worse (0.110), low_elbow_angle__worse (0.104), low_arm_angle__mean (0.091), low_elbow_angle__mean (0.085), low_arm_angle__diff (0.075), duration_s__mean (0.052), speed_max__mean (0.035)
