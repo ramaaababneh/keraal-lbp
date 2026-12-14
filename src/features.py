@@ -21,6 +21,12 @@ other. The split uses one smoothed signal per exercise, taken from image positio
 ELK and RTK executions are then described by "active" side (arm raised / direction turned)
 instead of left and right, so both executions are measured the same way.
 
+How far somebody turns (RTK) cannot be read from BlazePose depth: the angle follows the timing
+of the movement well, but its size does not match Kinect between recordings (r = 0.1). What does
+match is how the picture changes when the torso turns: the shoulder line gets narrower and the
+arms look shorter (r with the Kinect range -0.6 to -0.7, and 0.6 when predicted for unseen
+patients). These two were chosen by their agreement with Kinect, not by the labels.
+
 Where the split fails, the whole recording is measured twice, once per side (ELK, RTK), or
 once (CTK), which gives side-symmetric features with the same columns.
 
@@ -57,7 +63,8 @@ BETTER = {
             "active_arm_angle": 1, "active_wrist_height": 1, "active_elbow_angle": 1,
             "active_reach": 1},
     "RTK": {"low_arm_angle": 1, "low_wrist_height": 1, "wrist_off_horizontal": -1,  # Error1 arms up
-            "rotation": 1, "rotation_max": 1, "head_turn": 1, "arm_shortening": 1,  # Error2 rotates
+            "shoulder_width_min": -1, "arm_length_min": -1,                         # Error2 rotates
+            "rotation": 1, "rotation_max": 1, "head_turn": 1, "arm_shortening": 1,
             "low_elbow_angle": 1, "trunk_lean": -1},
 }
 COMMON = {"range": 1, "duration_s": 0, "hold_s": 0, "speed": 0, "speed_max": 0,
@@ -68,7 +75,7 @@ CLINICAL = {
     "CTK": ["open_arm_angle", "open_elbow_height", "open_wrist_height",
             "open_width", "open_elbow_width", "open_elbow_off90"],
     "ELK": ["other_arm_angle", "lean", "lean_max", "hip_tilt"],
-    "RTK": ["low_arm_angle", "low_wrist_height", "rotation", "rotation_max", "hip_tilt"],
+    "RTK": ["low_wrist_height", "shoulder_width_min", "arm_length_min", "hip_tilt"],
 }
 
 
@@ -207,6 +214,10 @@ def execution_features(s: np.ndarray, signal: np.ndarray, part: tuple, exercise:
         low2 = lambda fn: np.minimum(fn(act), fn(oth))  # noqa: E731
         f |= {"low_arm_angle": at(low2(arm)), "low_wrist_height": at(low2(lambda g: height(g, 2))),
               "wrist_off_horizontal": at(np.maximum(np.abs(height(act, 2)), np.abs(height(oth, 2)))),
+              "shoulder_width_min": float(np.percentile(smooth(p[:, L_SH, 0] - p[:, R_SH, 0]), 5)
+                                          / neutral["shoulder_width"]),
+              "arm_length_min": float(np.percentile(np.minimum(smooth(visible_arm(p3, act[0], act[2])),
+                                                               smooth(visible_arm(p3, oth[0], oth[2]))), 5)),
               "rotation": at(yaw), "rotation_max": float(np.percentile(yaw, 95)),
               "head_turn": at(sign * (p[:, NOSE, 0] - mid_sh[:, 0] - neutral["nose"])),
               "arm_shortening": at(visible_arm(p3, oth[0], oth[2]) - visible_arm(p3, act[0], act[2])),
@@ -230,6 +241,7 @@ def neutral_pose(s: np.ndarray, split: int) -> dict:
     med = lambda x: float(np.median(x[m]))  # noqa: E731
     return {"lean": med(np.degrees(np.arctan2(trunk[:, 0], trunk[:, 1]))), "yaw": med(shoulder_yaw(s)),
             "nose": med(p[:, NOSE, 0] - mid_sh[:, 0]), "nose_hip": med(p[:, NOSE, 0] - mid_hip[:, 0]),
+            "shoulder_width": float(np.percentile(smooth(p[:, L_SH, 0] - p[:, R_SH, 0]), 95)) + 1e-9,
             "hip_y": med(mid_hip[:, 1]), "hip_tilt": med(p[:, L_HIP, 1] - p[:, R_HIP, 1])}
 
 
@@ -250,7 +262,7 @@ def recording_features(s: np.ndarray, exercise: str) -> tuple[dict, list[dict], 
 
 
 SIGNALS = ["active_arm_angle", "other_arm_angle", "active_elbow_angle", "other_elbow_angle",
-           "active_wrist_height", "other_wrist_height", "wrist_distance", "lean", "rotation", "nose"]
+           "active_wrist_height", "other_wrist_height", "wrist_distance", "lean", "rotation", "nose", "shoulder_width"]
 
 
 def execution_signals(s: np.ndarray, part: tuple, neutral: dict) -> np.ndarray:
@@ -269,7 +281,8 @@ def execution_signals(s: np.ndarray, part: tuple, neutral: dict) -> np.ndarray:
     out += [(p[:, g[2], 1] - p[:, g[0], 1]) / .3 for g in (act, oth)]
     out += [np.linalg.norm(p[:, L_WR] - p[:, R_WR], axis=1) / .3, -sign * lean / 30,
             sign * (shoulder_yaw(s) - neutral["yaw"]) / 30,
-            sign * (p[:, NOSE, 0] - mid_sh[:, 0] - neutral["nose"]) / .3]
+            sign * (p[:, NOSE, 0] - mid_sh[:, 0] - neutral["nose"]) / .3,
+            (p[:, L_SH, 0] - p[:, R_SH, 0]) / neutral["shoulder_width"] / .3]
     return np.stack(out, axis=1)[a:b]
 
 

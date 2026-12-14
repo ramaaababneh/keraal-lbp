@@ -30,6 +30,11 @@ MIN_SKELETON_S = 4
 # Annotated length and skeleton length may differ by this much before a recording is flagged.
 MAX_LENGTH_DIFF_S = 2
 
+# ---------------------------------------------------------------- final model
+# One simple model for all exercises: logistic regression on the few measurements the written
+# error definitions ask for (see features.CLINICAL and docs/model_card.md for why).
+FINAL_MODEL = "clinical_logreg"
+
 # ---------------------------------------------------------------- reproducibility
 SEED = 0
 
