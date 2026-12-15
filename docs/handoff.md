@@ -11,7 +11,9 @@ Last updated: 2026-12-15. Update this file at the end of every working session.
   extraction of group3, group2A, group2B (990 videos incl. the 250 done) running as a separate Windows
   process since 2026-12-15. Progress: `data/extracted/phase11_progress.log`, or
   `.venv\Scripts\python.exe src/extract_blazepose.py --status`. If it stops (PC off, sleep), run
-  `.venv\Scripts\python.exe src/extract_blazepose.py` again: finished videos are skipped. When done:
+  `.venv\Scripts\python.exe src/extract_blazepose.py --workers 3` again: finished videos are skipped
+  (3 workers: about 3x faster, the most this PC's 16 GB allows). 15 videos cannot be read: 6 known (audit) and
+  9 cut short (8 G2B, G3-RTK-P1T1-E1B3-0; fewer readable frames than Kinect rows); they are skipped. When done:
   rerun build_manifest / build_labels / build_splits, then the Phase 4 checks; then Phase 12 (CNN).
 - All phases (0 to 8) and a follow-up review are finished.
 - Last code commit before this file: `4f59e7e`. `src/self_check.py` passed all 5 checks on 2026-12-15.
