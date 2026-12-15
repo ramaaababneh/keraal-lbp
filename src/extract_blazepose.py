@@ -16,9 +16,13 @@ meta file is written last, so stopping at any moment never leaves a half-written
 looks finished: that one video is simply redone.
 
 Two steps, both resumable:
-  1. scout   find where people sit in a few frames of every video. A patient's usual seat is
-             the median over that patient's recordings; the seat in one recording is the median
-             of the people found near it (other people are visible in some videos).
+  1. scout   find where people sit in a few frames of every video. Other people are visible in
+             some videos (e.g. group2A S2 and some group2B: someone at the image edge), so only
+             people near where the Kinect sees the exercising person count (left-right position;
+             the Kinect-to-image mapping is fitted per camera on all its recordings, robustly).
+             A person's usual seat is the median over that person's recordings (group2B has no
+             person names: each recording alone); the seat in one recording is the median of the
+             people found near it.
   2. extract track one person in a square crop around the seat, on every video frame. If
              frames are missing, other crops (and playing the video backwards) fill them.
              Only the patient is ever tracked or saved.
@@ -26,6 +30,10 @@ Two steps, both resumable:
              Checked against Kinect on 18 recordings (one per patient and exercise): better
              wrists (mean r .87 -> .92 together with the thinner line removal), better RTK
              rotation (.57 -> .72) and less jitter. Larger crops or a third pass added nothing.
+
+UPRIGHT: BlazePose sometimes fits a person upside down (hips above shoulders; group3 P3 in about
+12,000 frames, group1A in 15). People here sit upright, so such poses are rejected, in the scout and
+in tracking; other attempts then fill those frames (since version 5, 2026-12-16).
 
 DRAWN SKELETON: the dataset's videos have an orange skeleton drawn on the patient. It is painted
 over in memory before MediaPipe sees the frame, because other videos (the demo) do not have it.
@@ -64,7 +72,7 @@ from preprocess_skeletons import JOINTS
 
 # Changing anything here makes finished videos count as not done.
 SETTINGS = {
-    "version": 4,                  # raise this when the extraction code changes its results
+    "version": 5,                  # raise this when the extraction code changes its results
     "scout_frames": 16,
     "scout_confidence": 0.3,
     # [crop side (share of image width), share of the crop above the shoulders, confidence,
@@ -76,6 +84,8 @@ SETTINGS = {
     "enough": 0.99,                # stop trying once this share of frames is found
     "max_dx": 0.12, "max_dy": 0.15,  # shoulder centre may be this far from the seat
     "seat_radius": 0.15,           # recording seat vs the patient's usual seat
+    "upright": True,               # reject poses with the hips above the shoulders
+    "kinect_dx": 0.08,             # scout hits this far (image width) from the Kinect's person are others
 }
 MAX_JUMP = 0.06                    # shoulder-centre move between two frames that is suspicious
 L_SH, R_SH, L_HIP, R_HIP = 11, 12, 23, 24
@@ -162,6 +172,11 @@ def read_video(path: str, clean: bool = False) -> list:
     return frames
 
 
+def is_upright(p: np.ndarray) -> bool:
+    """Hips below the shoulders in the image (y grows downwards). p is (33, >=2) for one pose."""
+    return bool(p[[L_HIP, R_HIP], 1].mean() > p[[L_SH, R_SH], 1].mean())
+
+
 def remove_drawn_skeleton(frame: np.ndarray) -> np.ndarray:
     """Paint over the thin orange skeleton that is drawn into the dataset's videos (a copy; the
     video file is not changed). The demo's videos have no such lines, so the model must not see them."""
@@ -213,19 +228,70 @@ def scout(key: str, video: str) -> None:
                 box = (x0, 0, h)
                 for pose in lm.detect(crop_image(frames[i], box)).pose_landmarks:
                     p = to_full_image(pose, box, w, h)
+                    if SETTINGS["upright"] and not is_upright(p):
+                        continue
                     c = p[[L_SH, R_SH], :2].mean(axis=0)
                     people.append([int(i), round(float(c[0]), 4), round(float(c[1]), 4)])
     write_json(outputs(key)["scout"], {"signature": signature(), "people": people})
 
 
-def find_seats(man: pd.DataFrame) -> dict:
-    """key -> (seat [x, y], number of scout hits behind it)."""
+def kinect_position(path) -> float:
+    """Left-right position of the Kinect's person: median shoulder-centre x / depth (NaN if unusable)."""
+    try:
+        k = np.loadtxt(path).reshape(-1, 25, 7)[:, :, :3]
+    except (OSError, ValueError, TypeError):
+        return np.nan
+    c = (k[:, 4] + k[:, 8]) / 2  # Kinect v2 left and right shoulder
+    c = c[c[:, 2] > 0.1]
+    return float(np.median(c[:, 0] / c[:, 2])) if len(c) else np.nan
+
+
+def kinect_to_image(man: pd.DataFrame, found: dict) -> dict:
+    """key -> image x where the Kinect sees the exercising person (NaN if unknown). Fitted per
+    camera (group and site) as a straight line from Kinect x / depth to the median scout x of each
+    recording, refitted without recordings far off (other people), so the majority decides."""
+    out = {}
+    for _, cam in man.groupby("camera"):
+        kx = cam["kinect_x"].to_numpy()
+        sx = np.array([np.median(found[k][:, 0]) if len(found[k]) else np.nan for k in cam["key"]])
+        use = np.isfinite(kx) & np.isfinite(sx)
+        fit = None
+        for _ in range(5):
+            if use.sum() < 5 or np.ptp(kx[use]) < 1e-6:
+                break
+            fit = np.polyfit(kx[use], sx[use], 1)
+            use = np.isfinite(kx) & np.isfinite(sx) & (np.abs(np.polyval(fit, kx) - sx) < 0.05)
+        for k, x in zip(cam["key"], kx):
+            out[k] = float(np.polyval(fit, x)) if fit is not None and np.isfinite(x) else np.nan
+    return out
+
+
+def find_seats(need: pd.DataFrame, man: pd.DataFrame) -> dict:
+    """key -> (seat [x, y], number of scout hits behind it) for the recordings in need. The
+    Kinect-to-image mapping is fitted on every scouted recording in man."""
+    raw = {}
+    for k in man["key"]:
+        s = read_json(outputs(k)["scout"])
+        if s is not None:
+            raw[k] = np.array(s["people"], dtype=float).reshape(-1, 3)[:, 1:]
+    where = kinect_to_image(man[man["key"].isin(raw)], raw)
+    found = {}
+    for k in need["key"]:  # keep the exercising person only
+        x = where.get(k, np.nan)
+        found[k] = raw[k][np.abs(raw[k][:, 0] - x) < SETTINGS["kinect_dx"]] if np.isfinite(x) else raw[k]
     seats = {}
-    for _, recs in man.groupby("patient"):  # one person; a recording on its own if nobody is named
-        found = {k: np.array(read_json(outputs(k)["scout"])["people"], dtype=float).reshape(-1, 3)[:, 1:]
-                 for k in recs["key"]}
-        usual = np.median(np.concatenate(list(found.values())), axis=0)
-        for k, xy in found.items():
+    for _, recs in need.groupby("patient"):  # one person; a recording on its own if nobody is named
+        hits = [found[k] for k in recs["key"] if len(found[k])]
+        if not hits:  # nobody near the Kinect's person: fall back to everybody found
+            print(f"  seat: nobody near the Kinect position in {', '.join(recs['key'])}; using all people found",
+                  flush=True)
+            found.update({k: raw[k] for k in recs["key"]})
+            hits = [found[k] for k in recs["key"] if len(found[k])]
+            if not hits:
+                continue
+        usual = np.median(np.concatenate(hits), axis=0)
+        for k in recs["key"]:
+            xy = found[k]
             near = xy[np.linalg.norm(xy - usual, axis=1) < SETTINGS["seat_radius"]]
             seat = np.median(near, axis=0) if len(near) >= 3 else usual
             seats[k] = ([round(float(v), 3) for v in seat], len(near))
@@ -248,7 +314,8 @@ def track(frames: list, seat, side_share: float, above: float, confidence: float
             if poses:
                 p = to_full_image(poses[0], box, w, h)
                 d = np.abs(p[[L_SH, R_SH], :2].mean(axis=0) - seat)
-                if d[0] <= SETTINGS["max_dx"] and d[1] <= SETTINGS["max_dy"]:
+                if d[0] <= SETTINGS["max_dx"] and d[1] <= SETTINGS["max_dy"] and (
+                        not SETTINGS["upright"] or is_upright(p)):
                     out[t] = p
     return out
 
@@ -400,7 +467,9 @@ def main() -> None:
     # the person: group + person id (G1A R1, G2A S1, G3 P1); without one (G2B), each recording alone
     named = man["person"].notna() & (man["person"].astype(str) != "")
     man = man.assign(patient=np.where(named, man["group"] + "-" + man["person"].astype(str), man["key"]))
-    man = man[["key", "patient", "path_video"]]
+    man = man.assign(camera=man["group"] + "-" + man["site"].fillna("").astype(str),
+                     kinect_x=[kinect_position(p) for p in man["path_kinect"]])
+    man = man[["key", "patient", "path_video", "camera", "kinect_x"]]
     chosen = man[man["key"].str.contains(args.only, regex=False)]
     if chosen.empty:
         sys.exit(f"No recording key contains '{args.only}'")
@@ -418,7 +487,12 @@ def main() -> None:
         need = need[~need["key"].isin(unreadable)]
         chosen = chosen[~chosen["key"].isin(unreadable)]
 
-    seats = find_seats(need)
+    seats = find_seats(need, man)
+    lost = [k for k in chosen["key"] if k not in seats]
+    if lost:
+        print(f"Skipped, nobody found by the scout ({len(lost)}): {', '.join(lost)}", flush=True)
+        chosen = chosen[~chosen["key"].isin(lost)]
+        unreadable = unreadable + lost
     todo = chosen if args.force else chosen[[not is_done(k, seats[k][0]) for k in chosen["key"]]]
     if args.status:
         print(f"extract: {len(chosen) - len(todo)} of {len(chosen)} done")

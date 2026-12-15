@@ -154,7 +154,9 @@ def find_person(frames: list) -> list:
             for x0 in starts:
                 box = (x0, 0, side)
                 for pose in lm.detect(bp.crop_image(frames[i], box)).pose_landmarks:
-                    found.append(bp.to_full_image(pose, box, w, h)[[bp.L_SH, bp.R_SH], :2].mean(axis=0))
+                    p = bp.to_full_image(pose, box, w, h)
+                    if not bp.SETTINGS["upright"] or bp.is_upright(p):  # same rule as in training
+                        found.append(p[[bp.L_SH, bp.R_SH], :2].mean(axis=0))
     if len(found) < 3:
         raise CannotJudge("Nobody was found in the video. Sit facing the camera with your upper body in view.")
     xy = np.array(found)
