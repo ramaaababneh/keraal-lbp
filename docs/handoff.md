@@ -7,7 +7,12 @@ Last updated: 2026-12-15. Update this file at the end of every working session.
 
 - 2026-12-15: the owner added all Keraal groups and asked for a CNN. Done: decisions recorded, audit of
   the new data (Phase 9, `docs/audit_v2.md`), settings and scripts for all groups (Phase 10; group1A results
-  unchanged). Next: Phase 11, adapt the extractor and extract group3, group2A and group2B (about 12 hours).
+  unchanged). Phase 11 started: extractor adapted (commit `bdcd109`; group1A still byte-identical) and
+  extraction of group3, group2A, group2B (990 videos incl. the 250 done) running as a separate Windows
+  process since 2026-12-15. Progress: `data/extracted/phase11_progress.log`, or
+  `.venv\Scripts\python.exe src/extract_blazepose.py --status`. If it stops (PC off, sleep), run
+  `.venv\Scripts\python.exe src/extract_blazepose.py` again: finished videos are skipped. When done:
+  rerun build_manifest / build_labels / build_splits, then the Phase 4 checks; then Phase 12 (CNN).
 - All phases (0 to 8) and a follow-up review are finished.
 - Last code commit before this file: `4f59e7e`. `src/self_check.py` passed all 5 checks on 2026-12-15.
 - Result on unseen patients (balanced accuracy, 0.50 = guessing): CTK 0.71, ELK 0.84, RTK 0.83,
