@@ -6,6 +6,8 @@ Usage:
     python src/extract_blazepose.py --status     only report what is done
     python src/extract_blazepose.py --only R4    only recordings whose key contains "R4"
     python src/extract_blazepose.py --force      redo the selected recordings
+    python src/extract_blazepose.py --workers 3  several videos at once (each about 1 GB of memory);
+                                                 every video gives the same result as with one
 
 RESUMING: a video that is already done is skipped. Done means its meta file exists, was made
 with the same settings (MediaPipe version, model file, seat, SETTINGS below), and its skeleton
@@ -48,7 +50,7 @@ import json
 import os
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import cv2
@@ -335,18 +337,47 @@ def write_log(man: pd.DataFrame) -> None:
         pd.DataFrame(rows).to_csv(EXTRACTED / "extraction_log.csv", index=False)
 
 
-def run_step(name: str, todo: pd.DataFrame, total: int, work) -> list:
-    """Run work(row) for every row; a failing video is reported and does not stop the others."""
-    print(f"{name}: {total - len(todo)} of {total} already done (skipped), {len(todo)} to do", flush=True)
+def scout_job(key: str, video: str) -> str:
+    scout(key, video)
+    return ""
+
+
+def extract_job(key: str, video: str, seat: list, scout_hits: int) -> str:
+    m = extract(key, video, seat, scout_hits)
+    return f"{m['found_share']:.0%} of {m['n_frames']} frames {' '.join(m['warnings'])}".strip()
+
+
+def run_step(name: str, jobs: list, total: int, work, workers: int = 1) -> list:
+    """Run work(*args) for every (key, args) in jobs, in `workers` processes at once; a failing
+    video is reported and does not stop the others. Returns the keys that failed."""
+    print(f"{name}: {total - len(jobs)} of {total} already done (skipped), {len(jobs)} to do", flush=True)
     failed, start = [], time.time()
-    for n, r in enumerate(todo.itertuples(), start=1):
-        try:
-            note = work(r)
-        except Exception as exc:  # noqa: BLE001
-            failed.append(r.key)
-            note = f"FAILED: {exc}"
-        left = (time.time() - start) / n * (len(todo) - n) / 60
-        print(f"  [{n}/{len(todo)}] {r.key}  {note or 'ok'}  (about {left:.0f} min left)", flush=True)
+
+    def report(n, key, note):
+        left = (time.time() - start) / n * (len(jobs) - n) / 60
+        print(f"  [{n}/{len(jobs)}] {key}  {note or 'ok'}  (about {left:.0f} min left)", flush=True)
+
+    if workers <= 1 or len(jobs) <= 1:
+        for n, (key, args) in enumerate(jobs, start=1):
+            try:
+                note = work(*args)
+            except Exception as exc:  # noqa: BLE001
+                failed.append(key)
+                note = f"FAILED: {exc}"
+            report(n, key, note)
+        return failed
+    pool = ProcessPoolExecutor(workers)
+    try:
+        futures = {pool.submit(work, *args): key for key, args in jobs}
+        for n, fut in enumerate(as_completed(futures), start=1):
+            try:
+                note = fut.result()
+            except Exception as exc:  # noqa: BLE001
+                failed.append(futures[fut])
+                note = f"FAILED: {exc}"
+            report(n, futures[fut], note)
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
     return failed
 
 
@@ -355,6 +386,7 @@ def main() -> None:
     ap.add_argument("--only", default="", help="only recordings whose key contains this text")
     ap.add_argument("--force", action="store_true", help="redo the selected recordings even if done")
     ap.add_argument("--status", action="store_true", help="report progress and stop")
+    ap.add_argument("--workers", type=int, default=1, help="videos processed at once (default 1)")
     args = ap.parse_args()
 
     if not POSE_MODEL.is_file():
@@ -379,7 +411,8 @@ def main() -> None:
     if args.status and len(todo):
         print(f"scout: {len(need) - len(todo)} of {len(need)} done; extraction starts when it is finished")
         return
-    unreadable = run_step("scout", todo, len(need), lambda r: scout(r.key, r.path_video))
+    unreadable = run_step("scout", [(r.key, (r.key, r.path_video)) for r in todo.itertuples()], len(need),
+                          scout_job, args.workers)
     if unreadable:  # e.g. videos that do not open; the rest go on, these are listed at the end
         print(f"Skipped, could not be read ({len(unreadable)}): {', '.join(unreadable)}", flush=True)
         need = need[~need["key"].isin(unreadable)]
@@ -391,12 +424,9 @@ def main() -> None:
         print(f"extract: {len(chosen) - len(todo)} of {len(chosen)} done")
         return
 
-    def work(r):
-        m = extract(r.key, r.path_video, *seats[r.key])
-        return f"{m['found_share']:.0%} of {m['n_frames']} frames {' '.join(m['warnings'])}".strip()
-
     try:
-        failed = run_step("extract", todo, len(chosen), work)
+        failed = run_step("extract", [(r.key, (r.key, r.path_video, *seats[r.key])) for r in todo.itertuples()],
+                          len(chosen), extract_job, args.workers)
     finally:
         write_log(man)
     print(f"Finished: {len(chosen) - len(failed)} of {len(chosen)} done. "
