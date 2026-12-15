@@ -5,11 +5,14 @@ Last updated: 2026-12-15. Update this file at the end of every working session.
 
 ## Status in short
 
-- All phases (0 to 8) and a follow-up review are finished. Nothing is half done and no task is open.
+- 2026-12-15: the owner added all Keraal groups and asked for a CNN. Done: decisions recorded, audit of
+  the new data (Phase 9, `docs/audit_v2.md`), settings and scripts for all groups (Phase 10; group1A results
+  unchanged). Next: Phase 11, adapt the extractor and extract group3, group2A and group2B (about 12 hours).
+- All phases (0 to 8) and a follow-up review are finished.
 - Last code commit before this file: `4f59e7e`. `src/self_check.py` passed all 5 checks on 2026-12-15.
 - Result on unseen patients (balanced accuracy, 0.50 = guessing): CTK 0.71, ELK 0.84, RTK 0.83,
   average **0.79 [0.59-0.93]**. An earlier figure of 0.86 is withdrawn; never quote it as the result.
-- The raw data is in `data/raw/group1A` (all 250 videos, checked on 2026-12-15).
+- The raw data is in `data/raw`: all five groups plus poppyMovements (about 35 GB), checked on 2026-12-15.
 - The owner has run the demo on a dataset video. Not tried yet: a video of their own, and a real webcam.
 
 ## What to read, in this order
@@ -67,7 +70,7 @@ the pose model and the raw data.
 | `src`, `docs`, `models`, `results`, `CLAUDE.md`, `README.md`, `requirements.txt` | yes |
 | `data/extracted` (175 MB), `data/processed` (32 MB) | yes; extracting again takes hours |
 | `.git` (hidden) | yes, it holds the history. Leave it out of copies for other people: it contains the owner's email address. |
-| `data/raw/group1A` | only for trying dataset videos or rebuilding from the videos. If it is already on the other computer, put it back at exactly this path. |
+| `data/raw` (all groups) | for extracting the new groups and for rebuilding from the videos. If it is already on the other computer, put it back at exactly this path. |
 | `archive`, `demo_output` | optional: old results and demo videos |
 | `.venv` | no, it does not work on another computer; create it again |
 

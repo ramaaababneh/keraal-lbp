@@ -27,7 +27,10 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
 - Only group1A patients are ever tested; headline results stay comparable with the group1A-only 0.79.
 - Whether group3 / group2A / pre-training are used is decided on the training patients (inner loop),
   never by test scores.
-- group1B may contain the group1A patients; it is not used before that is ruled out (see the audit).
+- group1B may contain the group1A patients and the audit could not rule it out, so it is NOT used
+  (pre-training uses group2B). Only the owner can change this, accepting the risk.
+- In code: `config.ROLE`. `splits.csv` holds group1A only (the phase 2-8 models read it, unchanged);
+  `splits_all.csv` holds every group with its role. `config.EXTRACT_GROUPS` says which videos are extracted.
 - Exercises: CTK (hiding face / breathing), ELK (flank stretch), RTK (torso rotation).
 - Never modify, move or delete anything in `data/raw`. Fix code, not data.
 - Everything runs locally on this PC. Do not upload data or videos anywhere.
@@ -59,6 +62,11 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
   RTK E1 arms not raised to horizontal, E2 does not rotate torso enough, E3 lifts buttocks.
 - 7 recordings have broken shipped skeleton files (1–51 frames); excluded until re-extracted.
   Keep the 60-frame minimum until then (a 51-frame file must not slip back in under 15 fps).
+- New groups (`docs/audit_v2.md`, 2026-12-15): 15 fps everywhere; G1B, G2A and G2B are like G1A
+  (480x360, drawn skeleton). G3 is 960x540, has NO drawn skeleton, and lasts about 14 s, still with two
+  executions. G3 labels are in the file name: session T1/T2/T3 = Error1/2/3 plus 5 correct each;
+  B1/B2/B3 = left / right / both arms. 24 videos are unreadable (18 G1B, 5 G2B, G3 RTK-P1T1-E1B3-0).
+  Whether G1B contains the G1A patients cannot be settled (no copies; body sizes too weak).
 - **Each recording contains two executions**: CTK two arm openings; ELK and RTK one side, then
   the other. The physician label covers the whole recording (both executions).
 

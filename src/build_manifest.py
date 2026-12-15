@@ -42,6 +42,20 @@ def recording_key(stem: str, token: str) -> str:
     return "-".join(parts)
 
 
+def person_and_site(group: str, rest: list) -> tuple[str, str]:
+    """Person ID and site from the key parts after the exercise (naming in the dataset's readme).
+
+    G1A, G2A: subject-site-number, e.g. R1-Brest-022 -> ("R1", "Brest")
+    G1B, G2B: site-number, no person ID, e.g. Brest-007 -> ("", "Brest")
+    G3:       participant+trial-Unknown-label-repetition, e.g. P1T1-Unknown-C-0 -> ("P1", "")
+    """
+    if group == "G3":
+        return rest[0].split("T")[0], ""
+    if len(rest) == 2:
+        return "", rest[0]
+    return rest[0], rest[1] if len(rest) > 1 else ""
+
+
 def count_frames(path: Path):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -123,6 +137,7 @@ def main(raw: Path, out: Path) -> None:
             "id_rest": "-".join(parts[2:]),  # e.g. R1-Brest-022 / P1T1-Unknown-C-0
             **{f"id_part{i}": p for i, p in enumerate(parts[2:], start=1)},
         }
+        row["person"], row["site"] = person_and_site(parts[0], parts[2:])
         for c in path_cols:
             row[c] = rec.get(c, "")
         # the skeleton the whole pipeline uses (our files have the same names as the shipped ones)

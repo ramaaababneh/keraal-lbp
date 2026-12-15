@@ -1,4 +1,4 @@
-Label policy: consensus | dropped flags: ['zero_frames', 'broken_skeleton', 'missing_over_20pct'] | leave-one-patient-out (6 folds: G1A-R1, G1A-R2, G1A-R3, G1A-R4, G1A-R5, G1A-R6)
+Label policy: consensus | dropped flags: ['not_extracted', 'zero_frames', 'broken_skeleton', 'missing_over_20pct'] | leave-one-patient-out (6 folds: G1A-R1, G1A-R2, G1A-R3, G1A-R4, G1A-R5, G1A-R6)
 
 === 1. Correct(1) / Incorrect(0) counts under each policy, before quality exclusions ===
 -- y_consensus
@@ -92,3 +92,30 @@ G1A   CTK             29        2         1      0
 Empty DataFrame
 Columns: []
 Index: []
+
+=== 8. Every group: role, labels and why recordings are left out (splits_all.csv) ===
+y                           -  correct  incorrect   All
+role     group exercise                                
+pretrain G1B   CTK        583        0          0   583
+               ELK        486        0          0   486
+               RTK        562        0          0   562
+         G2B   CTK         58        0          0    58
+               ELK         46        0          0    46
+               RTK         45        0          0    45
+test     G1A   CTK         13       39         32    84
+               ELK         32       12         40    84
+               RTK         37       38          7    82
+train    G2A   CTK          4       16          4    24
+               ELK          4        3          1     8
+               RTK          0       15          4    19
+         G3    CTK          0       45        135   180
+               ELK          0       45        135   180
+               RTK          0       45        135   180
+All                      1870      258        493  2621
+
+group                     G1A   G1B  G2A  G2B   G3
+exclude_reason                                    
+(included)                168     0    0    0    0
+annotator_disagreement     52     0    0    0    0
+incomplete_or_motionless   30     0    0    0    0
+quality:not_extracted       0  1631   51  149  540

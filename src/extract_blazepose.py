@@ -57,7 +57,7 @@ import numpy as np
 import pandas as pd
 from mediapipe.tasks.python import BaseOptions, vision
 
-from config import EXTRACTED, FPS, POSE_MODEL, POSE_MODEL_SHA256, POSE_MODEL_URL, PROCESSED
+from config import EXTRACT_GROUPS, EXTRACTED, FPS, POSE_MODEL, POSE_MODEL_SHA256, POSE_MODEL_URL, PROCESSED
 from preprocess_skeletons import JOINTS
 
 # Changing anything here makes finished videos count as not done.
@@ -358,7 +358,8 @@ def main() -> None:
     if hashlib.sha256(POSE_MODEL.read_bytes()).hexdigest() != POSE_MODEL_SHA256:
         sys.exit(f"{POSE_MODEL.as_posix()} is not the pinned model file (checksum differs)")
 
-    man = pd.read_csv(PROCESSED / "manifest.csv")[["key", "id_part1", "path_video"]]
+    man = pd.read_csv(PROCESSED / "manifest.csv")
+    man = man[man["group"].isin(EXTRACT_GROUPS)][["key", "id_part1", "path_video"]]  # config.EXTRACT_GROUPS
     man = man.rename(columns={"id_part1": "patient"})
     chosen = man[man["key"].str.contains(args.only, regex=False)]
     if chosen.empty:

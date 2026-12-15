@@ -7,15 +7,27 @@ e.g. python src/build_splits.py
 from pathlib import Path
 
 # ---------------------------------------------------------------- scope
-GROUPS = ["G1A"]                        # only group in scope (6 patients, R1-R6)
-GROUP_FOLDERS = {"G1A": "group1A"}      # group code -> folder name in data/raw
+# Every Keraal group, each with one fixed role (owner's decision, 2026-12-15):
+#   test      patients that are tested, leave-one-patient-out; also training for the other folds
+#   train     extra labelled training data, never tested
+#   pretrain  unlabelled: only for learning movement without labels, never labels or testing
+GROUP_FOLDERS = {"G1A": "group1A", "G1B": "group1B", "G2A": "group2A", "G2B": "group2B", "G3": "group3"}
+ROLE = {"G1A": "test", "G3": "train", "G2A": "train", "G1B": "pretrain", "G2B": "pretrain"}
+GROUPS = list(GROUP_FOLDERS)            # listed by build_manifest / build_labels
+TEST_GROUPS = [g for g, r in ROLE.items() if r == "test"]
+# splits.csv holds only TEST_GROUPS, so the feature models, evaluation, feedback and demo of
+# phases 2-8 are unchanged; splits_all.csv holds every group with its role (for the CNN, phase 12).
+# Groups whose videos extract_blazepose.py processes. The new groups need the extractor adapted
+# first (seat per person, no person ID in G1B/G2B, other picture size): phase 11.
+EXTRACT_GROUPS = ["G1A"]
 EXERCISES = ["CTK", "ELK", "RTK"]
 
 # ---------------------------------------------------------------- data facts
 # Skeleton frames per second. Video, Kinect and OpenPose all have 15 x annotated seconds
 # frames. Shipped BlazePose files can have fewer: frames were dropped and the rest renumbered.
 FPS = 15
-VIDEO_SIZE = {"G1A": (480, 360)}        # width, height in pixels
+# width, height in pixels (docs/audit_v2.md); group3 is filmed at a larger size
+VIDEO_SIZE = {"G1A": (480, 360), "G1B": (480, 360), "G2A": (480, 360), "G2B": (480, 360), "G3": (960, 540)}
 
 # ---------------------------------------------------------------- labels
 # which rating is the "truth" for correct (1) / incorrect (0):

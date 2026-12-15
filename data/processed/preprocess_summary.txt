@@ -6,8 +6,8 @@ Recordings processed: 250, of which included: 168  ->  X shape (168, 100, 33, 3)
 
 === 2. Frame-rate check (median per group) ===
   group  frames first key  key step  frames/anno_s  (last_key+1)/anno_s  kinect_rows/anno_s
-  G1A       390         1       1.0          15.00                15.04                 nan
-  Expected: 15. Kinect rows give it for every recording (min nan, max nan).
+  G1A       390         1       1.0          15.00                15.04               15.00
+  Expected: 15. Kinect rows give it for every recording (min 15.00, max 15.00).
   BlazePose files more than 5% below 15 (missing frames): 0 of 250
 
 === 3. Missing joint values (share of NaN before interpolation) ===

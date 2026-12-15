@@ -1,0 +1,132 @@
+Recordings found: 2621
+
+=== 1. Files per group (recordings with each file) ===
+       recordings  path_blazepose  path_kinect  path_openpose  path_videos  path_anno_A  path_anno_B  path_vicon
+group                                                                                                           
+G1A           250             250          250            250          250          250          250           0
+G1B          1631            1631         1631           1631         1631            0            0           0
+G2A            51              51           51             51           51           51           51           0
+G2B           149             149          149            149          149            0            0           0
+G3            540             540          540            540          540            0            0         540
+
+=== 2. Recordings per group x exercise ===
+exercise  CTK  ELK  RTK
+group                  
+G1A        84   84   82
+G1B       583  486  562
+G2A        24    8   19
+G2B        58   46   45
+G3        180  180  180
+
+=== 3. People ===
+  G1A: R1=42, R2=41, R3=41, R4=42, R5=42, R6=42
+  G1B: no person ID; sites Roscoff=1433, Brest=198
+  G2A: S1=23, S2=6, S3=8, S4=7, S5=3, S6=4
+  G2B: no person ID; sites Roscoff=129, Brest=20
+  G3: P1=180, P2=180, P3=180
+
+=== 4. Videos ===
+  group     n       size  codec  fps label   frames min/median/max  seconds at 15 fps (median)
+  G1A     250 480.0x360.0   MJPG       10.0     283/390/676                 26.0
+  G1B    1618 80.0x80.0, 480.0x360.0   MJPG  10.0,25.0 -9223372036854775808/412/871                 27.5
+  G2A      51 480.0x360.0   MJPG       10.0     288/393/871                 26.2
+  G2B     144 480.0x360.0   MJPG       10.0     282/407/2674                 27.2
+  G3      540 960.0x540.0   MJPG       10.0       0/212/264                 14.1
+  Frames counted one by one in 263 videos: header count wrong in 2: G1B-RTK-Roscoff-183 441->327, G1B-RTK-Roscoff-617 398->330
+
+=== 5. Frame counts of the other files compared with the video (median ratio; share within 1 frame) ===
+  G1A: Kinect 1.00 (100%); OpenPose 1.00 (100%); BlazePose 1.00 (68%)
+  G1B: Kinect 1.00 (99%); OpenPose 1.00 (100%); BlazePose 1.00 (65%)
+  G2A: Kinect 1.00 (96%); OpenPose 1.00 (100%); BlazePose 1.00 (71%)
+  G2B: Kinect 1.00 (93%); OpenPose 1.00 (100%); BlazePose 1.00 (65%)
+  G3: Kinect 1.00 (100%); OpenPose 1.00 (99%); BlazePose 1.00 (88%); Vicon 1.93 (0%)
+  G1A: video frames / annotated seconds = 15.00 (min 15.00, max 15.00)
+    within 5% of 15 fps: 250 of 250
+  G2A: video frames / annotated seconds = 15.00 (min 15.00, max 17.10)
+    within 5% of 15 fps: 49 of 51
+  Shipped BlazePose files under 4 s: G1B=55, G1A=7, G2B=6, G2A=1
+  Shipped BlazePose missing over 2 s of video: G1A=61 of 250, G1B=316 of 1618, G2A=6 of 51, G2B=20 of 144, G3=1 of 540
+  Videos that cannot be used as they are:
+    G1B (18): RTK-Roscoff-153 (cannot open), RTK-Roscoff-212 (cannot open), RTK-Roscoff-240 (cannot open), RTK-Roscoff-281 (cannot open), RTK-Roscoff-290 (cannot open), RTK-Roscoff-316 (cannot open), RTK-Roscoff-355 (cannot open), RTK-Roscoff-357 (cannot open), RTK-Roscoff-367 (cannot open), RTK-Roscoff-397 (cannot open), RTK-Roscoff-433 (header 480x360, frames -192153584101141), RTK-Roscoff-498 (cannot open), RTK-Roscoff-507 (header 80x80, frames -9223372036854775808), RTK-Roscoff-522 (header 480x360, frames -192153584101141), RTK-Roscoff-549 (cannot open), RTK-Roscoff-552 (header 480x360, frames -192153584101141), RTK-Roscoff-575 (cannot open), RTK-Roscoff-620 (header 480x360, frames -192153584101141)
+    G2B (5): CTK-Roscoff-142 (cannot open), CTK-Roscoff-659 (cannot open), ELK-Roscoff-435 (cannot open), RTK-Roscoff-142 (cannot open), RTK-Roscoff-167 (cannot open)
+    G3 (1): RTK-P1T1-Unknown-E1B3-0 (header 960x540, frames 0)
+  Annotation times that are not numbers: G2A-RTK-S1-Roscoff-050 (2), G2A-RTK-S6-Roscoff-077 (2)
+
+=== 6. Drawn orange skeleton (share of picture repainted; G1A has it) and blank frames ===
+  G1A: median 0.0078; above G1A 5th percentile (0.0059): 95%; sampled frames blank: 7 of 750
+  G1B: median 0.0102; above G1A 5th percentile (0.0059): 98%; sampled frames blank: 8 of 4854
+  G2A: median 0.0087; above G1A 5th percentile (0.0059): 100%; sampled frames blank: 0 of 153
+  G2B: median 0.0098; above G1A 5th percentile (0.0059): 95%; sampled frames blank: 1 of 432
+  G3: median 0.0001; above G1A 5th percentile (0.0059): 0%; sampled frames blank: 0 of 1620
+
+=== 7. Two executions? Split of the shipped BlazePose (same rule as features.py) ===
+exercise   CTK   ELK   RTK
+group                     
+G1A       0.95  0.82  0.89
+G1B       0.96  0.95  0.93
+G2A       0.87  0.88  0.95
+G2B       0.72  0.65  0.84
+G3        0.90  1.00  0.82
+  median split position (share of the recording):
+exercise   CTK   ELK   RTK
+group                     
+G1A       0.52  0.53  0.57
+G1B       0.53  0.55  0.50
+G2A       0.53  0.55  0.53
+G2B       0.54  0.50  0.50
+G3        0.45  0.46  0.46
+
+=== 8. Labels ===
+  G1A: both annotators present 250 of 250; agree 189; usable consensus (Correct/Incorrect) 168
+    eval_A    Correct  Incorrect
+    exercise                    
+    CTK            39         32
+    ELK            12         40
+    RTK            38          7
+    evaluations A: Correct=135, Incorrect=87, Incomplete=27, Motionless=1 | B: Incorrect=126, Correct=101, Incomplete=22, Motionless=1
+    error type (A) among consensus incorrect: CTK/Error1=18, CTK/Error2=1, CTK/Error3=13, ELK/Error2=40, RTK/Error1=1, RTK/Error2=6
+  G2A: both annotators present 51 of 51; agree 47; usable consensus (Correct/Incorrect) 43
+    eval_A    Correct  Incorrect
+    exercise                    
+    CTK            16          4
+    ELK             3          1
+    RTK            15          4
+    evaluations A: Correct=35, Incorrect=11, Incomplete=4, Motionless=1 | B: Correct=37, Incorrect=10, Incomplete=3, Motionless=1
+    error type (A) among consensus incorrect: CTK/Error1=4, ELK/Error2=1, RTK/Error1=3, RTK/Other=1
+    consensus per person: S1=20, S2=5, S3=6, S4=5, S5=3, S6=4
+  G3 labels from the file name (trial -> labels):
+    g3_label         C  E1B1  E1B2  E1B3  E2B1  E2B2  E2B3  E3B1  E3B2  E3B3
+    exercise trial                                                          
+    CTK      T1     15    15    15    15     0     0     0     0     0     0
+             T2     15     0     0     0    15    15    15     0     0     0
+             T3     15     0     0     0     0     0     0    15    15    15
+    ELK      T1     15    15    15    15     0     0     0     0     0     0
+             T2     15     0     0     0    15    15    15     0     0     0
+             T3     15     0     0     0     0     0     0    15    15    15
+    RTK      T1     15    15    15    15     0     0     0     0     0     0
+             T2     15     0     0     0    15    15    15     0     0     0
+             T3     15     0     0     0     0     0     0    15    15    15
+
+=== 9. Same people? (a) exact copies of G1A recordings in other groups ===
+  candidate pairs (same exercise and Kinect length): 847; identical Kinect file: 0; identical OpenPose file: 0
+  first 30 Kinect frames within 1 cm of a G1A recording: 0
+
+=== 9. Same people? (b) Kinect body measurements (bone lengths, metres) ===
+  G1A check: a recording is nearest to its own patient in 164 of 250 (66%); 95% of G1A recordings lie within distance 3.65 of their patient.
+  Patients (site): R1 (Brest), R2 (Brest), R3 (Brest), R4 (Roscoff), R5 (Roscoff), R6 (Roscoff)
+  group site         n  within limit    of those, nearest patient (same site)
+  G1B   Brest      198      197 ( 99%)   R1=91, R2=51, R3=7
+  G1B   Roscoff   1433      982 ( 69%)   R4=283, R6=244, R5=100
+  G2A   Brest        8        5 ( 62%)   R3=2, R2=1
+  G2A   Roscoff     43       35 ( 81%)   R4=16, R6=9, R5=4
+  G2B   Brest       20       16 ( 80%)   R3=6, R2=2, R1=2
+  G2B   Roscoff    129       77 ( 60%)   R6=34, R4=10, R5=8
+  G3    -          540      332 ( 61%)   
+  Median body measures per group (metres):
+           body_shoulder_width  body_upper_arm  body_forearm  body_spine  body_neck_head  body_hip_width  body_thigh
+    group                                                                                                           
+    G1A                  0.326           0.243         0.220       0.461           0.191           0.147       0.316
+    G1B                  0.332           0.253         0.227       0.479           0.200           0.148       0.342
+    G2A                  0.328           0.258         0.230       0.476           0.206           0.151       0.336
+    G2B                  0.313           0.244         0.219       0.460           0.202           0.145       0.321
+    G3                   0.321           0.256         0.238       0.444           0.201           0.145       0.374

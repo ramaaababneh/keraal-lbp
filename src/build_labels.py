@@ -17,6 +17,12 @@ files they point to. Never changes raw data. Writes into the same folder:
   labels_summary.txt    label counts, annotator agreement (Cohen's kappa),
                         subjects, data-quality flags
 
+Where the labels come from (column label_source):
+  physicians  G1A, G2A: the two annotators' .anvil files
+  file name   G3: healthy people acting out a given error; "C" = Correct, "E2B1" = Error2
+              (variant B1). Written into eval_A and eval_B alike, so every label rule keeps them
+  none        G1B, G2B: unlabelled
+
 Label names come from the official template annotate_videos/keraalSpec.xml:
   track "Global evaluation" : evaluation = Correct | Incorrect | Incomplete | Motionless
   track "Global error"      : type = none|Error1|Error2|Error3|Other,
@@ -121,9 +127,9 @@ def main(proc: Path) -> None:
 
     lab = man[man["group"].isin(GROUPS)].copy()
 
-    # --- subject IDs (readme: GroupId-Modality-ExerciseName-SubjectId-RecordingId)
-    lab["subject_id"] = lab["id_part1"]
-    lab["subject_key"] = lab["group"] + "-" + lab["subject_id"]
+    # --- subject IDs (readme: GroupId-Modality-ExerciseName-SubjectId-RecordingId); none in G1B/G2B
+    lab["subject_id"] = lab["person"]
+    lab["subject_key"] = np.where(lab["person"] != "", lab["group"] + "-" + lab["person"], "")
     lab["exercise_name"] = lab["exercise"].map(lambda e: EXERCISE_INFO.get(e, ("?", {}))[0])
 
     # --- global labels per annotator
@@ -138,6 +144,17 @@ def main(proc: Path) -> None:
         lab[f"n_temporal_{a}"] = lab["key"].map(
             lambda k: int(grouped[k][grouped[k]["track_n"] == "temporal error"]["el_index"].nunique())
             if k in grouped else 0)
+
+    # --- G3: the label is in the file name (G3-EX-PxTy-Unknown-<label>-<repetition>)
+    g3 = lab["group"] == "G3"
+    code = lab["id_part3"].where(g3, "")
+    err = code.str.extract(r"^E(\d)")[0]
+    for a in ("A", "B"):
+        lab.loc[g3, f"eval_{a}"] = np.where(code[g3] == "C", "Correct", "Incorrect")
+        lab.loc[g3, f"type_{a}"] = np.where(err[g3].notna(), "Error" + err[g3].fillna(""), "none")
+    lab["variant"] = code.str.extract(r"(B\d)$")[0].fillna("")
+    lab["label_source"] = np.where(g3, "file name",
+                                   np.where((lab["path_anno_A"] != "") | (lab["path_anno_B"] != ""), "physicians", "none"))
 
     for a in ("A", "B"):
         lab[f"is_correct_{a}"] = (lab[f"eval_{a}"] == "Correct").map({True: "1", False: "0"})
@@ -164,7 +181,8 @@ def main(proc: Path) -> None:
     glob["end_f"] = pd.to_numeric(glob["end"], errors="coerce")
     lab["anno_end_s"] = lab["key"].map(glob.groupby("key")["end_f"].max()).round(2)
     for name, n in (("bp", lab["bp_n_frames"]), ("sk", lab["sk_found_frames"])):
-        lab[f"{name}_missing_frames"] = (lab["anno_end_s"] * FPS - n).round().clip(lower=0).astype(int)
+        # empty where there is no annotation (G1B, G2B, G3)
+        lab[f"{name}_missing_frames"] = (lab["anno_end_s"] * FPS - n).round().clip(lower=0).astype("Int64")
 
     # --- temporal errors table
     te = ann[ann["track_n"] == "temporal error"]
@@ -184,7 +202,9 @@ def main(proc: Path) -> None:
     flags = []
     for _, r in lab.iterrows():
         f = []
-        if r["sk_found_frames"] == 0:
+        if not Path(r["path_skeleton"]).is_file():
+            f.append("not_extracted")               # our own skeleton is not made yet (new groups)
+        elif r["sk_found_frames"] == 0:
             f.append("zero_frames")
         elif r["sk_found_frames"] < MIN_SKELETON_S * FPS:
             f.append("broken_skeleton")
@@ -196,7 +216,7 @@ def main(proc: Path) -> None:
             f.append("frame_gap_over_5")
         if pd.notna(r["anno_end_s"]) and r["sk_n_frames"] and abs(r["anno_end_s"] - r["sk_duration_s"]) > MAX_LENGTH_DIFF_S:
             f.append("length_mismatch")
-        if not r["eval_A"] or not r["eval_B"]:
+        if r["label_source"] != "none" and (not r["eval_A"] or not r["eval_B"]):
             f.append("missing_global_eval")
         if "|" in (r["eval_A"] + r["eval_B"]):
             f.append("several_global_evals")
@@ -211,7 +231,7 @@ def main(proc: Path) -> None:
             "bp_n_frames", "bp_frames_33_joints", "bp_max_frame_gap", "bp_duration_s", "anno_end_s",
             "bp_missing_frames", "bp_top_level", "bp_file_kb",
             "sk_n_frames", "sk_found_frames", "sk_missing_frames", "sk_duration_s", "qc_flags",
-            "path_skeleton", "path_blazepose", "path_kinect"]
+            "path_skeleton", "path_blazepose", "path_kinect", "site", "label_source", "variant"]
     lab[keep].to_csv(proc / "labels.csv", index=False)
     temporal.to_csv(proc / "temporal_errors.csv", index=False)
 
@@ -224,7 +244,7 @@ def main(proc: Path) -> None:
 
     L += ["=== 2. Annotator agreement (A vs B) ==="]
     L.append(f"{'group':6}{'label':38}{'n':>5}{'agree%':>9}{'kappa':>8}")
-    for g, d in lab.groupby("group"):
+    for g, d in lab[lab["label_source"] == "physicians"].groupby("group"):
         both_inc = d[(d.eval_A == "Incorrect") & (d.eval_B == "Incorrect")]
         tests = [("global evaluation (4 classes)", d.eval_A, d.eval_B),
                  ("correct vs not (binary)", d.is_correct_A, d.is_correct_B),
@@ -238,16 +258,17 @@ def main(proc: Path) -> None:
     L += ["  (kappa: <0.4 weak, 0.4-0.6 moderate, 0.6-0.8 substantial, >0.8 almost perfect)", ""]
 
     L += ["=== 3. Disagreements on global evaluation (A -> B) ==="]
-    dis = lab[lab.eval_A != lab.eval_B]
+    dis = lab[(lab.eval_A != lab.eval_B) & (lab.label_source == "physicians")]
     L += [f"  {k[0]} -> {k[1]}: {n}" for k, n in Counter(zip(dis.eval_A, dis.eval_B)).most_common()] or ["  none"]
     L += [""]
 
     L += ["=== 4. Error types / body parts among Incorrect (annotator A) ==="]
     inc = lab[lab.eval_A == "Incorrect"]
     if len(inc):
-        L += [pd.crosstab(inc["exercise"], inc["type_A"]).to_string(), "",
-              pd.crosstab(inc["exercise"], inc["bodypart_A"]).to_string(), "",
-              pd.crosstab(inc["exercise"], inc["severity_A"]).to_string()]
+        by = [inc["group"], inc["exercise"]]
+        L += [pd.crosstab(by, inc["type_A"]).to_string(), "",
+              pd.crosstab(by, inc["bodypart_A"]).to_string(), "",
+              pd.crosstab(by, inc["severity_A"]).to_string()]
     L += ["", f"Temporal error rows: {len(temporal)} "
               f"(A={int((temporal.annotator == 'A').sum()) if len(temporal) else 0}, "
               f"B={int((temporal.annotator == 'B').sum()) if len(temporal) else 0})", ""]
@@ -255,10 +276,13 @@ def main(proc: Path) -> None:
     L += ["=== 5. Subjects (recordings per subject) ==="]
     for g in GROUPS:
         d = lab[lab.group == g]
-        c = d["subject_key"].value_counts().sort_index()
+        c = d.loc[d["subject_key"] != "", "subject_key"].value_counts().sort_index()
         L.append(f"  {g}: {len(c)} subjects -> " + ", ".join(f"{k.split('-', 1)[1]}={v}" for k, v in c.items()))
     unknown = lab[lab["subject_id"] == ""]
-    L += [f"  recordings with no subject ID: {len(unknown)}", ""]
+    L += [f"  recordings with no subject ID: {len(unknown)} "
+          f"({', '.join(f'{g}={n}' for g, n in unknown.group.value_counts().sort_index().items())})", ""]
+    L += ["=== 5b. Where the labels come from ===",
+          pd.crosstab(lab["group"], lab["label_source"]).to_string(), ""]
 
     L += ["=== 6. Data-quality flags ==="]
     fc = Counter(f for s in lab["qc_flags"] for f in s.split(";") if f)

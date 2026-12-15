@@ -6,7 +6,7 @@ Usage:
     python src/run_all.py --from preprocess_skeletons      start at a later step
     python src/run_all.py --list              show the steps
 
-The first steps need data/raw/group1A. From preprocess_skeletons on, data/extracted and
+The first steps need data/raw (all groups are listed; only config.EXTRACT_GROUPS are extracted). From preprocess_skeletons on, data/extracted and
 data/processed are enough. Extraction takes hours the first time and skips finished videos.
 Stops at the first step that fails.
 """
