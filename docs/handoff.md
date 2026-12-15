@@ -12,8 +12,10 @@ Last updated: 2026-12-15. Update this file at the end of every working session.
   process since 2026-12-15. Progress: `data/extracted/phase11_progress.log`, or
   `.venv\Scripts\python.exe src/extract_blazepose.py --status`. If it stops (PC off, sleep), run
   `.venv\Scripts\python.exe src/extract_blazepose.py --workers 3` again: finished videos are skipped
-  (3 workers: about 3x faster, the most this PC's 16 GB allows). 15 videos cannot be read: 6 known (audit) and
-  9 cut short (8 G2B, G3-RTK-P1T1-E1B3-0; fewer readable frames than Kinect rows); they are skipped. When done:
+  (3 workers: about 3x faster, the most this PC's 16 GB allows). 14 videos cannot be read and are skipped:
+  5 G2B that do not open (audit) and 9 cut short, i.e. fewer readable frames than Kinect rows (8 G2B, plus
+  G3-RTK-P1T1-E1B3-0, which the audit listed as 0 frames). Extracted: G1A 250, G3 539, G2A 51, G2B 136.
+  group1B stays out: the owner confirmed on 2026-12-15 (it may contain the test patients). When done:
   rerun build_manifest / build_labels / build_splits, then the Phase 4 checks; then Phase 12 (CNN).
 - All phases (0 to 8) and a follow-up review are finished.
 - Last code commit before this file: `4f59e7e`. `src/self_check.py` passed all 5 checks on 2026-12-15.
