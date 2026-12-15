@@ -19,7 +19,7 @@ TEST_GROUPS = [g for g, r in ROLE.items() if r == "test"]
 # phases 2-8 are unchanged; splits_all.csv holds every group with its role (for the CNN, phase 12).
 # Groups whose videos extract_blazepose.py processes. The new groups need the extractor adapted
 # first (seat per person, no person ID in G1B/G2B, other picture size): phase 11.
-EXTRACT_GROUPS = ["G1A"]
+EXTRACT_GROUPS = ["G1A", "G3", "G2A", "G2B"]  # in this order; never G1B (audit_v2 N9)
 EXERCISES = ["CTK", "ELK", "RTK"]
 
 # ---------------------------------------------------------------- data facts

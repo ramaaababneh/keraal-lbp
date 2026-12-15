@@ -192,7 +192,9 @@ def to_full_image(landmarks, box, w: int, h: int) -> np.ndarray:
 
 
 def crop_box(seat, side_share: float, above: float, w: int, h: int):
-    side = min(int(side_share * w), h)
+    # side_share is a share of a 4:3 image's width, so a wider video (group3, 16:9) gets the same
+    # crop compared with its height (people fill the same share of the height in every group)
+    side = min(int(side_share * min(w, h * 4 / 3)), h)
     x0 = int(np.clip(seat[0] * w - side / 2, 0, w - side))
     y0 = int(np.clip(seat[1] * h - side * above, 0, h - side))
     return x0, y0, side
@@ -217,7 +219,7 @@ def scout(key: str, video: str) -> None:
 def find_seats(man: pd.DataFrame) -> dict:
     """key -> (seat [x, y], number of scout hits behind it)."""
     seats = {}
-    for _, recs in man.groupby("patient"):
+    for _, recs in man.groupby("patient"):  # one person; a recording on its own if nobody is named
         found = {k: np.array(read_json(outputs(k)["scout"])["people"], dtype=float).reshape(-1, 3)[:, 1:]
                  for k in recs["key"]}
         usual = np.median(np.concatenate(list(found.values())), axis=0)
@@ -229,15 +231,18 @@ def find_seats(man: pd.DataFrame) -> dict:
 
 
 # ------------------------------------------------------------------ step 2: extract
-def track(frames: list, seat, side_share: float, above: float, confidence: float, backwards: bool) -> np.ndarray:
-    """(T, 33, 4); NaN where nobody is found or the person found is not in the patient's seat."""
+def track(frames: list, seat, side_share: float, above: float, confidence: float, backwards: bool,
+          mirror: bool = False) -> np.ndarray:
+    """(T, 33, 4); NaN where nobody is found or the person found is not in the patient's seat.
+    mirror: work on the left-right mirrored frames (mirrored one at a time, to save memory)."""
     h, w = frames[0].shape[:2]
     box = crop_box(seat, side_share, above, w, h)
     out = np.full((len(frames), len(JOINTS), 4), np.nan)
     order = range(len(frames))[::-1] if backwards else range(len(frames))
     with landmarker(vision.RunningMode.VIDEO, 1, confidence) as lm:
         for n, t in enumerate(order):
-            poses = lm.detect_for_video(crop_image(frames[t], box), int(n * 1000 / FPS)).pose_landmarks
+            frame = np.ascontiguousarray(frames[t][:, ::-1]) if mirror else frames[t]
+            poses = lm.detect_for_video(crop_image(frame, box), int(n * 1000 / FPS)).pose_landmarks
             if poses:
                 p = to_full_image(poses[0], box, w, h)
                 d = np.abs(p[[L_SH, R_SH], :2].mean(axis=0) - seat)
@@ -254,10 +259,9 @@ def track_both_ways(frames: list, seat, *how) -> tuple[np.ndarray, np.ndarray]:
     """
     if not SETTINGS["mirror"]:
         return fix_sides(track(frames, seat, *how))
-    mirrored = [np.ascontiguousarray(f[:, ::-1]) for f in frames]
     with ThreadPoolExecutor(2) as pool:                 # both passes at once; same result, less waiting
         one = pool.submit(track, frames, seat, *how)
-        two = pool.submit(track, mirrored, [1 - seat[0], seat[1]], *how)
+        two = pool.submit(track, frames, [1 - seat[0], seat[1]], *how, mirror=True)
         (pose, swapped), flipped = fix_sides(one.result()), two.result()
     flipped = flipped[:, SWAP_SIDES]
     flipped[..., 0] = 1 - flipped[..., 0]
@@ -359,8 +363,12 @@ def main() -> None:
         sys.exit(f"{POSE_MODEL.as_posix()} is not the pinned model file (checksum differs)")
 
     man = pd.read_csv(PROCESSED / "manifest.csv")
-    man = man[man["group"].isin(EXTRACT_GROUPS)][["key", "id_part1", "path_video"]]  # config.EXTRACT_GROUPS
-    man = man.rename(columns={"id_part1": "patient"})
+    man = man[man["group"].isin(EXTRACT_GROUPS)]  # config.EXTRACT_GROUPS, in that order
+    man = man.iloc[np.argsort(man["group"].map(EXTRACT_GROUPS.index).to_numpy(), kind="stable")]
+    # the person: group + person id (G1A R1, G2A S1, G3 P1); without one (G2B), each recording alone
+    named = man["person"].notna() & (man["person"].astype(str) != "")
+    man = man.assign(patient=np.where(named, man["group"] + "-" + man["person"].astype(str), man["key"]))
+    man = man[["key", "patient", "path_video"]]
     chosen = man[man["key"].str.contains(args.only, regex=False)]
     if chosen.empty:
         sys.exit(f"No recording key contains '{args.only}'")
@@ -371,8 +379,11 @@ def main() -> None:
     if args.status and len(todo):
         print(f"scout: {len(need) - len(todo)} of {len(need)} done; extraction starts when it is finished")
         return
-    if run_step("scout", todo, len(need), lambda r: scout(r.key, r.path_video)):
-        sys.exit("Some videos could not be scouted; fix them and run again.")
+    unreadable = run_step("scout", todo, len(need), lambda r: scout(r.key, r.path_video))
+    if unreadable:  # e.g. videos that do not open; the rest go on, these are listed at the end
+        print(f"Skipped, could not be read ({len(unreadable)}): {', '.join(unreadable)}", flush=True)
+        need = need[~need["key"].isin(unreadable)]
+        chosen = chosen[~chosen["key"].isin(unreadable)]
 
     seats = find_seats(need)
     todo = chosen if args.force else chosen[[not is_done(k, seats[k][0]) for k in chosen["key"]]]
@@ -390,6 +401,8 @@ def main() -> None:
         write_log(man)
     print(f"Finished: {len(chosen) - len(failed)} of {len(chosen)} done. "
           f"Wrote {(EXTRACTED / 'extraction_log.csv').as_posix()}")
+    if unreadable:
+        print(f"Not extracted, video could not be read ({len(unreadable)}): {', '.join(unreadable)}")
     if failed:
         sys.exit(f"Failed ({len(failed)}), run again to retry: {', '.join(failed)}")
 
