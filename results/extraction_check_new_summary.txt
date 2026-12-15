@@ -1,0 +1,39 @@
+Recordings checked: 726 (G2A 51, G2B 136, G3 539); not extracted: 14
+
+=== 1. Frames ===
+  own frames = video frames: G2A 51/51, G2B 136/136, G3 539/539
+  Kinect rows = video frames (within 1): G2A 49/51, G2B 127/136, G3 538/539
+  = 15 x annotated seconds (within 1), where annotated: 49/51
+
+=== 2. Person found ===
+         frames  missing %  rec >5% missing  worst %  blank frames  missing w/ picture  rec with jumps  rec >5 jumps  L/R swapped %
+group                                                                                                                              
+G2A     20368.0       8.13              4.0    100.0           8.0              1647.0             2.0           0.0            3.7
+G2B     59520.0       2.23             10.0     40.9          83.0              1246.0            21.0           5.0            4.8
+G3     118933.0       1.67             34.0     66.8           0.0              1985.0           165.0          83.0            0.0
+
+=== 3. Wrist movement vs Kinect (median correlation; 1 = same movement) ===
+group      G2A   G2B    G3
+exercise                  
+CTK       0.99  0.98  0.89
+ELK       0.97  0.92  0.89
+RTK       0.83  0.84  0.81
+  recordings below 0.8: G2A 7/51, G2B 33/136, G3 190/539
+  wrists match Kinect's OTHER side better (left/right mixed up): G2A 2, G2B 14, G3 71
+
+=== 4. Ours vs shipped BlazePose, where the shipped file has every frame ===
+  complete shipped files: G2A 38, G2B 94, G3 489
+  shipped file mirrored compared with the video: G2A 38/38, G2B 80/94, G3 489/489
+  more than 1 torso length apart (different person): 60
+  the others: median joint distance 0.038 torso lengths; wrist correlation with Kinect ours 0.899, shipped 0.930
+
+=== 5. Torso rotation vs Kinect, RTK only ===
+       own_rot_r  own_rot_mae  own_rot_range
+group                                       
+G2A         0.77         6.52          23.85
+G2B         0.67         6.82          23.64
+G3          0.95         5.03          41.35
+
+=== 6. Left and right, group3: Error1 (arm not raised) with one arm, B1 = left, B2 = right ===
+  the named arm is the lower one in our skeletons: CTK 26/30, RTK 30/30
+  in the Kinect: 60/60; ours and Kinect agree: 56/60
