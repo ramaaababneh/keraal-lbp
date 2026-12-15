@@ -3,6 +3,8 @@
 Read this file and `docs/handoff.md` (current state, open points, moving to another computer) at the
 start of every session; `docs/audit.md` and `docs/work_plan.md` when the background is needed.
 All phases (0, 1, 4, 2, 3, 5, 6, 7, 8) were done on 2026-12-14. Results: `docs/model_card.md`.
+Since 2026-12-15 the project extends to all Keraal groups and a CNN (phases 9-12 in `docs/work_plan.md`;
+new-data audit in `docs/audit_v2.md`).
 Update `docs/handoff.md` at the end of every working session.
 
 ## Goal
@@ -11,8 +13,21 @@ measurements (joint angles, trunk lean, torso rotation) -> models trained on phy
 say whether each recording is correct and, if not, which error. Tested on unseen patients.
 Deliverables: validated model, comparison of ML approaches, demo that gives movement feedback.
 
-## Scope (fixed)
-- Data: `data/raw/group1A` ONLY. 250 recordings, 6 patients: R1–R3 (Brest), R4–R6 (Roscoff).
+## Scope (decided by the owner on 2026-12-15; replaces "group1A only")
+All Keraal groups are now in `data/raw`, each with a fixed role:
+
+| group | who | role |
+|---|---|---|
+| group1A | 6 patients, R1–R3 (Brest), R4–R6 (Roscoff), 250 recordings | **test** (leave-one-patient-out) and training on the other 5 |
+| group3 | 3 healthy people acting out errors, 540 recordings | training only |
+| group2A | 6 healthy adults with physician labels, 51 recordings | training only |
+| group1B, group2B | unlabelled, no person ID | pre-training only, never labels or testing |
+| poppyMovements | the coaching robot's movements | not used |
+
+- Only group1A patients are ever tested; headline results stay comparable with the group1A-only 0.79.
+- Whether group3 / group2A / pre-training are used is decided on the training patients (inner loop),
+  never by test scores.
+- group1B may contain the group1A patients; it is not used before that is ruled out (see the audit).
 - Exercises: CTK (hiding face / breathing), ELK (flank stretch), RTK (torso rotation).
 - Never modify, move or delete anything in `data/raw`. Fix code, not data.
 - Everything runs locally on this PC. Do not upload data or videos anywhere.
@@ -47,7 +62,10 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
 - **Each recording contains two executions**: CTK two arm openings; ELK and RTK one side, then
   the other. The physician label covers the whole recording (both executions).
 
-## Working decisions (provisional until the supervisor answers; record any change here)
+## Working decisions (record any change here)
+- Settled by the owner on 2026-12-15: labels = consensus (both physicians agree), final. The data is
+  from the official Keraal site and the owner sees no licence restriction. There are no grading details,
+  so nothing is waited for from the supervisor.
 - Labels: main rule = consensus (both physicians agree). Also report strict (incorrect if either
   says Incorrect) and annotator-A-only, plus model behaviour on the 61 disputed recordings.
   The rule is one setting in `src/config.py`; never hard-code it elsewhere.
@@ -84,7 +102,8 @@ Deliverables: validated model, comparison of ML approaches, demo that gives move
   folds; rule set beforehand; try it on new patients), judging against one correct example of the same
   patient (CTK .65 instead of .71), correcting our elbow angles towards the Kinect (agreement .67 -> .70 on unseen
   patients). CTK R2 fails because 9 of the 13 elbow errors are R2's, not because of bad skeletons.
-- Report/presentation: use skeleton drawings, not patient video frames, unless the licence allows.
+- Report/presentation: skeleton drawings are preferred; the owner sees no licence limit on video frames.
+  Claude still does not open images that show patients (owner's rule).
 
 ## Evaluation rules
 - Leave-one-patient-out, 6 folds. Nothing from the test patient is used for any fitting

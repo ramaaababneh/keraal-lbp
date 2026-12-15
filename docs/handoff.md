@@ -39,11 +39,9 @@ for finding the skeleton.
 
 ## Open points
 
-Waiting for the supervisor:
-
-- Which label rule to use: both physicians agree (used now), strict, or physician A only.
-- Whether the dataset licence allows patient images in the report and sharing or moving the data.
-- How the project is graded, and whether an app is expected.
+Settled by the owner on 2026-12-15: labels = both physicians agree; no licence restriction (data from the
+official Keraal site); no grading details. The owner added all Keraal groups and asked for a CNN: see the
+new phases 9-12 in `docs/work_plan.md` and the split in `CLAUDE.md`.
 
 For the owner: test a video of their own and a real webcam; add an author name to the report if wanted.
 

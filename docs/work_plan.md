@@ -87,3 +87,30 @@ shipped BlazePose files drop frames and may not always follow the patient.
 - MediaPipe live -> resample to 15 fps -> same normalisation -> segment executions -> features
   -> model + rules -> on-screen feedback; save an annotated output video.
 - Test on recordings of a patient the saved model was not trained on (use a fold model).
+
+---
+
+# Extension: all Keraal groups and a CNN (decided 2026-12-15)
+
+Split (fixed by the owner): test only on group1A patients, leave-one-patient-out as before; group3 and
+group2A for training only; group1B and group2B (unlabelled) for pre-training only. Baseline to beat:
+group1A-only macro balanced accuracy 0.79 (`docs/model_card.md`). Earlier small CNN: 0.63.
+
+## Phase 9 — Audit of the new data (read only)
+- Per group: file pairing across modalities, frame rate, picture size, video length, broken files.
+- Labels: group2A annotation files, group3 labels in the file names (meaning of B1/B2/B3).
+- Two executions per recording? Drawn skeleton on the videos? group1B overlap with group1A patients?
+- Output `docs/audit_v2.md`.
+
+## Phase 10 — Settings and scripts for all groups
+- Archive the current outputs first. Groups and their roles in `src/config.py` only.
+- Manifest, labels and splits for every group; per-group video facts (fps, size).
+- group1A results must come out unchanged (`src/self_check.py`).
+
+## Phase 11 — Skeletons for the new videos
+- `src/extract_blazepose.py` on the new videos (about a minute per recording; background, overnight).
+- Same checks as Phase 4: frame counts, missing frames, patient lock-on.
+
+## Phase 12 — CNN
+- Train on the allowed groups, test on unseen group1A patients; compare with 0.79 and the old CNN.
+- Use of group3 / group2A / pre-training chosen by the inner loop on training patients only.
