@@ -88,8 +88,13 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
   row (macro .79). Never switch to a model because its test score is higher.
 - Body size: lengths are in torso lengths as seen in the picture, WITHOUT depth (fixed 2026-12-14; old
   outputs in `archive/2026-12-14_before_scale_fix/`). `src/self_check.py` guards this; run it after changes.
+- Extractor version 5 (2026-12-16), used for every group: poses with the hips above the shoulders are rejected, and
+  the seat is the person nearest to where the Kinect says the patient sits. Version 4 had lost G3 P3 and G2A S2.
+  Any change to the extractor means extracting ALL groups again, or the skeletons would give the group away.
+- In the new-group check, low wrist correlations in RTK Error1 (arms not raised, so wrists hardly move) and
+  "left/right mixed up" in CTK (both arms move alike) are not tracking faults; the one-arm test is 60 of 60 right.
 - Pose tracking: `best_pose()` in `src/extract_blazepose.py` is the only routine; the demo uses it too.
-- Same-patient pairs (`evaluate.same_patient_pairs`): CTK .87 of 141 pairs, RTK 1.00 of 18 (one patient),
+- Same-patient pairs (`evaluate.same_patient_pairs`): CTK .89 of 141 pairs, RTK 1.00 of 18 (one patient),
   ELK only 2 pairs, so the ELK score may only tell patients apart. Say so when quoting it.
 - Incomplete: "hardly any movement" gives the verdict incomplete. In ELK and RTK, one side cut short
   (`side_ratio`) only adds a note, because it has false alarms; it never changes the verdict.

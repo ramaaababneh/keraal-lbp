@@ -9,12 +9,12 @@ Hit: the rule fires on recordings with that error. False alarm: it fires on corr
 | exercise | error | measurement | message | hit | false alarm |
 |---|---|---|---|---|---|
 | CTK | Error1 | open_arm_angle__worse | Raise your arms higher when you open them. | 89% of 18 | 13% of 39 |
-| CTK | Error2 | open_width__worse | Open your arms wider. | 100% of 1 | 21% of 39 |
+| CTK | Error2 | open_width__worse | Open your arms wider. | 100% of 1 | 18% of 39 |
 | CTK | Error3 | open_elbow_off90__worse | Keep your elbows bent at a right angle (90 degrees). | 62% of 13 | 23% of 39 |
 | ELK | Error1 | other_arm_angle__worse | Keep the lower arm down, along your body. | no examples | 17% of 12 |
-| ELK | Error2 | lean_max__worse | Lean further to the side. | 92% of 40 | 17% of 12 |
+| ELK | Error2 | lean_max__worse | Lean further to the side. | 95% of 40 | 17% of 12 |
 | ELK | Error3 | hip_tilt__worse | Keep both buttocks on the chair. | no examples | 75% of 12 |
-| RTK | Error1 | low_wrist_height__worse | Lift your arms up to shoulder height. | 0% of 1 | 11% of 38 |
+| RTK | Error1 | low_wrist_height__worse | Lift your arms up to shoulder height. | 0% of 1 | 8% of 38 |
 | RTK | Error2 | shoulder_width_min__worse | Turn your upper body further to each side. | 100% of 6 | 5% of 38 |
 | RTK | Error3 | hip_tilt__worse | Keep both buttocks on the chair. | no examples | 8% of 38 |
 

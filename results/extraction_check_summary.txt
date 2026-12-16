@@ -2,9 +2,9 @@ Recordings checked: 250
 
 === 1. Frames ===
   frames = video frames = 15 x annotated seconds (within 1): 250 of 250
-  frames with nobody found: 517 of 98107; recordings missing over 5%: 14; worst 9.3%
-  blank video frames: 512 in 24 recordings; missing although there is a picture: 5 frames, at most 3 in one recording
-  recordings with position jumps: 28; over 5 jumps: 12
+  frames with nobody found: 514 of 98107; recordings missing over 5%: 14; worst 9.3%
+  blank video frames: 512 in 24 recordings; missing although there is a picture: 2 frames, at most 1 in one recording
+  recordings with position jumps: 22; over 5 jumps: 11
 
 === 2. Wrist movement vs Kinect (median correlation; 1 = same movement) ===
 patient     R1    R2    R3    R4    R5    R6
@@ -28,7 +28,7 @@ patient
 R1            0.61         5.67          15.17      0.03       11.90
 R2            0.79         6.53          31.85      0.80        8.81
 R3            0.87         3.13          24.27      0.89        7.83
-R4            0.80         5.89          34.36      0.86        7.27
+R4            0.80         5.90          34.89      0.86        7.27
 R5            0.78         4.60          21.26      0.87        5.98
-R6            0.84         6.33          28.11      0.78        8.52
-  all RTK: ours r 0.79, error 5.2 deg; shipped r 0.80, error 8.7 deg
+R6            0.84         6.33          27.65      0.78        8.52
+  all RTK: ours r 0.79, error 5.1 deg; shipped r 0.80, error 8.7 deg

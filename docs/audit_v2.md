@@ -45,6 +45,15 @@ Script: `src/audit_new_data.py`. Tables: `results/audit_v2/summary.txt`; one row
 | N11 | **One group2B video is 3 minutes long.** | `G2B-ELK-Roscoff-005`: 2,674 video frames, but only 696 Kinect frames. | Check before pre-training; probably leave it out. |
 | N12 | **Blank frames are rare.** | Sampled frames that are flat grey: group1A 7 of 750, group1B 8 of 4,854, group2B 1 of 432, group3 0 of 1,620. | No action. |
 
+## Settled in Phase 11 (2026-12-16)
+
+- N2: 14 of the 990 videos to extract cannot be used: 5 group2B do not open, and 9 are cut short (8 group2B and the group3 one).
+- N3: the 960×540 picture works; the tracking crop has the same proportions as for the others.
+- N4: painting over changes only 0.03% of the group3 picture and moves the joints by 0.2–0.4 pixels, so it stays on.
+- N8: 43 usable group2A recordings, as expected.
+- N11: `G2B-ELK-Roscoff-005` is left out: nobody is found in 57% of its frames.
+- New: the first extraction lost group3 P3 (upside-down poses) and group2A S2 (wrong person). Fixed in extractor version 5.
+
 ## What this means for the next phases
 
 - **Extraction (Phase 11), about a minute per recording:**

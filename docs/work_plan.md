@@ -94,7 +94,8 @@ shipped BlazePose files drop frames and may not always follow the patient.
 
 Split (fixed by the owner): test only on group1A patients, leave-one-patient-out as before; group3 and
 group2A for training only; group1B and group2B (unlabelled) for pre-training only. Baseline to beat:
-group1A-only macro balanced accuracy 0.79 (`docs/model_card.md`). Earlier small CNN: 0.63.
+group1A-only macro balanced accuracy 0.79 (`docs/model_card.md`). Earlier small CNN: 0.63 (0.60 on
+the version 5 skeletons).
 
 ## Phase 9 — Audit of the new data (read only) — done 2026-12-15, `docs/audit_v2.md`
 - Per group: file pairing across modalities, frame rate, picture size, video length, broken files.
@@ -107,13 +108,19 @@ group1A-only macro balanced accuracy 0.79 (`docs/model_card.md`). Earlier small 
 - Manifest, labels and splits for every group; per-group video facts (fps, size).
 - group1A results must come out unchanged (`src/self_check.py`).
 
-## Phase 11 — Skeletons for the new videos — next
+## Phase 11 — Skeletons for the new videos — done 2026-12-16
+- Result: 976 of 990 videos extracted (G1A 250, G3 539, G2A 51, G2B 136); 14 cannot be read.
+- The first run (version 4) followed the wrong person or an upside-down pose in G3 P3, G2A S2 and about 10 G2B
+  recordings. Version 5 rejects upside-down poses and finds the seat with help from the Kinect. All groups were
+  extracted again with it, so that one extractor made all skeletons. Group1A result 0.79 before and after.
+- Usable: G3 539 and G2A 43 with labels, G2B 130 for pre-training. Checks: `results/extraction_check_new_summary.txt`.
+- The plan was:
 - First adapt the extractor: seat per person (G3 P1-P3, G2B none: per recording), 960x540 for G3,
   paint-over step tried with and without on G3. Then add G3, G2A, G2B to `config.EXTRACT_GROUPS`.
 - `src/extract_blazepose.py` on G3 (539), G2A (51), G2B (144): about 12 hours, in the background.
   Not G1B (audit N9).
 - Same checks as Phase 4: frame counts, missing frames, patient lock-on.
 
-## Phase 12 — CNN
+## Phase 12 — CNN — next
 - Train on the allowed groups, test on unseen group1A patients; compare with 0.79 and the old CNN.
 - Use of group3 / group2A / pre-training chosen by the inner loop on training patients only.

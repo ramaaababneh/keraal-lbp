@@ -1,26 +1,25 @@
 # Handoff: where the project stands
 
 For a new Claude session, possibly on another computer, and for the project owner.
-Last updated: 2026-12-15. Update this file at the end of every working session.
+Last updated: 2026-12-16. Update this file at the end of every working session.
 
 ## Status in short
 
-- 2026-12-15: the owner added all Keraal groups and asked for a CNN. Done: decisions recorded, audit of
-  the new data (Phase 9, `docs/audit_v2.md`), settings and scripts for all groups (Phase 10; group1A results
-  unchanged). Phase 11 started: extractor adapted (commit `bdcd109`; group1A still byte-identical) and
-  extraction of group3, group2A, group2B (990 videos incl. the 250 done) running as a separate Windows
-  process since 2026-12-15. Progress: `data/extracted/phase11_progress.log`, or
-  `.venv\Scripts\python.exe src/extract_blazepose.py --status`. If it stops (PC off, sleep), run
-  `.venv\Scripts\python.exe src/extract_blazepose.py --workers 3` again: finished videos are skipped
-  (3 workers: about 3x faster, the most this PC's 16 GB allows). 14 videos cannot be read and are skipped:
-  5 G2B that do not open (audit) and 9 cut short, i.e. fewer readable frames than Kinect rows (8 G2B, plus
-  G3-RTK-P1T1-E1B3-0, which the audit listed as 0 frames). Extracted: G1A 250, G3 539, G2A 51, G2B 136.
-  group1B stays out: the owner confirmed on 2026-12-15 (it may contain the test patients). When done:
-  rerun build_manifest / build_labels / build_splits, then the Phase 4 checks; then Phase 12 (CNN).
-- All phases (0 to 8) and a follow-up review are finished.
-- Last code commit before this file: `4f59e7e`. `src/self_check.py` passed all 5 checks on 2026-12-15.
-- Result on unseen patients (balanced accuracy, 0.50 = guessing): CTK 0.71, ELK 0.84, RTK 0.83,
-  average **0.79 [0.59-0.93]**. An earlier figure of 0.86 is withdrawn; never quote it as the result.
+- 2026-12-15: the owner added all Keraal groups and asked for a CNN. Phases 9 to 11 are done (audit in
+  `docs/audit_v2.md`; settings; skeletons). **Next: Phase 12, the CNN** (`docs/work_plan.md`).
+- Phase 11, finished 2026-12-16: all skeletons were made with extractor version 5 (commit `9ffce41`): G1A 250,
+  G3 539, G2A 51, G2B 136. 14 videos cannot be read: 5 G2B do not open, 9 are cut short (8 G2B and
+  G3-RTK-P1T1-E1B3-0). The owner left the choice to Claude, who extracted group1A again too, so that all
+  groups come from the same extractor.
+- Ready for the CNN in `data/processed/splits_all.csv`: 168 group1A (test patients), 539 G3 and 43 G2A
+  (training), 130 G2B (pre-training, without labels). group1B stays out (owner, 2026-12-15).
+- All phases (0 to 8) and a follow-up review are finished; their results were rerun on the new skeletons.
+  `src/self_check.py` passed all 5 checks on 2026-12-16.
+- Result on unseen patients (balanced accuracy, 0.50 = guessing): CTK 0.69, ELK 0.85, RTK 0.83,
+  average **0.79 [0.59-0.94]** (before the new skeletons: 0.71 / 0.84 / 0.83, average 0.79). The old small CNN has
+  0.60 (before: 0.63). An earlier figure of 0.86 is withdrawn; never quote it as the result.
+- `docs/progress_report.pdf` still shows the numbers of 2026-12-14 (same average).
+- Old versions: `archive/2026-12-16_before_extractor_v5/` (skeletons), `archive/2026-12-16_before_v5_results/`.
 - The raw data is in `data/raw`: all five groups plus poppyMovements (about 35 GB), checked on 2026-12-15.
 - The owner has run the demo on a dataset video. Not tried yet: a video of their own, and a real webcam.
 
@@ -77,7 +76,7 @@ the pose model and the raw data.
 | folder | needed? |
 |---|---|
 | `src`, `docs`, `models`, `results`, `CLAUDE.md`, `README.md`, `requirements.txt` | yes |
-| `data/extracted` (175 MB), `data/processed` (32 MB) | yes; extracting again takes hours |
+| `data/extracted` (about 550 MB), `data/processed` (34 MB) | yes; extracting again takes hours |
 | `.git` (hidden) | yes, it holds the history. Leave it out of copies for other people: it contains the owner's email address. |
 | `data/raw` (all groups) | for extracting the new groups and for rebuilding from the videos. If it is already on the other computer, put it back at exactly this path. |
 | `archive`, `demo_output` | optional: old results and demo videos |

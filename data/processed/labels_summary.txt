@@ -117,8 +117,7 @@ G3                  540     0           0
 
 === 6. Data-quality flags ===
   not_extracted: 1645
-  missing_over_20pct: 23
-  zero_frames: 4
+  missing_over_20pct: 6
   length_mismatch: 2
   over_3x_group_median: 1
 
@@ -1754,10 +1753,6 @@ G3                  540     0           0
     G1B-RTK-Roscoff-644 | 1136.2 | wrapped in 'positions' | nan
     G1B-RTK-Roscoff-645 | 1141.4 | wrapped in 'positions' | nan
     G1B-RTK-Roscoff-647 | 1240.3 | wrapped in 'positions' | nan
-    G2A-CTK-S2-Roscoff-018 | 970.2 | wrapped in 'positions' | 25.53
-    G2A-CTK-S2-Roscoff-025 | 1023.0 | wrapped in 'positions' | 26.93
-    G2A-RTK-S2-Roscoff-021 | 1094.3 | wrapped in 'positions' | 28.8
-    G2A-RTK-S2-Roscoff-063 | 1076.9 | wrapped in 'positions' | 28.33
     G2B-CTK-Roscoff-017 | 1088.6 | wrapped in 'positions' | nan
     G2B-CTK-Roscoff-137 | 608.3 | wrapped in 'positions' | nan
     G2B-CTK-Roscoff-142 | 837.8 | wrapped in 'positions' | nan

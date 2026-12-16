@@ -102,7 +102,7 @@ G1A-RTK-R6-Roscoff-027,B,1,17.599,24.933,264,374,Error2,LargeError,Spine,429,0
 G1A-RTK-R6-Roscoff-045,B,0,19.933,27.133,299,407,Error2,SmallError,Spine,416,0
 G2A-CTK-S1-Roscoff-013,A,0,4.4,12.88,66,193,Error3,LargeError,BothArms,364,1
 G2A-CTK-S2-Roscoff-003,A,0,8.76,11.76,131,176,Error1,SmallError,BothArms,438,0
-G2A-CTK-S2-Roscoff-025,A,0,8.4,15.84,126,238,Error1,LargeError,BothArms,404,404
+G2A-CTK-S2-Roscoff-025,A,0,8.4,15.84,126,238,Error1,LargeError,BothArms,404,0
 G2A-CTK-S3-Roscoff-077,A,0,5.28,7.72,79,116,Error1,SmallError,BothArms,384,0
 G2A-CTK-S3-Roscoff-091,A,0,5.24,7.52,79,113,Error1,LargeError,BothArms,361,0
 G2A-ELK-S1-Roscoff-060,A,0,19.04,21.92,286,329,Error2,SmallError,Spine,454,0

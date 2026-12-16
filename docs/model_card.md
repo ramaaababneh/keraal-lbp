@@ -1,6 +1,6 @@
 # Model card: correct or incorrect low back pain exercises from a normal camera
 
-Date: 2026-12-14. Files: `models/keraal_final.joblib` (all six patients) and
+Date: 2026-12-16 (skeletons extracted again with extractor version 5, models retrained; first version 2026-12-14). Files: `models/keraal_final.joblib` (all six patients) and
 `models/without_<patient>.joblib` (the same without one patient, for trying the demo on that patient).
 
 ## What it does
@@ -51,15 +51,18 @@ incomplete or motionless.
 
 ## Results on unseen patients
 
+Before the new skeletons the same table read 0.71 / 0.84 / 0.83, average 0.79: no real change. 35 of the 250
+group1A skeletons changed, mostly by less than 1% of the torso length.
+
 Leave-one-patient-out: each patient is judged by a model trained, and chosen, on the other five.
 Balanced accuracy, 0.50 = guessing. Brackets: 95% interval from drawing patients with replacement.
 
 | | CTK | ELK | RTK | average |
 |---|---|---|---|---|
-| this system | 0.71 [0.51-0.92] | 0.84 [0.42-0.98] | 0.83 [0.71-0.99] | **0.79 [0.59-0.93]** |
+| this system | 0.69 [0.47-0.94] | 0.85 [0.44-0.98] | 0.83 [0.71-0.99] | **0.79 [0.59-0.94]** |
 | always the more common answer | 0.37 | 0.50 | 0.50 | 0.46 |
 
-Some single model types score higher in the comparison (random forest 0.88). They are not quoted as the
+Some single model types score higher in the comparison (random forest 0.86). They are not quoted as the
 result, because choosing one for that reason would be choosing on the test patients. The figure may still
 be slightly high: some measurement settings were chosen with all six patients in view (see Limits).
 
@@ -69,16 +72,16 @@ differences between patients.
 
 | | pairs | patients | correct one scores higher |
 |---|---|---|---|
-| CTK | 141 | 6 | 0.87 (below 0.001 by chance) |
+| CTK | 141 | 6 | 0.89 (below 0.001 by chance) |
 | RTK | 18 | 1 | 1.00 (about 0.01 by chance) |
 | ELK | 2 | 1 | too few pairs to say |
 
 So the CTK model does see the difference within a person; part of its errors come from one pass mark that
 does not suit everybody. For ELK nobody can tell yet whether the score is more than telling patients apart.
 
-**Stability.** With five random seeds the average stays between 0.78 and 0.80.
+**Stability.** With five random seeds the average stayed between 0.78 and 0.80 (2026-12-14, not repeated since).
 
-**Tried and not used** (decided by rules set before looking at the test scores, or because it did not help):
+**Tried and not used** (all on the skeletons of 2026-12-14; decided by rules set before looking at the test scores, or because it did not help):
 
 - Averaging all models: 0.85 to 0.86 on the test patients, but the training patients preferred it in none of
   16 folds. A candidate to test on new patients.
@@ -91,7 +94,7 @@ Error messages (physician A's error types, unseen patients):
 |---|---|---|
 | CTK raise your arms higher | 89% of 18 | 13% |
 | CTK keep your elbows at 90 degrees | 62% of 13 | 23% |
-| ELK lean further to the side | 92% of 40 | 17% |
+| ELK lean further to the side | 95% of 40 | 17% |
 | RTK turn further | 100% of 6 | 5% |
 
 CTK "arms too low" against "elbows not at 90 degrees": balanced accuracy 0.87 on 31 recordings.
@@ -123,7 +126,7 @@ Full tables: `results/evaluation_summary.md`, `results/feedback_summary.md`, `re
   recordings, so it does not change the verdict. It is off for CTK (no examples).
 - **Live camera.** Tested with a simulated camera (same verdict and score as the video), not a real one.
 - **Demo.** Run on 18 recordings (one per patient and exercise, model without that patient), it agrees with
-  the physicians on 14. Its scores match the main analysis within 0.02.
+  the physicians on 14. Its scores match the main analysis within 0.02 (repeated on 2026-12-16).
 - **Filming.** All training videos show one seated patient from the front at about the same distance,
   480x360 pixels, with a blurred face. Other views, standing patients or wide clothes are untested.
 - No new patients, other hospitals or healthy people were tested.
