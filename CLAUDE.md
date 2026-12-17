@@ -3,8 +3,8 @@
 Read this file and `docs/handoff.md` (current state, open points, moving to another computer) at the
 start of every session; `docs/audit.md` and `docs/work_plan.md` when the background is needed.
 All phases (0, 1, 4, 2, 3, 5, 6, 7, 8) were done on 2026-12-14. Results: `docs/model_card.md`.
-Since 2026-12-15 the project extends to all Keraal groups and a CNN (phases 9-12 in `docs/work_plan.md`;
-new-data audit in `docs/audit_v2.md`).
+Since 2026-12-15 the project extends to all Keraal groups and a CNN (phases 9-12 in `docs/work_plan.md`, all done
+by 2026-12-18; new-data audit in `docs/audit_v2.md`).
 Update `docs/handoff.md` at the end of every working session.
 
 ## Goal
@@ -115,6 +115,9 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
   folds; rule set beforehand; try it on new patients), judging against one correct example of the same
   patient (CTK .65 instead of .71), correcting our elbow angles towards the Kinect (agreement .67 -> .70 on unseen
   patients). CTK R2 fails because 9 of the 13 elbow errors are R2's, not because of bad skeletons.
+- CNN (Phase 12, `src/cnn.py`, 2026-12-18): 0.77 against 0.79, seeds 0.71-0.77; not adopted (the training patients
+  prefer the present models in every exercise). group3/group2A help it (+0.10 to +0.16), pre-training does not.
+  Better on CTK R2 (0.67 vs 0.08). Do not tune it further on these 6 patients: that would be choosing on the test.
 - Report/presentation: skeleton drawings are preferred; the owner sees no licence limit on video frames.
   Claude still does not open images that show patients (owner's rule).
 

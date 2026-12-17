@@ -121,7 +121,10 @@ the version 5 skeletons).
   Not G1B (audit N9).
 - Same checks as Phase 4: frame counts, missing frames, patient lock-on.
 
-## Phase 12 — CNN — design fixed 2026-12-18, before any patient was scored
+## Phase 12 — CNN — done 2026-12-18 (design fixed before any patient was scored)
+- Result (`results/cnn_summary.md`): `cnn` 0.77 [0.60-0.89] against 0.79 for the current system; difference
+  -0.02 [-0.08 to +0.05]. Seed sets 1 and 2: 0.77 and 0.71. The CNN is not better; the final system stays.
+- Extra data (group3, group2A) helps the CNN in all three seed sets (+0.10 to +0.16); pre-training does not.
 - `src/cnn.py`: one small CNN for the three exercises, 19 signals per execution. Only the group3 actors were used
   to try it out (`--dev`, AUC on an unseen actor: CTK .96, ELK .86, RTK .97). Nothing was tuned after that.
 - Four training versions: group1A patients only; with group3 and group2A; each with and without pre-training on

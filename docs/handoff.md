@@ -1,12 +1,16 @@
 # Handoff: where the project stands
 
 For a new Claude session, possibly on another computer, and for the project owner.
-Last updated: 2026-12-16. Update this file at the end of every working session.
+Last updated: 2026-12-18. Update this file at the end of every working session.
 
 ## Status in short
 
-- 2026-12-15: the owner added all Keraal groups and asked for a CNN. Phases 9 to 11 are done (audit in
-  `docs/audit_v2.md`; settings; skeletons). **Next: Phase 12, the CNN** (`docs/work_plan.md`).
+- 2026-12-15: the owner added all Keraal groups and asked for a CNN. Phases 9 to 12 are done (audit in
+  `docs/audit_v2.md`; settings; skeletons; CNN).
+- Phase 12 (2026-12-18): the CNN on all groups scores 0.77 [0.60-0.89] against 0.79 for the current system (other
+  seeds 0.77, 0.71). Not adopted; the saved models are unchanged. The healthy groups help it a lot (+0.10 to +0.16);
+  pre-training does not. Rerun: `.venv\Scripts\python.exe src/cnn.py` (about 15 minutes; `--seed-set 1` for a
+  repeat; `--dev` tries it on the group3 actors only). No next step was requested.
 - Phase 11, finished 2026-12-16: all skeletons were made with extractor version 5 (commit `9ffce41`): G1A 250,
   G3 539, G2A 51, G2B 136. 14 videos cannot be read: 5 G2B do not open, 9 are cut short (8 G2B and
   G3-RTK-P1T1-E1B3-0). The owner left the choice to Claude, who extracted group1A again too, so that all

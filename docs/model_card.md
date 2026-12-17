@@ -88,6 +88,20 @@ does not suit everybody. For ELK nobody can tell yet whether the score is more t
 - Judging a CTK recording against one correct example of the same patient: 0.65 instead of 0.71.
 - Correcting our elbow angles towards the Kinect: hardly better on unseen patients.
 
+**CNN trained on all Keraal groups (Phase 12, 2026-12-18).** One small network for the three exercises,
+trained on the other five patients plus the healthy groups (group3, group2A), with the training version chosen
+on the training patients. Design fixed before any patient was scored. `results/cnn_summary.md`.
+
+| | CTK | ELK | RTK | average |
+|---|---|---|---|---|
+| CNN | 0.76 [0.68-0.87] | 0.78 [0.39-0.92] | 0.78 [0.67-0.94] | 0.77 [0.60-0.89] |
+| this system | 0.69 | 0.85 | 0.83 | 0.79 |
+
+Not better (difference -0.02 [-0.08 to +0.05]), and less stable: with other random seeds 0.77 and 0.71. It is
+better on CTK, mainly patient R2 (0.67 against 0.08), and worse on ELK and RTK. Over all six patients the
+present models rank recordings better in every exercise, so the saved models stay as they are. The healthy groups
+clearly help the CNN (+0.10 to +0.16 against the patients alone); pre-training on unlabelled movements does not.
+
 Error messages (physician A's error types, unseen patients):
 
 | message | found | false alarm on correct recordings |

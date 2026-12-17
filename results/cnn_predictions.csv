@@ -1,0 +1,1101 @@
+policy,model,exercise,key,subject_key,role,y_true,eval_A,eval_B,score,threshold,y_pred,inner_auc,note
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-022,G1A-R1,test,0.0,Incorrect,Incorrect,0.0853013233281672,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-038,G1A-R1,test,1.0,Correct,Correct,0.9761333167552948,0.8110112473368645,1,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-042,G1A-R1,test,0.0,Incorrect,Incorrect,0.0598752754740417,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-054,G1A-R1,test,0.0,Incorrect,Incorrect,0.018920109956525266,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-056,G1A-R1,test,0.0,Incorrect,Incorrect,0.05384734342806041,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-057,G1A-R1,test,1.0,Correct,Correct,0.3964824918657541,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-061,G1A-R1,test,0.0,Incorrect,Incorrect,0.02465947065502405,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-062,G1A-R1,test,1.0,Correct,Correct,0.783886007964611,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-071,G1A-R1,test,0.0,Incorrect,Incorrect,0.024808900197967887,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.7990390434861183,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-095,G1A-R1,test,1.0,Correct,Correct,0.7518415041267872,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-099,G1A-R1,test,0.0,Incorrect,Incorrect,0.024025110760703683,0.8110112473368645,0,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-104,G1A-R1,test,1.0,Correct,Correct,0.8369434326887131,0.8110112473368645,1,0.6675000000000001,patients
+consensus,cnn patients,CTK,G1A-CTK-R1-Brest-108,G1A-R1,test,1.0,Correct,Correct,0.9688175022602081,0.8110112473368645,1,0.6675000000000001,patients
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-022,G1A-R1,test,0.0,Incorrect,Incorrect,0.008960467559518293,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-038,G1A-R1,test,1.0,Correct,Correct,0.9230770766735077,0.5323727608192712,1,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-042,G1A-R1,test,0.0,Incorrect,Incorrect,0.06098696950357407,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-054,G1A-R1,test,0.0,Incorrect,Incorrect,0.005713023303542286,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-056,G1A-R1,test,0.0,Incorrect,Incorrect,0.0050152849580626935,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-057,G1A-R1,test,1.0,Correct,Correct,0.6045497953891754,0.5323727608192712,1,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-061,G1A-R1,test,0.0,Incorrect,Incorrect,0.005058693990577012,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-062,G1A-R1,test,1.0,Correct,Correct,0.211845719255507,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-071,G1A-R1,test,0.0,Incorrect,Incorrect,0.015239937463775277,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.8061196058988571,0.5323727608192712,1,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-095,G1A-R1,test,1.0,Correct,Correct,0.5396348088979721,0.5323727608192712,1,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-099,G1A-R1,test,0.0,Incorrect,Incorrect,0.005192238197196275,0.5323727608192712,0,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-104,G1A-R1,test,1.0,Correct,Correct,0.866916760802269,0.5323727608192712,1,0.86875,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R1-Brest-108,G1A-R1,test,1.0,Correct,Correct,0.9553674608469009,0.5323727608192712,1,0.86875,patients+extra
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-022,G1A-R1,test,0.0,Incorrect,Incorrect,0.042730341432616115,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-038,G1A-R1,test,1.0,Correct,Correct,0.9878112822771072,0.7929663620889187,1,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-042,G1A-R1,test,0.0,Incorrect,Incorrect,0.03122662240639329,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-054,G1A-R1,test,0.0,Incorrect,Incorrect,0.012457359756808728,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-056,G1A-R1,test,0.0,Incorrect,Incorrect,0.02599911153083667,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-057,G1A-R1,test,1.0,Correct,Correct,0.5408894047141075,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-061,G1A-R1,test,0.0,Incorrect,Incorrect,0.007329762709559873,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-062,G1A-R1,test,1.0,Correct,Correct,0.8748511075973511,0.7929663620889187,1,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-071,G1A-R1,test,0.0,Incorrect,Incorrect,0.010203746380284429,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.8263686150312424,0.7929663620889187,1,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-095,G1A-R1,test,1.0,Correct,Correct,0.8826277554035187,0.7929663620889187,1,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-099,G1A-R1,test,0.0,Incorrect,Incorrect,0.007034840702544898,0.7929663620889187,0,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-104,G1A-R1,test,1.0,Correct,Correct,0.9178351908922195,0.7929663620889187,1,0.77625,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R1-Brest-108,G1A-R1,test,1.0,Correct,Correct,0.989247590303421,0.7929663620889187,1,0.77625,pre+patients
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-022,G1A-R1,test,0.0,Incorrect,Incorrect,0.062129228630510624,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-038,G1A-R1,test,1.0,Correct,Correct,0.8902571946382523,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-042,G1A-R1,test,0.0,Incorrect,Incorrect,0.38636183738708496,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-054,G1A-R1,test,0.0,Incorrect,Incorrect,0.05025744049089553,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-056,G1A-R1,test,0.0,Incorrect,Incorrect,0.0254312876786571,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-057,G1A-R1,test,1.0,Correct,Correct,0.5741715654730797,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-061,G1A-R1,test,0.0,Incorrect,Incorrect,0.05364595451646892,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-062,G1A-R1,test,1.0,Correct,Correct,0.26007028575986624,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-071,G1A-R1,test,0.0,Incorrect,Incorrect,0.10166390569793293,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.8005033880472183,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-095,G1A-R1,test,1.0,Correct,Correct,0.5333347283303738,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-099,G1A-R1,test,0.0,Incorrect,Incorrect,0.04277589631965384,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-104,G1A-R1,test,1.0,Correct,Correct,0.8730287551879883,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R1-Brest-108,G1A-R1,test,1.0,Correct,Correct,0.8705607205629349,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-022,G1A-R1,test,0.0,Incorrect,Incorrect,0.062129228630510624,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-038,G1A-R1,test,1.0,Correct,Correct,0.8902571946382523,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-042,G1A-R1,test,0.0,Incorrect,Incorrect,0.38636183738708496,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-054,G1A-R1,test,0.0,Incorrect,Incorrect,0.05025744049089553,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-056,G1A-R1,test,0.0,Incorrect,Incorrect,0.0254312876786571,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-057,G1A-R1,test,1.0,Correct,Correct,0.5741715654730797,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-061,G1A-R1,test,0.0,Incorrect,Incorrect,0.05364595451646892,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-062,G1A-R1,test,1.0,Correct,Correct,0.26007028575986624,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-071,G1A-R1,test,0.0,Incorrect,Incorrect,0.10166390569793293,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.8005033880472183,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-095,G1A-R1,test,1.0,Correct,Correct,0.5333347283303738,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-099,G1A-R1,test,0.0,Incorrect,Incorrect,0.04277589631965384,0.5759052205830812,0,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-104,G1A-R1,test,1.0,Correct,Correct,0.8730287551879883,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R1-Brest-108,G1A-R1,test,1.0,Correct,Correct,0.8705607205629349,0.5759052205830812,1,0.87125,pre+patients+extra
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-008,G1A-R2,test,0.0,Incorrect,Incorrect,0.9205300658941269,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-014,G1A-R2,test,0.0,Incorrect,Incorrect,0.8907439410686493,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-020,G1A-R2,test,1.0,Correct,Correct,0.9622445106506348,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-024,G1A-R2,test,0.0,Incorrect,Incorrect,0.9806150197982788,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-030,G1A-R2,test,0.0,Incorrect,Incorrect,0.8681400418281555,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-032,G1A-R2,disputed,,Incorrect,Correct,0.43278590962290764,0.7904060855507851,0,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-036,G1A-R2,test,0.0,Incorrect,Incorrect,0.8434374779462814,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-048,G1A-R2,test,0.0,Incorrect,Incorrect,0.8108023032546043,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-055,G1A-R2,test,0.0,Incorrect,Incorrect,0.5651728436350822,0.7904060855507851,0,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-070,G1A-R2,test,0.0,Incorrect,Incorrect,0.9715906381607056,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-078,G1A-R2,test,0.0,Incorrect,Incorrect,0.9687308371067047,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-086,G1A-R2,test,0.0,Incorrect,Incorrect,0.8304586261510849,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients,CTK,G1A-CTK-R2-Brest-107,G1A-R2,test,0.0,Incorrect,Incorrect,0.986664205789566,0.7904060855507851,1,0.8771929824561404,patients
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-008,G1A-R2,test,0.0,Incorrect,Incorrect,0.23827351164072752,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-014,G1A-R2,test,0.0,Incorrect,Incorrect,0.05968837707769126,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-020,G1A-R2,test,1.0,Correct,Correct,0.271929596317932,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-024,G1A-R2,test,0.0,Incorrect,Incorrect,0.42789471708238125,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-030,G1A-R2,test,0.0,Incorrect,Incorrect,0.16722616669721901,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-032,G1A-R2,disputed,,Incorrect,Correct,0.011941655349801295,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-036,G1A-R2,test,0.0,Incorrect,Incorrect,0.45112747326493263,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-048,G1A-R2,test,0.0,Incorrect,Incorrect,0.06659048842266202,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-055,G1A-R2,test,0.0,Incorrect,Incorrect,0.009066693266504444,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-070,G1A-R2,test,0.0,Incorrect,Incorrect,0.546107592061162,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-078,G1A-R2,test,0.0,Incorrect,Incorrect,0.3755858335644007,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-086,G1A-R2,test,0.0,Incorrect,Incorrect,0.19774571398738772,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R2-Brest-107,G1A-R2,test,0.0,Incorrect,Incorrect,0.6421941816806793,0.7339663673192263,0,0.8809523809523809,patients+extra
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-008,G1A-R2,test,0.0,Incorrect,Incorrect,0.8922197818756104,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-014,G1A-R2,test,0.0,Incorrect,Incorrect,0.9051931500434875,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-020,G1A-R2,test,1.0,Correct,Correct,0.9937601387500763,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-024,G1A-R2,test,0.0,Incorrect,Incorrect,0.9847734868526459,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-030,G1A-R2,test,0.0,Incorrect,Incorrect,0.8672555536031723,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-032,G1A-R2,disputed,,Incorrect,Correct,0.11090167658403516,0.28721592598594725,0,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-036,G1A-R2,test,0.0,Incorrect,Incorrect,0.7301815897226334,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-048,G1A-R2,test,0.0,Incorrect,Incorrect,0.7637253925204277,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-055,G1A-R2,test,0.0,Incorrect,Incorrect,0.43038747273385525,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-070,G1A-R2,test,0.0,Incorrect,Incorrect,0.9695122987031937,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-078,G1A-R2,test,0.0,Incorrect,Incorrect,0.9768885672092438,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-086,G1A-R2,test,0.0,Incorrect,Incorrect,0.854941800236702,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R2-Brest-107,G1A-R2,test,0.0,Incorrect,Incorrect,0.9960496425628662,0.28721592598594725,1,0.8696741854636592,pre+patients
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-008,G1A-R2,test,0.0,Incorrect,Incorrect,0.1127933380776085,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-014,G1A-R2,test,0.0,Incorrect,Incorrect,0.0775736982759554,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-020,G1A-R2,test,1.0,Correct,Correct,0.36011235072510317,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-024,G1A-R2,test,0.0,Incorrect,Incorrect,0.409337961114943,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-030,G1A-R2,test,0.0,Incorrect,Incorrect,0.06839277723338455,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-032,G1A-R2,disputed,,Incorrect,Correct,0.0026353916618973017,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-036,G1A-R2,test,0.0,Incorrect,Incorrect,0.12263534078374505,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-048,G1A-R2,test,0.0,Incorrect,Incorrect,0.035679168795468286,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-055,G1A-R2,test,0.0,Incorrect,Incorrect,0.008243473181209993,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-070,G1A-R2,test,0.0,Incorrect,Incorrect,0.4580346420407295,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-078,G1A-R2,test,0.0,Incorrect,Incorrect,0.3421034475322813,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-086,G1A-R2,test,0.0,Incorrect,Incorrect,0.06173370766919106,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R2-Brest-107,G1A-R2,test,0.0,Incorrect,Incorrect,0.7103567235171795,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-008,G1A-R2,test,0.0,Incorrect,Incorrect,0.1127933380776085,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-014,G1A-R2,test,0.0,Incorrect,Incorrect,0.0775736982759554,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-020,G1A-R2,test,1.0,Correct,Correct,0.36011235072510317,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-024,G1A-R2,test,0.0,Incorrect,Incorrect,0.409337961114943,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-030,G1A-R2,test,0.0,Incorrect,Incorrect,0.06839277723338455,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-032,G1A-R2,disputed,,Incorrect,Correct,0.0026353916618973017,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-036,G1A-R2,test,0.0,Incorrect,Incorrect,0.12263534078374505,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-048,G1A-R2,test,0.0,Incorrect,Incorrect,0.035679168795468286,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-055,G1A-R2,test,0.0,Incorrect,Incorrect,0.008243473181209993,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-070,G1A-R2,test,0.0,Incorrect,Incorrect,0.4580346420407295,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-078,G1A-R2,test,0.0,Incorrect,Incorrect,0.3421034475322813,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-086,G1A-R2,test,0.0,Incorrect,Incorrect,0.06173370766919106,0.2045610792702064,0,0.9197994987468671,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R2-Brest-107,G1A-R2,test,0.0,Incorrect,Incorrect,0.7103567235171795,0.2045610792702064,1,0.9197994987468671,pre+patients+extra
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-002,G1A-R3,disputed,,Incorrect,Correct,0.7304269913583994,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-011,G1A-R3,test,1.0,Correct,Correct,0.9665454030036926,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-033,G1A-R3,disputed,,Correct,Incorrect,0.8535046800971031,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-039,G1A-R3,disputed,,Correct,Incorrect,0.9608434736728668,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-064,G1A-R3,disputed,,Correct,Incorrect,0.8295218050479889,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.9547064453363419,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-067,G1A-R3,test,0.0,Incorrect,Incorrect,0.7738383784890175,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-072,G1A-R3,test,0.0,Incorrect,Incorrect,0.43814602214843035,0.7000585775822401,0,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-083,G1A-R3,test,0.0,Incorrect,Incorrect,0.4694684073328972,0.7000585775822401,0,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-084,G1A-R3,test,0.0,Incorrect,Incorrect,0.558815480209887,0.7000585775822401,0,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-092,G1A-R3,test,0.0,Incorrect,Incorrect,0.9384110569953918,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-094,G1A-R3,test,0.0,Incorrect,Incorrect,0.008919394429540262,0.7000585775822401,0,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-102,G1A-R3,disputed,,Correct,Incorrect,0.8739791885018349,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients,CTK,G1A-CTK-R3-Brest-106,G1A-R3,test,1.0,Correct,Correct,0.7723884992301464,0.7000585775822401,1,0.8594594594594595,patients
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-002,G1A-R3,disputed,,Incorrect,Correct,0.47777005145326257,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-011,G1A-R3,test,1.0,Correct,Correct,0.8117246106266975,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-033,G1A-R3,disputed,,Correct,Incorrect,0.47513435035943985,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-039,G1A-R3,disputed,,Correct,Incorrect,0.8063725605607033,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-064,G1A-R3,disputed,,Correct,Incorrect,0.5923377946019173,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.7219244614243507,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-067,G1A-R3,test,0.0,Incorrect,Incorrect,0.5467408262193203,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-072,G1A-R3,test,0.0,Incorrect,Incorrect,0.3679255017777905,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-083,G1A-R3,test,0.0,Incorrect,Incorrect,0.5049916291609406,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-084,G1A-R3,test,0.0,Incorrect,Incorrect,0.2983053943607956,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-092,G1A-R3,test,0.0,Incorrect,Incorrect,0.6116558872163296,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-094,G1A-R3,test,0.0,Incorrect,Incorrect,0.17092020623385906,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-102,G1A-R3,disputed,,Correct,Incorrect,0.5685022659599781,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R3-Brest-106,G1A-R3,test,1.0,Correct,Correct,0.4966392032802105,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-002,G1A-R3,disputed,,Incorrect,Correct,0.5039493346121162,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-011,G1A-R3,test,1.0,Correct,Correct,0.9546002596616745,0.7616486985934898,1,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-033,G1A-R3,disputed,,Correct,Incorrect,0.5830723345279694,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-039,G1A-R3,disputed,,Correct,Incorrect,0.9874829053878784,0.7616486985934898,1,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-064,G1A-R3,disputed,,Correct,Incorrect,0.6758715119212866,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.9308763444423676,0.7616486985934898,1,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-067,G1A-R3,test,0.0,Incorrect,Incorrect,0.6453285533934832,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-072,G1A-R3,test,0.0,Incorrect,Incorrect,0.36063161585479975,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-083,G1A-R3,test,0.0,Incorrect,Incorrect,0.3520751146133989,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-084,G1A-R3,test,0.0,Incorrect,Incorrect,0.2236513369716704,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-092,G1A-R3,test,0.0,Incorrect,Incorrect,0.880759134888649,0.7616486985934898,1,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-094,G1A-R3,test,0.0,Incorrect,Incorrect,0.005252380593447015,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-102,G1A-R3,disputed,,Correct,Incorrect,0.6902493629604578,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R3-Brest-106,G1A-R3,test,1.0,Correct,Correct,0.6985554909333587,0.7616486985934898,0,0.8908108108108108,pre+patients
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-002,G1A-R3,disputed,,Incorrect,Correct,0.3585870638489723,0.5051599610596895,0,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-011,G1A-R3,test,1.0,Correct,Correct,0.80106221139431,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-033,G1A-R3,disputed,,Correct,Incorrect,0.4588330639526248,0.5051599610596895,0,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-039,G1A-R3,disputed,,Correct,Incorrect,0.8831065595149994,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-064,G1A-R3,disputed,,Correct,Incorrect,0.7331788390874863,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.7929354608058929,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-067,G1A-R3,test,0.0,Incorrect,Incorrect,0.6518448367714882,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-072,G1A-R3,test,0.0,Incorrect,Incorrect,0.312134999781847,0.5051599610596895,0,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-083,G1A-R3,test,0.0,Incorrect,Incorrect,0.6154484525322914,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-084,G1A-R3,test,0.0,Incorrect,Incorrect,0.323290946893394,0.5051599610596895,0,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-092,G1A-R3,test,0.0,Incorrect,Incorrect,0.7404289022088051,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-094,G1A-R3,test,0.0,Incorrect,Incorrect,0.0946846780134365,0.5051599610596895,0,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-102,G1A-R3,disputed,,Correct,Incorrect,0.7188631594181061,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R3-Brest-106,G1A-R3,test,1.0,Correct,Correct,0.6528785303235054,0.5051599610596895,1,0.9113513513513514,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-002,G1A-R3,disputed,,Incorrect,Correct,0.47777005145326257,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-011,G1A-R3,test,1.0,Correct,Correct,0.8117246106266975,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-033,G1A-R3,disputed,,Correct,Incorrect,0.47513435035943985,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-039,G1A-R3,disputed,,Correct,Incorrect,0.8063725605607033,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-064,G1A-R3,disputed,,Correct,Incorrect,0.5923377946019173,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.7219244614243507,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-067,G1A-R3,test,0.0,Incorrect,Incorrect,0.5467408262193203,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-072,G1A-R3,test,0.0,Incorrect,Incorrect,0.3679255017777905,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-083,G1A-R3,test,0.0,Incorrect,Incorrect,0.5049916291609406,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-084,G1A-R3,test,0.0,Incorrect,Incorrect,0.2983053943607956,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-092,G1A-R3,test,0.0,Incorrect,Incorrect,0.6116558872163296,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-094,G1A-R3,test,0.0,Incorrect,Incorrect,0.17092020623385906,0.47682592645287514,0,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-102,G1A-R3,disputed,,Correct,Incorrect,0.5685022659599781,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn,CTK,G1A-CTK-R3-Brest-106,G1A-R3,test,1.0,Correct,Correct,0.4966392032802105,0.47682592645287514,1,0.918918918918919,patients+extra
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-007,G1A-R4,test,1.0,Correct,Correct,0.9980511963367462,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-010,G1A-R4,test,1.0,Correct,Correct,0.9972660392522812,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-019,G1A-R4,test,1.0,Correct,Correct,0.9981367439031601,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-041,G1A-R4,test,1.0,Correct,Correct,0.001238090237166034,0.2732063444200321,0,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-044,G1A-R4,test,0.0,Incorrect,Incorrect,0.00588371296726109,0.2732063444200321,0,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-047,G1A-R4,test,1.0,Correct,Correct,0.0021586689526884584,0.2732063444200321,0,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-052,G1A-R4,test,1.0,Correct,Correct,0.9978840947151184,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-053,G1A-R4,test,0.0,Incorrect,Incorrect,0.0002820894824253628,0.2732063444200321,0,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-076,G1A-R4,test,0.0,Incorrect,Incorrect,0.19735822254733648,0.2732063444200321,0,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-080,G1A-R4,test,0.0,Incorrect,Incorrect,0.0003681966300064232,0.2732063444200321,0,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.9957029223442078,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.7496179901063442,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-089,G1A-R4,test,1.0,Correct,Correct,0.9715366065502167,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients,CTK,G1A-CTK-R4-Roscoff-103,G1A-R4,test,1.0,Correct,Correct,0.7935355305671692,0.2732063444200321,1,0.5899014778325123,patients
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-007,G1A-R4,test,1.0,Correct,Correct,0.8986787348985672,0.5060649639926851,1,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-010,G1A-R4,test,1.0,Correct,Correct,0.8564304113388062,0.5060649639926851,1,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-019,G1A-R4,test,1.0,Correct,Correct,0.865118071436882,0.5060649639926851,1,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-041,G1A-R4,test,1.0,Correct,Correct,0.08925160102080554,0.5060649639926851,0,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-044,G1A-R4,test,0.0,Incorrect,Incorrect,0.020502686500549316,0.5060649639926851,0,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-047,G1A-R4,test,1.0,Correct,Correct,0.2188345156610012,0.5060649639926851,0,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-052,G1A-R4,test,1.0,Correct,Correct,0.8801752924919128,0.5060649639926851,1,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-053,G1A-R4,test,0.0,Incorrect,Incorrect,0.006963076535612345,0.5060649639926851,0,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-076,G1A-R4,test,0.0,Incorrect,Incorrect,0.02835823653731495,0.5060649639926851,0,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-080,G1A-R4,test,0.0,Incorrect,Incorrect,0.011713344720192254,0.5060649639926851,0,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.8626493662595749,0.5060649639926851,1,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.395265472587198,0.5060649639926851,0,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-089,G1A-R4,test,1.0,Correct,Correct,0.7499610707163811,0.5060649639926851,1,0.8608374384236454,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R4-Roscoff-103,G1A-R4,test,1.0,Correct,Correct,0.6727467384189367,0.5060649639926851,1,0.8608374384236454,patients+extra
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-007,G1A-R4,test,1.0,Correct,Correct,0.9916603416204453,0.9504131004214287,1,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-010,G1A-R4,test,1.0,Correct,Correct,0.9886421114206314,0.9504131004214287,1,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-019,G1A-R4,test,1.0,Correct,Correct,0.9870073199272156,0.9504131004214287,1,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-041,G1A-R4,test,1.0,Correct,Correct,0.02241386176319793,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-044,G1A-R4,test,0.0,Incorrect,Incorrect,0.03932686476036906,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-047,G1A-R4,test,1.0,Correct,Correct,0.366364274173975,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-052,G1A-R4,test,1.0,Correct,Correct,0.9916141927242279,0.9504131004214287,1,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-053,G1A-R4,test,0.0,Incorrect,Incorrect,0.004567677096929401,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-076,G1A-R4,test,0.0,Incorrect,Incorrect,0.3157411164138466,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-080,G1A-R4,test,0.0,Incorrect,Incorrect,0.00573528790846467,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.9893609583377838,0.9504131004214287,1,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.8000170737504959,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-089,G1A-R4,test,1.0,Correct,Correct,0.9335977137088776,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R4-Roscoff-103,G1A-R4,test,1.0,Correct,Correct,0.7806991189718246,0.9504131004214287,0,0.70935960591133,pre+patients
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-007,G1A-R4,test,1.0,Correct,Correct,0.9142460376024246,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-010,G1A-R4,test,1.0,Correct,Correct,0.8056060373783112,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-019,G1A-R4,test,1.0,Correct,Correct,0.7758980840444565,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-041,G1A-R4,test,1.0,Correct,Correct,0.003282859586761333,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-044,G1A-R4,test,0.0,Incorrect,Incorrect,0.001016451478790259,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-047,G1A-R4,test,1.0,Correct,Correct,0.018579221454274375,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-052,G1A-R4,test,1.0,Correct,Correct,0.8136071339249611,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-053,G1A-R4,test,0.0,Incorrect,Incorrect,0.0003445313996053301,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-076,G1A-R4,test,0.0,Incorrect,Incorrect,0.006844663585070521,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-080,G1A-R4,test,0.0,Incorrect,Incorrect,0.0005735526219723397,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.8173622786998749,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.21552621765295044,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-089,G1A-R4,test,1.0,Correct,Correct,0.7343845143914223,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R4-Roscoff-103,G1A-R4,test,1.0,Correct,Correct,0.4790535867214203,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-007,G1A-R4,test,1.0,Correct,Correct,0.9142460376024246,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-010,G1A-R4,test,1.0,Correct,Correct,0.8056060373783112,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-019,G1A-R4,test,1.0,Correct,Correct,0.7758980840444565,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-041,G1A-R4,test,1.0,Correct,Correct,0.003282859586761333,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-044,G1A-R4,test,0.0,Incorrect,Incorrect,0.001016451478790259,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-047,G1A-R4,test,1.0,Correct,Correct,0.018579221454274375,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-052,G1A-R4,test,1.0,Correct,Correct,0.8136071339249611,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-053,G1A-R4,test,0.0,Incorrect,Incorrect,0.0003445313996053301,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-076,G1A-R4,test,0.0,Incorrect,Incorrect,0.006844663585070521,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-080,G1A-R4,test,0.0,Incorrect,Incorrect,0.0005735526219723397,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.8173622786998749,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.21552621765295044,0.460830187657848,0,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-089,G1A-R4,test,1.0,Correct,Correct,0.7343845143914223,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R4-Roscoff-103,G1A-R4,test,1.0,Correct,Correct,0.4790535867214203,0.460830187657848,1,0.8719211822660098,pre+patients+extra
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-004,G1A-R5,disputed,,Incorrect,Correct,0.18268616078421474,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-005,G1A-R5,test,1.0,Correct,Correct,0.9841195940971375,0.9665370583534241,1,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-016,G1A-R5,test,1.0,Correct,Correct,0.5860505364835262,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.8419303521513939,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-037,G1A-R5,test,1.0,Correct,Correct,0.98215751349926,0.9665370583534241,1,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-045,G1A-R5,test,1.0,Correct,Correct,0.9528386890888214,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-049,G1A-R5,test,1.0,Correct,Correct,0.9800332337617874,0.9665370583534241,1,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-050,G1A-R5,test,1.0,Correct,Correct,0.7951447740197182,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.7787674069404602,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-063,G1A-R5,test,1.0,Correct,Correct,0.6551303341984749,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-075,G1A-R5,test,0.0,Incorrect,Incorrect,0.5215026661753654,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-085,G1A-R5,test,1.0,Correct,Correct,0.7062781117856503,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-097,G1A-R5,test,1.0,Correct,Correct,0.9902317076921463,0.9665370583534241,1,0.7315668202764977,patients
+consensus,cnn patients,CTK,G1A-CTK-R5-Roscoff-105,G1A-R5,test,1.0,Correct,Correct,0.8647034466266632,0.9665370583534241,0,0.7315668202764977,patients
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-004,G1A-R5,disputed,,Incorrect,Correct,0.3363853506743908,0.44107081461697817,0,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-005,G1A-R5,test,1.0,Correct,Correct,0.8577578663825989,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-016,G1A-R5,test,1.0,Correct,Correct,0.8633237332105637,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.6500001847743988,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-037,G1A-R5,test,1.0,Correct,Correct,0.9117418229579926,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-045,G1A-R5,test,1.0,Correct,Correct,0.7268152087926865,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-049,G1A-R5,test,1.0,Correct,Correct,0.900586262345314,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-050,G1A-R5,test,1.0,Correct,Correct,0.914080798625946,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.8965181410312653,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-063,G1A-R5,test,1.0,Correct,Correct,0.7158634141087532,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-075,G1A-R5,test,0.0,Incorrect,Incorrect,0.5574589446187019,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-085,G1A-R5,test,1.0,Correct,Correct,0.8901189118623734,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-097,G1A-R5,test,1.0,Correct,Correct,0.9369195699691772,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R5-Roscoff-105,G1A-R5,test,1.0,Correct,Correct,0.8880953788757324,0.44107081461697817,1,0.8110599078341013,patients+extra
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-004,G1A-R5,disputed,,Incorrect,Correct,0.12116450164467096,0.8293530270457268,0,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-005,G1A-R5,test,1.0,Correct,Correct,0.9797316342592239,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-016,G1A-R5,test,1.0,Correct,Correct,0.8773715645074844,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.8765426278114319,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-037,G1A-R5,test,1.0,Correct,Correct,0.992380365729332,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-045,G1A-R5,test,1.0,Correct,Correct,0.9606143534183502,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-049,G1A-R5,test,1.0,Correct,Correct,0.9881818890571594,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-050,G1A-R5,test,1.0,Correct,Correct,0.9210311323404312,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.9199371933937073,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-063,G1A-R5,test,1.0,Correct,Correct,0.8346073180437088,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-075,G1A-R5,test,0.0,Incorrect,Incorrect,0.588997446000576,0.8293530270457268,0,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-085,G1A-R5,test,1.0,Correct,Correct,0.862546443939209,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-097,G1A-R5,test,1.0,Correct,Correct,0.993066817522049,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R5-Roscoff-105,G1A-R5,test,1.0,Correct,Correct,0.9643534272909164,0.8293530270457268,1,0.7661290322580645,pre+patients
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-004,G1A-R5,disputed,,Incorrect,Correct,0.1508107641711831,0.41989658772945404,0,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-005,G1A-R5,test,1.0,Correct,Correct,0.8784193992614746,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-016,G1A-R5,test,1.0,Correct,Correct,0.8333004117012024,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.5806378871202469,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-037,G1A-R5,test,1.0,Correct,Correct,0.9162183851003647,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-045,G1A-R5,test,1.0,Correct,Correct,0.6706465855240822,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-049,G1A-R5,test,1.0,Correct,Correct,0.894061341881752,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-050,G1A-R5,test,1.0,Correct,Correct,0.902874231338501,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.8907089829444885,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-063,G1A-R5,test,1.0,Correct,Correct,0.7016247883439064,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-075,G1A-R5,test,0.0,Incorrect,Incorrect,0.41223539784550667,0.41989658772945404,0,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-085,G1A-R5,test,1.0,Correct,Correct,0.8939465880393982,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-097,G1A-R5,test,1.0,Correct,Correct,0.9217523485422134,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R5-Roscoff-105,G1A-R5,test,1.0,Correct,Correct,0.8712188452482224,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-004,G1A-R5,disputed,,Incorrect,Correct,0.1508107641711831,0.41989658772945404,0,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-005,G1A-R5,test,1.0,Correct,Correct,0.8784193992614746,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-016,G1A-R5,test,1.0,Correct,Correct,0.8333004117012024,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.5806378871202469,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-037,G1A-R5,test,1.0,Correct,Correct,0.9162183851003647,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-045,G1A-R5,test,1.0,Correct,Correct,0.6706465855240822,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-049,G1A-R5,test,1.0,Correct,Correct,0.894061341881752,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-050,G1A-R5,test,1.0,Correct,Correct,0.902874231338501,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.8907089829444885,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-063,G1A-R5,test,1.0,Correct,Correct,0.7016247883439064,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-075,G1A-R5,test,0.0,Incorrect,Incorrect,0.41223539784550667,0.41989658772945404,0,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-085,G1A-R5,test,1.0,Correct,Correct,0.8939465880393982,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-097,G1A-R5,test,1.0,Correct,Correct,0.9217523485422134,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R5-Roscoff-105,G1A-R5,test,1.0,Correct,Correct,0.8712188452482224,0.41989658772945404,1,0.8559907834101382,pre+patients+extra
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.9983648210763931,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-017,G1A-R6,disputed,,Incorrect,Correct,0.9792650490999222,0.9877258092164993,0,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-023,G1A-R6,test,1.0,Correct,Correct,0.9996034353971481,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9995318353176117,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-031,G1A-R6,disputed,,Incorrect,Correct,0.9991226196289062,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-035,G1A-R6,test,1.0,Correct,Correct,0.9982241243124008,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-040,G1A-R6,disputed,,Incorrect,Correct,0.9989935606718063,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-060,G1A-R6,test,1.0,Correct,Correct,0.9973554164171219,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.9984549582004547,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-079,G1A-R6,test,0.0,Incorrect,Incorrect,0.9799892157316208,0.9877258092164993,0,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-082,G1A-R6,test,0.0,Incorrect,Incorrect,0.9994422346353531,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-098,G1A-R6,test,1.0,Correct,Correct,0.9961199462413788,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-100,G1A-R6,test,1.0,Correct,Correct,0.9915065914392471,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients,CTK,G1A-CTK-R6-Roscoff-101,G1A-R6,test,1.0,Correct,Correct,0.998662143945694,0.9877258092164993,1,0.7645161290322581,patients
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.8237768411636353,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-017,G1A-R6,disputed,,Incorrect,Correct,0.8216290920972824,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-023,G1A-R6,test,1.0,Correct,Correct,0.8732580095529556,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9174512475728989,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-031,G1A-R6,disputed,,Incorrect,Correct,0.8908878415822983,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-035,G1A-R6,test,1.0,Correct,Correct,0.8799843937158585,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-040,G1A-R6,disputed,,Incorrect,Correct,0.8718253523111343,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-060,G1A-R6,test,1.0,Correct,Correct,0.8350640684366226,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.8796779364347458,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-079,G1A-R6,test,0.0,Incorrect,Incorrect,0.817166194319725,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-082,G1A-R6,test,0.0,Incorrect,Incorrect,0.9080140888690948,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-098,G1A-R6,test,1.0,Correct,Correct,0.866118848323822,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-100,G1A-R6,test,1.0,Correct,Correct,0.8308621644973755,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn patients+extra,CTK,G1A-CTK-R6-Roscoff-101,G1A-R6,test,1.0,Correct,Correct,0.8846716284751892,0.6691041812300682,1,0.89247311827957,patients+extra
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.8095868527889252,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-017,G1A-R6,disputed,,Incorrect,Correct,0.9976170510053635,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-023,G1A-R6,test,1.0,Correct,Correct,0.9878348410129547,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9983598738908768,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-031,G1A-R6,disputed,,Incorrect,Correct,0.9977555125951767,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-035,G1A-R6,test,1.0,Correct,Correct,0.9897425621747971,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-040,G1A-R6,disputed,,Incorrect,Correct,0.9988061934709549,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-060,G1A-R6,test,1.0,Correct,Correct,0.9821516424417496,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.9913914948701859,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-079,G1A-R6,test,0.0,Incorrect,Incorrect,0.9978626817464828,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-082,G1A-R6,test,0.0,Incorrect,Incorrect,0.987387478351593,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-098,G1A-R6,test,1.0,Correct,Correct,0.9704920202493668,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-100,G1A-R6,test,1.0,Correct,Correct,0.9977972060441971,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients,CTK,G1A-CTK-R6-Roscoff-101,G1A-R6,test,1.0,Correct,Correct,0.9985795319080353,0.6148124070605263,1,0.7344086021505376,pre+patients
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.8228995278477669,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-017,G1A-R6,disputed,,Incorrect,Correct,0.321979396045208,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-023,G1A-R6,test,1.0,Correct,Correct,0.8195953890681267,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.7655804455280304,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-031,G1A-R6,disputed,,Incorrect,Correct,0.5722291208803654,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-035,G1A-R6,test,1.0,Correct,Correct,0.8180153146386147,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-040,G1A-R6,disputed,,Incorrect,Correct,0.35286376625299454,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-060,G1A-R6,test,1.0,Correct,Correct,0.6225550845265388,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.8252822905778885,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-079,G1A-R6,test,0.0,Incorrect,Incorrect,0.34483215771615505,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-082,G1A-R6,test,0.0,Incorrect,Incorrect,0.8662846833467484,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-098,G1A-R6,test,1.0,Correct,Correct,0.83744265884161,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-100,G1A-R6,test,1.0,Correct,Correct,0.2070213658735156,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn pre+patients+extra,CTK,G1A-CTK-R6-Roscoff-101,G1A-R6,test,1.0,Correct,Correct,0.327312171459198,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.8228995278477669,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-017,G1A-R6,disputed,,Incorrect,Correct,0.321979396045208,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-023,G1A-R6,test,1.0,Correct,Correct,0.8195953890681267,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.7655804455280304,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-031,G1A-R6,disputed,,Incorrect,Correct,0.5722291208803654,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-035,G1A-R6,test,1.0,Correct,Correct,0.8180153146386147,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-040,G1A-R6,disputed,,Incorrect,Correct,0.35286376625299454,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-060,G1A-R6,test,1.0,Correct,Correct,0.6225550845265388,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.8252822905778885,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-079,G1A-R6,test,0.0,Incorrect,Incorrect,0.34483215771615505,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-082,G1A-R6,test,0.0,Incorrect,Incorrect,0.8662846833467484,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-098,G1A-R6,test,1.0,Correct,Correct,0.83744265884161,0.5251818912802264,1,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-100,G1A-R6,test,1.0,Correct,Correct,0.2070213658735156,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn,CTK,G1A-CTK-R6-Roscoff-101,G1A-R6,test,1.0,Correct,Correct,0.327312171459198,0.5251818912802264,0,0.9225806451612905,pre+patients+extra
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-003,G1A-R1,disputed,,Correct,Incorrect,0.5579162556678057,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-014,G1A-R1,test,0.0,Incorrect,Incorrect,0.03267294686520472,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-029,G1A-R1,test,0.0,Incorrect,Incorrect,0.0877318275597645,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-041,G1A-R1,test,0.0,Incorrect,Incorrect,0.2728754564304836,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-046,G1A-R1,test,0.0,Incorrect,Incorrect,0.4252752538304776,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-048,G1A-R1,test,0.0,Incorrect,Incorrect,0.4903734899125993,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-049,G1A-R1,test,0.0,Incorrect,Incorrect,0.057172648288542405,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-052,G1A-R1,test,0.0,Incorrect,Incorrect,0.06014849717030302,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-059,G1A-R1,test,0.0,Incorrect,Incorrect,0.07540987353422679,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-062,G1A-R1,test,0.0,Incorrect,Incorrect,0.37381174217443913,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-069,G1A-R1,test,0.0,Incorrect,Incorrect,0.5535747017711401,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-074,G1A-R1,test,0.0,Incorrect,Incorrect,0.41404438484460115,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-075,G1A-R1,test,0.0,Incorrect,Incorrect,0.0029139205726096407,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients,ELK,G1A-ELK-R1-Brest-092,G1A-R1,test,0.0,Incorrect,Incorrect,0.06842368526849896,0.7305114455521107,0,0.7438271604938271,patients
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-003,G1A-R1,disputed,,Correct,Incorrect,0.2996472273953259,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-014,G1A-R1,test,0.0,Incorrect,Incorrect,0.006906371098011732,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-029,G1A-R1,test,0.0,Incorrect,Incorrect,0.06483678551740013,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-041,G1A-R1,test,0.0,Incorrect,Incorrect,0.21359313477296382,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-046,G1A-R1,test,0.0,Incorrect,Incorrect,0.3283467744477093,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-048,G1A-R1,test,0.0,Incorrect,Incorrect,0.24326232122257352,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-049,G1A-R1,test,0.0,Incorrect,Incorrect,0.04928967864543665,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-052,G1A-R1,test,0.0,Incorrect,Incorrect,0.03594802995212376,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-059,G1A-R1,test,0.0,Incorrect,Incorrect,0.016915173473535106,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-062,G1A-R1,test,0.0,Incorrect,Incorrect,0.18376120319589972,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-069,G1A-R1,test,0.0,Incorrect,Incorrect,0.3910839958116412,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-074,G1A-R1,test,0.0,Incorrect,Incorrect,0.2579187268856913,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-075,G1A-R1,test,0.0,Incorrect,Incorrect,0.008126756903948262,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R1-Brest-092,G1A-R1,test,0.0,Incorrect,Incorrect,0.05535206380591262,0.6480080336332321,0,0.8641975308641975,patients+extra
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-003,G1A-R1,disputed,,Correct,Incorrect,0.619566272944212,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-014,G1A-R1,test,0.0,Incorrect,Incorrect,0.018790669724694453,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-029,G1A-R1,test,0.0,Incorrect,Incorrect,0.057678974699229,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-041,G1A-R1,test,0.0,Incorrect,Incorrect,0.12148964265361428,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-046,G1A-R1,test,0.0,Incorrect,Incorrect,0.2991139870136976,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-048,G1A-R1,test,0.0,Incorrect,Incorrect,0.4478064328432083,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-049,G1A-R1,test,0.0,Incorrect,Incorrect,0.051654727503773756,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-052,G1A-R1,test,0.0,Incorrect,Incorrect,0.016559675219468772,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-059,G1A-R1,test,0.0,Incorrect,Incorrect,0.07968971598893404,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-062,G1A-R1,test,0.0,Incorrect,Incorrect,0.26575641613453627,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-069,G1A-R1,test,0.0,Incorrect,Incorrect,0.5005128551274538,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-074,G1A-R1,test,0.0,Incorrect,Incorrect,0.5890563428401947,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-075,G1A-R1,test,0.0,Incorrect,Incorrect,0.0015485800395254046,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R1-Brest-092,G1A-R1,test,0.0,Incorrect,Incorrect,0.0558149483113084,0.7578376769088209,0,0.7654320987654321,pre+patients
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-003,G1A-R1,disputed,,Correct,Incorrect,0.2936799367889762,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-014,G1A-R1,test,0.0,Incorrect,Incorrect,0.027984160755295306,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-029,G1A-R1,test,0.0,Incorrect,Incorrect,0.02020487963454798,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-041,G1A-R1,test,0.0,Incorrect,Incorrect,0.06278992164880037,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-046,G1A-R1,test,0.0,Incorrect,Incorrect,0.3457017559558153,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-048,G1A-R1,test,0.0,Incorrect,Incorrect,0.10767583409324288,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-049,G1A-R1,test,0.0,Incorrect,Incorrect,0.02631399972597137,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-052,G1A-R1,test,0.0,Incorrect,Incorrect,0.027336485509295017,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-059,G1A-R1,test,0.0,Incorrect,Incorrect,0.03947859111940488,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-062,G1A-R1,test,0.0,Incorrect,Incorrect,0.1524435356259346,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-069,G1A-R1,test,0.0,Incorrect,Incorrect,0.35272390581667423,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-074,G1A-R1,test,0.0,Incorrect,Incorrect,0.2581186732277274,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-075,G1A-R1,test,0.0,Incorrect,Incorrect,0.014144135668175295,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R1-Brest-092,G1A-R1,test,0.0,Incorrect,Incorrect,0.01833714236272499,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-003,G1A-R1,disputed,,Correct,Incorrect,0.2936799367889762,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-014,G1A-R1,test,0.0,Incorrect,Incorrect,0.027984160755295306,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-029,G1A-R1,test,0.0,Incorrect,Incorrect,0.02020487963454798,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-041,G1A-R1,test,0.0,Incorrect,Incorrect,0.06278992164880037,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-046,G1A-R1,test,0.0,Incorrect,Incorrect,0.3457017559558153,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-048,G1A-R1,test,0.0,Incorrect,Incorrect,0.10767583409324288,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-049,G1A-R1,test,0.0,Incorrect,Incorrect,0.02631399972597137,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-052,G1A-R1,test,0.0,Incorrect,Incorrect,0.027336485509295017,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-059,G1A-R1,test,0.0,Incorrect,Incorrect,0.03947859111940488,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-062,G1A-R1,test,0.0,Incorrect,Incorrect,0.1524435356259346,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-069,G1A-R1,test,0.0,Incorrect,Incorrect,0.35272390581667423,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-074,G1A-R1,test,0.0,Incorrect,Incorrect,0.2581186732277274,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-075,G1A-R1,test,0.0,Incorrect,Incorrect,0.014144135668175295,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R1-Brest-092,G1A-R1,test,0.0,Incorrect,Incorrect,0.01833714236272499,0.45356600172817707,0,0.8703703703703703,pre+patients+extra
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-027,G1A-R2,disputed,,Correct,Incorrect,0.10690713615622371,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-038,G1A-R2,disputed,,Correct,Incorrect,0.16658360633300617,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-064,G1A-R2,disputed,,Correct,Incorrect,0.04870013170875609,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-067,G1A-R2,disputed,,Correct,Incorrect,0.2483546060975641,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-073,G1A-R2,disputed,,Correct,Incorrect,0.07078463846119121,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-076,G1A-R2,test,1.0,Correct,Correct,0.18852057348703966,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-079,G1A-R2,disputed,,Correct,Incorrect,0.020325620658695698,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients,ELK,G1A-ELK-R2-Brest-087,G1A-R2,disputed,,Correct,Incorrect,0.022941451461520046,0.31717004522215575,0,0.6659090909090908,patients
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-027,G1A-R2,disputed,,Correct,Incorrect,0.3232180289924145,0.32832175586372614,0,0.875,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-038,G1A-R2,disputed,,Correct,Incorrect,0.3474026080220938,0.32832175586372614,1,0.875,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-064,G1A-R2,disputed,,Correct,Incorrect,0.24814875703305006,0.32832175586372614,0,0.875,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-067,G1A-R2,disputed,,Correct,Incorrect,0.4267303869128227,0.32832175586372614,1,0.875,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-073,G1A-R2,disputed,,Correct,Incorrect,0.32384638115763664,0.32832175586372614,0,0.875,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-076,G1A-R2,test,1.0,Correct,Correct,0.2901443298906088,0.32832175586372614,0,0.875,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-079,G1A-R2,disputed,,Correct,Incorrect,0.27510327845811844,0.32832175586372614,0,0.875,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R2-Brest-087,G1A-R2,disputed,,Correct,Incorrect,0.2500740885734558,0.32832175586372614,0,0.875,patients+extra
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-027,G1A-R2,disputed,,Correct,Incorrect,0.1482021687552333,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-038,G1A-R2,disputed,,Correct,Incorrect,0.13193496817257255,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-064,G1A-R2,disputed,,Correct,Incorrect,0.0581530804047361,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-067,G1A-R2,disputed,,Correct,Incorrect,0.13337357062846422,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-073,G1A-R2,disputed,,Correct,Incorrect,0.09602217748761177,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-076,G1A-R2,test,1.0,Correct,Correct,0.36180500499904156,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-079,G1A-R2,disputed,,Correct,Incorrect,0.028773621073924005,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R2-Brest-087,G1A-R2,disputed,,Correct,Incorrect,0.06609300820855424,0.3901136592030525,0,0.6022727272727273,pre+patients
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-027,G1A-R2,disputed,,Correct,Incorrect,0.19052801380166784,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-038,G1A-R2,disputed,,Correct,Incorrect,0.29730264721729327,0.24162022239761427,1,0.9113636363636364,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-064,G1A-R2,disputed,,Correct,Incorrect,0.05634626160826883,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-067,G1A-R2,disputed,,Correct,Incorrect,0.3135965003166348,0.24162022239761427,1,0.9113636363636364,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-073,G1A-R2,disputed,,Correct,Incorrect,0.23169273232997512,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-076,G1A-R2,test,1.0,Correct,Correct,0.10682703540078364,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-079,G1A-R2,disputed,,Correct,Incorrect,0.07894299896724988,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R2-Brest-087,G1A-R2,disputed,,Correct,Incorrect,0.13189955592679325,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-027,G1A-R2,disputed,,Correct,Incorrect,0.19052801380166784,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-038,G1A-R2,disputed,,Correct,Incorrect,0.29730264721729327,0.24162022239761427,1,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-064,G1A-R2,disputed,,Correct,Incorrect,0.05634626160826883,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-067,G1A-R2,disputed,,Correct,Incorrect,0.3135965003166348,0.24162022239761427,1,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-073,G1A-R2,disputed,,Correct,Incorrect,0.23169273232997512,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-076,G1A-R2,test,1.0,Correct,Correct,0.10682703540078364,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-079,G1A-R2,disputed,,Correct,Incorrect,0.07894299896724988,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R2-Brest-087,G1A-R2,disputed,,Correct,Incorrect,0.13189955592679325,0.24162022239761427,0,0.9113636363636364,pre+patients+extra
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-002,G1A-R3,test,1.0,Correct,Correct,0.08736665104970598,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-011,G1A-R3,disputed,,Correct,Incorrect,0.6411347943358123,0.33027995043084957,1,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-028,G1A-R3,test,0.0,Incorrect,Incorrect,0.007376479046797613,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-035,G1A-R3,disputed,,Correct,Incorrect,0.0516232182933436,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-040,G1A-R3,disputed,,Correct,Incorrect,0.15389800852062763,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-055,G1A-R3,disputed,,Correct,Incorrect,0.18730788357606798,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.43679183907806873,0.33027995043084957,1,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-066,G1A-R3,disputed,,Correct,Incorrect,0.16362275684696215,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-070,G1A-R3,disputed,,Correct,Incorrect,0.010944640115667426,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.12783572215994354,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R3-Brest-088,G1A-R3,test,1.0,Correct,Correct,0.004302188443944033,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-002,G1A-R3,test,1.0,Correct,Correct,0.6280124075710773,0.21316030737943947,1,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-011,G1A-R3,disputed,,Correct,Incorrect,0.7230464518070221,0.21316030737943947,1,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-028,G1A-R3,test,0.0,Incorrect,Incorrect,0.06315844878554344,0.21316030737943947,0,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-035,G1A-R3,disputed,,Correct,Incorrect,0.19541210238821805,0.21316030737943947,0,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-040,G1A-R3,disputed,,Correct,Incorrect,0.5730499159544706,0.21316030737943947,1,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-055,G1A-R3,disputed,,Correct,Incorrect,0.16516892751678824,0.21316030737943947,0,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.5697538703680038,0.21316030737943947,1,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-066,G1A-R3,disputed,,Correct,Incorrect,0.3613436231389642,0.21316030737943947,1,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-070,G1A-R3,disputed,,Correct,Incorrect,0.07745856652036309,0.21316030737943947,0,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.09020456206053495,0.21316030737943947,0,0.9717948717948718,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R3-Brest-088,G1A-R3,test,1.0,Correct,Correct,0.022254932671785355,0.21316030737943947,0,0.9717948717948718,patients+extra
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-002,G1A-R3,test,1.0,Correct,Correct,0.009997674424084835,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-011,G1A-R3,disputed,,Correct,Incorrect,0.8043097108602524,0.6269570271688281,1,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-028,G1A-R3,test,0.0,Incorrect,Incorrect,0.02822335132805165,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-035,G1A-R3,disputed,,Correct,Incorrect,0.00667519118724158,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-040,G1A-R3,disputed,,Correct,Incorrect,0.07732057658722624,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-055,G1A-R3,disputed,,Correct,Incorrect,0.22377811663318425,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.9156042635440826,0.6269570271688281,1,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-066,G1A-R3,disputed,,Correct,Incorrect,0.1489427878987044,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-070,G1A-R3,disputed,,Correct,Incorrect,0.007169073935074266,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.14176608416892122,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R3-Brest-088,G1A-R3,test,1.0,Correct,Correct,0.004083783223904902,0.6269570271688281,0,0.9871794871794872,pre+patients
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-002,G1A-R3,test,1.0,Correct,Correct,0.4360158685594797,0.24472198920557275,1,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-011,G1A-R3,disputed,,Correct,Incorrect,0.4232469704002142,0.24472198920557275,1,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-028,G1A-R3,test,0.0,Incorrect,Incorrect,0.009944806020939723,0.24472198920557275,0,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-035,G1A-R3,disputed,,Correct,Incorrect,0.04675464064348489,0.24472198920557275,0,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-040,G1A-R3,disputed,,Correct,Incorrect,0.41056857258081436,0.24472198920557275,1,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-055,G1A-R3,disputed,,Correct,Incorrect,0.033700941465212964,0.24472198920557275,0,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.3675052374601364,0.24472198920557275,1,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-066,G1A-R3,disputed,,Correct,Incorrect,0.16082730988273397,0.24472198920557275,0,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-070,G1A-R3,disputed,,Correct,Incorrect,0.01349038237822242,0.24472198920557275,0,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.021670806279871613,0.24472198920557275,0,0.9256410256410257,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R3-Brest-088,G1A-R3,test,1.0,Correct,Correct,0.004994093818822876,0.24472198920557275,0,0.9256410256410257,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R3-Brest-002,G1A-R3,test,1.0,Correct,Correct,0.08736665104970598,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-011,G1A-R3,disputed,,Correct,Incorrect,0.6411347943358123,0.33027995043084957,1,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-028,G1A-R3,test,0.0,Incorrect,Incorrect,0.007376479046797613,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-035,G1A-R3,disputed,,Correct,Incorrect,0.0516232182933436,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-040,G1A-R3,disputed,,Correct,Incorrect,0.15389800852062763,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-055,G1A-R3,disputed,,Correct,Incorrect,0.18730788357606798,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.43679183907806873,0.33027995043084957,1,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-066,G1A-R3,disputed,,Correct,Incorrect,0.16362275684696215,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-070,G1A-R3,disputed,,Correct,Incorrect,0.010944640115667426,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.12783572215994354,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn,ELK,G1A-ELK-R3-Brest-088,G1A-R3,test,1.0,Correct,Correct,0.004302188443944033,0.33027995043084957,0,0.9974358974358974,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-004,G1A-R4,test,0.0,Incorrect,Incorrect,0.0009789172186174255,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-009,G1A-R4,test,0.0,Incorrect,Incorrect,0.14438423157844227,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-015,G1A-R4,test,0.0,Incorrect,Incorrect,0.38191202958114445,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-030,G1A-R4,test,0.0,Incorrect,Incorrect,0.5083513676654547,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-031,G1A-R4,test,0.0,Incorrect,Incorrect,0.05067899627465522,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-036,G1A-R4,test,0.0,Incorrect,Incorrect,0.104570661271282,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-045,G1A-R4,test,0.0,Incorrect,Incorrect,0.7929715365171432,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-050,G1A-R4,test,0.0,Incorrect,Incorrect,0.18810382814262994,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-051,G1A-R4,test,0.0,Incorrect,Incorrect,0.39775048082810827,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-054,G1A-R4,test,0.0,Incorrect,Incorrect,0.21180557992192917,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-065,G1A-R4,test,0.0,Incorrect,Incorrect,0.9478917270898819,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-082,G1A-R4,disputed,,Incorrect,Correct,0.3768089946825057,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-084,G1A-R4,test,0.0,Incorrect,Incorrect,0.4049974137888057,0.9565646275877953,0,0.75,patients
+consensus,cnn patients,ELK,G1A-ELK-R4-Roscoff-091,G1A-R4,test,0.0,Incorrect,Incorrect,0.3958096457645297,0.9565646275877953,0,0.75,patients
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-004,G1A-R4,test,0.0,Incorrect,Incorrect,0.008889863980584778,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-009,G1A-R4,test,0.0,Incorrect,Incorrect,0.2880529500544071,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-015,G1A-R4,test,0.0,Incorrect,Incorrect,0.3541632452979684,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-030,G1A-R4,test,0.0,Incorrect,Incorrect,0.17327659204602242,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-031,G1A-R4,test,0.0,Incorrect,Incorrect,0.28302162885665894,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-036,G1A-R4,test,0.0,Incorrect,Incorrect,0.40952138416469097,0.3738184558460489,1,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-045,G1A-R4,test,0.0,Incorrect,Incorrect,0.6302988603711128,0.3738184558460489,1,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-050,G1A-R4,test,0.0,Incorrect,Incorrect,0.08431374339852482,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-051,G1A-R4,test,0.0,Incorrect,Incorrect,0.30710997246205807,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-054,G1A-R4,test,0.0,Incorrect,Incorrect,0.1824647430330515,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-065,G1A-R4,test,0.0,Incorrect,Incorrect,0.56399330124259,0.3738184558460489,1,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-082,G1A-R4,disputed,,Incorrect,Correct,0.1576210840139538,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-084,G1A-R4,test,0.0,Incorrect,Incorrect,0.23792011104524136,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R4-Roscoff-091,G1A-R4,test,0.0,Incorrect,Incorrect,0.13355973362922668,0.3738184558460489,0,0.9691358024691358,patients+extra
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-004,G1A-R4,test,0.0,Incorrect,Incorrect,0.0025634616322349757,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-009,G1A-R4,test,0.0,Incorrect,Incorrect,0.17298223500256427,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-015,G1A-R4,test,0.0,Incorrect,Incorrect,0.2522927276149858,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-030,G1A-R4,test,0.0,Incorrect,Incorrect,0.27480021538212895,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-031,G1A-R4,test,0.0,Incorrect,Incorrect,0.15299662268080283,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-036,G1A-R4,test,0.0,Incorrect,Incorrect,0.17035148933064193,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-045,G1A-R4,test,0.0,Incorrect,Incorrect,0.6826148554682732,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-050,G1A-R4,test,0.0,Incorrect,Incorrect,0.02447079081321135,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-051,G1A-R4,test,0.0,Incorrect,Incorrect,0.20964518663822673,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-054,G1A-R4,test,0.0,Incorrect,Incorrect,0.17221131505357334,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-065,G1A-R4,test,0.0,Incorrect,Incorrect,0.5987636130303144,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-082,G1A-R4,disputed,,Incorrect,Correct,0.536896713078022,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-084,G1A-R4,test,0.0,Incorrect,Incorrect,0.24608435295522213,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R4-Roscoff-091,G1A-R4,test,0.0,Incorrect,Incorrect,0.3632113740313798,0.8837424516677856,0,0.8364197530864197,pre+patients
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-004,G1A-R4,test,0.0,Incorrect,Incorrect,0.014123649802058935,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-009,G1A-R4,test,0.0,Incorrect,Incorrect,0.09884926094673574,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-015,G1A-R4,test,0.0,Incorrect,Incorrect,0.2723080515861511,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-030,G1A-R4,test,0.0,Incorrect,Incorrect,0.12707511347252876,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-031,G1A-R4,test,0.0,Incorrect,Incorrect,0.13431085529737175,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-036,G1A-R4,test,0.0,Incorrect,Incorrect,0.25305574061349034,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-045,G1A-R4,test,0.0,Incorrect,Incorrect,0.5260919155552983,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-050,G1A-R4,test,0.0,Incorrect,Incorrect,0.02010506362421438,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-051,G1A-R4,test,0.0,Incorrect,Incorrect,0.09946003730874509,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-054,G1A-R4,test,0.0,Incorrect,Incorrect,0.19415500375907868,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-065,G1A-R4,test,0.0,Incorrect,Incorrect,0.2928212492261082,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-082,G1A-R4,disputed,,Incorrect,Correct,0.1914189918898046,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-084,G1A-R4,test,0.0,Incorrect,Incorrect,0.22244782547932118,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R4-Roscoff-091,G1A-R4,test,0.0,Incorrect,Incorrect,0.17494063125923276,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-004,G1A-R4,test,0.0,Incorrect,Incorrect,0.014123649802058935,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-009,G1A-R4,test,0.0,Incorrect,Incorrect,0.09884926094673574,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-015,G1A-R4,test,0.0,Incorrect,Incorrect,0.2723080515861511,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-030,G1A-R4,test,0.0,Incorrect,Incorrect,0.12707511347252876,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-031,G1A-R4,test,0.0,Incorrect,Incorrect,0.13431085529737175,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-036,G1A-R4,test,0.0,Incorrect,Incorrect,0.25305574061349034,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-045,G1A-R4,test,0.0,Incorrect,Incorrect,0.5260919155552983,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-050,G1A-R4,test,0.0,Incorrect,Incorrect,0.02010506362421438,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-051,G1A-R4,test,0.0,Incorrect,Incorrect,0.09946003730874509,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-054,G1A-R4,test,0.0,Incorrect,Incorrect,0.19415500375907868,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-065,G1A-R4,test,0.0,Incorrect,Incorrect,0.2928212492261082,0.25040743802674115,1,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-082,G1A-R4,disputed,,Incorrect,Correct,0.1914189918898046,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-084,G1A-R4,test,0.0,Incorrect,Incorrect,0.22244782547932118,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R4-Roscoff-091,G1A-R4,test,0.0,Incorrect,Incorrect,0.17494063125923276,0.25040743802674115,0,0.9783950617283951,pre+patients+extra
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-020,G1A-R5,test,0.0,Incorrect,Incorrect,0.0436820783515941,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-022,G1A-R5,test,0.0,Incorrect,Incorrect,0.5744602102786303,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-024,G1A-R5,test,0.0,Incorrect,Incorrect,0.09623014515454997,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-025,G1A-R5,test,0.0,Incorrect,Incorrect,0.038954685789576615,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-026,G1A-R5,test,0.0,Incorrect,Incorrect,0.3208668165425479,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-032,G1A-R5,test,0.0,Incorrect,Incorrect,0.000680081095197238,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-037,G1A-R5,test,0.0,Incorrect,Incorrect,0.5544575310668733,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-042,G1A-R5,test,0.0,Incorrect,Incorrect,0.3791842293285299,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-047,G1A-R5,test,0.0,Incorrect,Incorrect,0.18810971727543802,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.5065836972789839,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-058,G1A-R5,test,0.0,Incorrect,Incorrect,0.22870240547035792,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-063,G1A-R5,test,0.0,Incorrect,Incorrect,0.4918982798990328,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-068,G1A-R5,test,0.0,Incorrect,Incorrect,0.7264016065746546,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients,ELK,G1A-ELK-R5-Roscoff-081,G1A-R5,test,0.0,Incorrect,Incorrect,0.4522800450686191,0.9798388034105301,0,0.7530864197530864,patients
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-020,G1A-R5,test,0.0,Incorrect,Incorrect,0.018394036451354623,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-022,G1A-R5,test,0.0,Incorrect,Incorrect,0.3380921585485339,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-024,G1A-R5,test,0.0,Incorrect,Incorrect,0.039781749714165926,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-025,G1A-R5,test,0.0,Incorrect,Incorrect,0.10848042974248528,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-026,G1A-R5,test,0.0,Incorrect,Incorrect,0.039589413441717625,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-032,G1A-R5,test,0.0,Incorrect,Incorrect,0.021185747580602765,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-037,G1A-R5,test,0.0,Incorrect,Incorrect,0.1895603195298463,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-042,G1A-R5,test,0.0,Incorrect,Incorrect,0.04438191605731845,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-047,G1A-R5,test,0.0,Incorrect,Incorrect,0.06820888712536544,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.17307809344492853,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-058,G1A-R5,test,0.0,Incorrect,Incorrect,0.047555136668961495,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-063,G1A-R5,test,0.0,Incorrect,Incorrect,0.21528642857447267,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-068,G1A-R5,test,0.0,Incorrect,Incorrect,0.24933278700336814,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R5-Roscoff-081,G1A-R5,test,0.0,Incorrect,Incorrect,0.049405180383473635,0.6311843395233154,0,0.7777777777777778,patients+extra
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-020,G1A-R5,test,0.0,Incorrect,Incorrect,0.009921519667841494,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-022,G1A-R5,test,0.0,Incorrect,Incorrect,0.4844953380525112,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-024,G1A-R5,test,0.0,Incorrect,Incorrect,0.03894234815379605,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-025,G1A-R5,test,0.0,Incorrect,Incorrect,0.017713835230097175,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-026,G1A-R5,test,0.0,Incorrect,Incorrect,0.09330595086794347,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-032,G1A-R5,test,0.0,Incorrect,Incorrect,0.004025786358397454,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-037,G1A-R5,test,0.0,Incorrect,Incorrect,0.2950679479399696,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-042,G1A-R5,test,0.0,Incorrect,Incorrect,0.27716578263789415,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-047,G1A-R5,test,0.0,Incorrect,Incorrect,0.05449263850459829,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.3324372770730406,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-058,G1A-R5,test,0.0,Incorrect,Incorrect,0.10986211348790675,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-063,G1A-R5,test,0.0,Incorrect,Incorrect,0.2648783843033016,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-068,G1A-R5,test,0.0,Incorrect,Incorrect,0.5241132751107216,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R5-Roscoff-081,G1A-R5,test,0.0,Incorrect,Incorrect,0.20909122144803405,0.9524302408099174,0,0.6944444444444444,pre+patients
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-020,G1A-R5,test,0.0,Incorrect,Incorrect,0.011890141904586926,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-022,G1A-R5,test,0.0,Incorrect,Incorrect,0.36269881948828697,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-024,G1A-R5,test,0.0,Incorrect,Incorrect,0.03563591721467674,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-025,G1A-R5,test,0.0,Incorrect,Incorrect,0.0879198550246656,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-026,G1A-R5,test,0.0,Incorrect,Incorrect,0.034893998759798706,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-032,G1A-R5,test,0.0,Incorrect,Incorrect,0.011241404805332422,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-037,G1A-R5,test,0.0,Incorrect,Incorrect,0.19120677281171083,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-042,G1A-R5,test,0.0,Incorrect,Incorrect,0.03784578968770802,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-047,G1A-R5,test,0.0,Incorrect,Incorrect,0.06284580659121275,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.14944665227085352,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-058,G1A-R5,test,0.0,Incorrect,Incorrect,0.039720650820527226,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-063,G1A-R5,test,0.0,Incorrect,Incorrect,0.1471628760918975,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-068,G1A-R5,test,0.0,Incorrect,Incorrect,0.36570052057504654,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R5-Roscoff-081,G1A-R5,test,0.0,Incorrect,Incorrect,0.020716366008855402,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-020,G1A-R5,test,0.0,Incorrect,Incorrect,0.011890141904586926,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-022,G1A-R5,test,0.0,Incorrect,Incorrect,0.36269881948828697,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-024,G1A-R5,test,0.0,Incorrect,Incorrect,0.03563591721467674,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-025,G1A-R5,test,0.0,Incorrect,Incorrect,0.0879198550246656,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-026,G1A-R5,test,0.0,Incorrect,Incorrect,0.034893998759798706,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-032,G1A-R5,test,0.0,Incorrect,Incorrect,0.011241404805332422,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-037,G1A-R5,test,0.0,Incorrect,Incorrect,0.19120677281171083,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-042,G1A-R5,test,0.0,Incorrect,Incorrect,0.03784578968770802,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-047,G1A-R5,test,0.0,Incorrect,Incorrect,0.06284580659121275,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.14944665227085352,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-058,G1A-R5,test,0.0,Incorrect,Incorrect,0.039720650820527226,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-063,G1A-R5,test,0.0,Incorrect,Incorrect,0.1471628760918975,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-068,G1A-R5,test,0.0,Incorrect,Incorrect,0.36570052057504654,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R5-Roscoff-081,G1A-R5,test,0.0,Incorrect,Incorrect,0.020716366008855402,0.4282177109271288,0,0.8425925925925926,pre+patients+extra
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.9898307174444199,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-016,G1A-R6,test,1.0,Correct,Correct,0.9886860102415085,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-023,G1A-R6,disputed,,Correct,Incorrect,0.2740324877668172,0.8373340480029583,0,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-043,G1A-R6,test,1.0,Correct,Correct,0.9883199036121368,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-044,G1A-R6,test,1.0,Correct,Correct,0.9856783300638199,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-056,G1A-R6,disputed,,Correct,Incorrect,0.7601329162716866,0.8373340480029583,0,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-057,G1A-R6,test,1.0,Correct,Correct,0.3203539322130382,0.8373340480029583,0,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-078,G1A-R6,test,1.0,Correct,Correct,0.9863914549350739,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-086,G1A-R6,test,1.0,Correct,Correct,0.9896717816591263,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-089,G1A-R6,test,1.0,Correct,Correct,0.9887891560792923,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients,ELK,G1A-ELK-R6-Roscoff-090,G1A-R6,test,1.0,Correct,Correct,0.9877051413059235,0.8373340480029583,1,0.07499999999999998,patients
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.4841238744556904,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-016,G1A-R6,test,1.0,Correct,Correct,0.6092290505766869,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-023,G1A-R6,disputed,,Correct,Incorrect,0.1538748125822167,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-043,G1A-R6,test,1.0,Correct,Correct,0.6119970455765724,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-044,G1A-R6,test,1.0,Correct,Correct,0.608404166996479,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-056,G1A-R6,disputed,,Correct,Incorrect,0.40450539346784353,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-057,G1A-R6,test,1.0,Correct,Correct,0.2565824425109895,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-078,G1A-R6,test,1.0,Correct,Correct,0.5161775052547455,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-086,G1A-R6,test,1.0,Correct,Correct,0.540835078805685,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-089,G1A-R6,test,1.0,Correct,Correct,0.6865956634283066,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn patients+extra,ELK,G1A-ELK-R6-Roscoff-090,G1A-R6,test,1.0,Correct,Correct,0.5233535282313824,0.0630535254967981,1,0.4083333333333333,patients+extra
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.9760820716619492,0.6978093492216431,1,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-016,G1A-R6,test,1.0,Correct,Correct,0.960043415427208,0.6978093492216431,1,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-023,G1A-R6,disputed,,Correct,Incorrect,0.0010775107957670116,0.6978093492216431,0,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-043,G1A-R6,test,1.0,Correct,Correct,0.9989075213670731,0.6978093492216431,1,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-044,G1A-R6,test,1.0,Correct,Correct,0.9981584250926971,0.6978093492216431,1,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-056,G1A-R6,disputed,,Correct,Incorrect,0.012037103224429302,0.6978093492216431,0,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-057,G1A-R6,test,1.0,Correct,Correct,0.00492604847477196,0.6978093492216431,0,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-078,G1A-R6,test,1.0,Correct,Correct,0.9146464765071869,0.6978093492216431,1,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-086,G1A-R6,test,1.0,Correct,Correct,0.5716338101774454,0.6978093492216431,0,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-089,G1A-R6,test,1.0,Correct,Correct,0.9890027493238449,0.6978093492216431,1,0.033333333333333326,pre+patients
+consensus,cnn pre+patients,ELK,G1A-ELK-R6-Roscoff-090,G1A-R6,test,1.0,Correct,Correct,0.9952868521213531,0.6978093492216431,1,0.033333333333333326,pre+patients
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.6175007745623589,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-016,G1A-R6,test,1.0,Correct,Correct,0.7355522513389587,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-023,G1A-R6,disputed,,Correct,Incorrect,0.1401212276541628,0.16727084774538525,0,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-043,G1A-R6,test,1.0,Correct,Correct,0.7792250514030457,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-044,G1A-R6,test,1.0,Correct,Correct,0.7519786953926086,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-056,G1A-R6,disputed,,Correct,Incorrect,0.3547376412898302,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-057,G1A-R6,test,1.0,Correct,Correct,0.05737953432253562,0.16727084774538525,0,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-078,G1A-R6,test,1.0,Correct,Correct,0.6430216953158379,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-086,G1A-R6,test,1.0,Correct,Correct,0.5407573878765106,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-089,G1A-R6,test,1.0,Correct,Correct,0.8384168893098831,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn pre+patients+extra,ELK,G1A-ELK-R6-Roscoff-090,G1A-R6,test,1.0,Correct,Correct,0.6548499390482903,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-006,G1A-R6,test,1.0,Correct,Correct,0.6175007745623589,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-016,G1A-R6,test,1.0,Correct,Correct,0.7355522513389587,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-023,G1A-R6,disputed,,Correct,Incorrect,0.1401212276541628,0.16727084774538525,0,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-043,G1A-R6,test,1.0,Correct,Correct,0.7792250514030457,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-044,G1A-R6,test,1.0,Correct,Correct,0.7519786953926086,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-056,G1A-R6,disputed,,Correct,Incorrect,0.3547376412898302,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-057,G1A-R6,test,1.0,Correct,Correct,0.05737953432253562,0.16727084774538525,0,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-078,G1A-R6,test,1.0,Correct,Correct,0.6430216953158379,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-086,G1A-R6,test,1.0,Correct,Correct,0.5407573878765106,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-089,G1A-R6,test,1.0,Correct,Correct,0.8384168893098831,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn,ELK,G1A-ELK-R6-Roscoff-090,G1A-R6,test,1.0,Correct,Correct,0.6548499390482903,0.16727084774538525,1,0.5416666666666666,pre+patients+extra
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-006,G1A-R1,test,0.0,Incorrect,Incorrect,0.830788716673851,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-012,G1A-R1,test,1.0,Correct,Correct,0.9942264705896378,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-016,G1A-R1,test,0.0,Incorrect,Incorrect,0.6067235004156828,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-018,G1A-R1,test,1.0,Correct,Correct,0.9972320199012756,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-019,G1A-R1,test,0.0,Incorrect,Incorrect,0.18857410503551364,0.5,0,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-020,G1A-R1,test,1.0,Correct,Correct,0.9998292922973633,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-032,G1A-R1,disputed,,Correct,Incorrect,0.9970722049474716,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-055,G1A-R1,test,1.0,Correct,Correct,0.999644547700882,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-059,G1A-R1,disputed,,Correct,Incorrect,0.8743256479501724,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.9998538196086884,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-079,G1A-R1,disputed,,Correct,Incorrect,0.7431693486869335,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-089,G1A-R1,test,1.0,Correct,Correct,0.9966078996658325,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R1-Brest-094,G1A-R1,disputed,,Correct,Incorrect,0.648864608258009,0.5,1,,patients
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-006,G1A-R1,test,0.0,Incorrect,Incorrect,0.1363735516761153,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-012,G1A-R1,test,1.0,Correct,Correct,0.9620682001113892,0.9007498174905777,1,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-016,G1A-R1,test,0.0,Incorrect,Incorrect,0.13998446318146307,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-018,G1A-R1,test,1.0,Correct,Correct,0.8894690573215485,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-019,G1A-R1,test,0.0,Incorrect,Incorrect,0.0008612382052888279,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-020,G1A-R1,test,1.0,Correct,Correct,0.9971033185720444,0.9007498174905777,1,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-032,G1A-R1,disputed,,Correct,Incorrect,0.8505623638629913,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-055,G1A-R1,test,1.0,Correct,Correct,0.9963457137346268,0.9007498174905777,1,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-059,G1A-R1,disputed,,Correct,Incorrect,0.08419423107989132,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.9985219836235046,0.9007498174905777,1,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-079,G1A-R1,disputed,,Correct,Incorrect,0.368081046937732,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-089,G1A-R1,test,1.0,Correct,Correct,0.9490425735712051,0.9007498174905777,1,0.421875,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R1-Brest-094,G1A-R1,disputed,,Correct,Incorrect,0.0041309569496661425,0.9007498174905777,0,0.421875,patients+extra
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-006,G1A-R1,test,0.0,Incorrect,Incorrect,0.7123337313532829,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-012,G1A-R1,test,1.0,Correct,Correct,0.9865631610155106,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-016,G1A-R1,test,0.0,Incorrect,Incorrect,0.49837860465049744,0.5,0,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-018,G1A-R1,test,1.0,Correct,Correct,0.995595708489418,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-019,G1A-R1,test,0.0,Incorrect,Incorrect,0.1580045004375279,0.5,0,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-020,G1A-R1,test,1.0,Correct,Correct,0.999932587146759,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-032,G1A-R1,disputed,,Correct,Incorrect,0.9985487759113312,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-055,G1A-R1,test,1.0,Correct,Correct,0.9998977929353714,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-059,G1A-R1,disputed,,Correct,Incorrect,0.9853666871786118,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.9999589622020721,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-079,G1A-R1,disputed,,Correct,Incorrect,0.6931412238627672,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-089,G1A-R1,test,1.0,Correct,Correct,0.9973278343677521,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R1-Brest-094,G1A-R1,disputed,,Correct,Incorrect,0.46617281809449196,0.5,0,,pre+patients
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-006,G1A-R1,test,0.0,Incorrect,Incorrect,0.029926774150226265,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-012,G1A-R1,test,1.0,Correct,Correct,0.934125617146492,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-016,G1A-R1,test,0.0,Incorrect,Incorrect,0.012836109002819285,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-018,G1A-R1,test,1.0,Correct,Correct,0.8497785031795502,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-019,G1A-R1,test,0.0,Incorrect,Incorrect,0.003892318592988886,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-020,G1A-R1,test,1.0,Correct,Correct,0.9861195534467697,0.9758429899811745,1,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-032,G1A-R1,disputed,,Correct,Incorrect,0.8160850256681442,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-055,G1A-R1,test,1.0,Correct,Correct,0.9877758771181107,0.9758429899811745,1,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-059,G1A-R1,disputed,,Correct,Incorrect,0.06331306816719007,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.9924083054065704,0.9758429899811745,1,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-079,G1A-R1,disputed,,Correct,Incorrect,0.3203374685253948,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-089,G1A-R1,test,1.0,Correct,Correct,0.9421514123678207,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R1-Brest-094,G1A-R1,disputed,,Correct,Incorrect,0.02137877349741757,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-006,G1A-R1,test,0.0,Incorrect,Incorrect,0.029926774150226265,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-012,G1A-R1,test,1.0,Correct,Correct,0.934125617146492,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-016,G1A-R1,test,0.0,Incorrect,Incorrect,0.012836109002819285,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-018,G1A-R1,test,1.0,Correct,Correct,0.8497785031795502,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-019,G1A-R1,test,0.0,Incorrect,Incorrect,0.003892318592988886,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-020,G1A-R1,test,1.0,Correct,Correct,0.9861195534467697,0.9758429899811745,1,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-032,G1A-R1,disputed,,Correct,Incorrect,0.8160850256681442,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-055,G1A-R1,test,1.0,Correct,Correct,0.9877758771181107,0.9758429899811745,1,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-059,G1A-R1,disputed,,Correct,Incorrect,0.06331306816719007,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-073,G1A-R1,test,1.0,Correct,Correct,0.9924083054065704,0.9758429899811745,1,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-079,G1A-R1,disputed,,Correct,Incorrect,0.3203374685253948,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-089,G1A-R1,test,1.0,Correct,Correct,0.9421514123678207,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R1-Brest-094,G1A-R1,disputed,,Correct,Incorrect,0.02137877349741757,0.9758429899811745,0,0.546875,pre+patients+extra
+consensus,cnn patients,RTK,G1A-RTK-R2-Brest-007,G1A-R2,test,1.0,Correct,Correct,0.9980498552322388,0.7172199916094542,1,0.910204081632653,patients
+consensus,cnn patients,RTK,G1A-RTK-R2-Brest-093,G1A-R2,test,1.0,Correct,Correct,0.9979981184005737,0.7172199916094542,1,0.910204081632653,patients
+consensus,cnn patients,RTK,G1A-RTK-R2-Brest-097,G1A-R2,test,1.0,Correct,Correct,0.9987235069274902,0.7172199916094542,1,0.910204081632653,patients
+consensus,cnn patients+extra,RTK,G1A-RTK-R2-Brest-007,G1A-R2,test,1.0,Correct,Correct,0.9772788733243942,0.47250762791372836,1,1.0,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R2-Brest-093,G1A-R2,test,1.0,Correct,Correct,0.9783145785331726,0.47250762791372836,1,1.0,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R2-Brest-097,G1A-R2,test,1.0,Correct,Correct,0.9871457517147064,0.47250762791372836,1,1.0,patients+extra
+consensus,cnn pre+patients,RTK,G1A-RTK-R2-Brest-007,G1A-R2,test,1.0,Correct,Correct,0.9984074532985687,0.967752493917942,1,0.9551020408163267,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R2-Brest-093,G1A-R2,test,1.0,Correct,Correct,0.9969594925642014,0.967752493917942,1,0.9551020408163267,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R2-Brest-097,G1A-R2,test,1.0,Correct,Correct,0.9958972930908203,0.967752493917942,1,0.9551020408163267,pre+patients
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R2-Brest-007,G1A-R2,test,1.0,Correct,Correct,0.9898471087217331,0.705126604763791,1,0.946938775510204,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R2-Brest-093,G1A-R2,test,1.0,Correct,Correct,0.9912283569574356,0.705126604763791,1,0.946938775510204,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R2-Brest-097,G1A-R2,test,1.0,Correct,Correct,0.9920533895492554,0.705126604763791,1,0.946938775510204,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R2-Brest-007,G1A-R2,test,1.0,Correct,Correct,0.9772788733243942,0.47250762791372836,1,1.0,patients+extra
+consensus,cnn,RTK,G1A-RTK-R2-Brest-093,G1A-R2,test,1.0,Correct,Correct,0.9783145785331726,0.47250762791372836,1,1.0,patients+extra
+consensus,cnn,RTK,G1A-RTK-R2-Brest-097,G1A-R2,test,1.0,Correct,Correct,0.9871457517147064,0.47250762791372836,1,1.0,patients+extra
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-009,G1A-R3,test,0.0,Incorrect,Incorrect,0.3916319590061903,0.5,0,,patients
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-029,G1A-R3,test,0.0,Incorrect,Incorrect,0.4881115460302681,0.5,0,,patients
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-057,G1A-R3,disputed,,Correct,Incorrect,0.36632325244136155,0.5,0,,patients
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.9786649644374847,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.793629901483655,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-078,G1A-R3,disputed,,Correct,Incorrect,0.9964086711406708,0.5,1,,patients
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.19229198480024934,0.5,0,,patients
+consensus,cnn patients,RTK,G1A-RTK-R3-Brest-101,G1A-R3,test,0.0,Incorrect,Incorrect,0.7614665701985359,0.5,1,,patients
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-009,G1A-R3,test,0.0,Incorrect,Incorrect,0.16265081940218806,0.7522915828740224,0,0.9035087719298245,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-029,G1A-R3,test,0.0,Incorrect,Incorrect,0.5227386504411697,0.7522915828740224,0,0.9035087719298245,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-057,G1A-R3,disputed,,Correct,Incorrect,0.2687510559335351,0.7522915828740224,0,0.9035087719298245,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.9885585904121399,0.7522915828740224,1,0.9035087719298245,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.6523756477981806,0.7522915828740224,0,0.9035087719298245,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-078,G1A-R3,disputed,,Correct,Incorrect,0.9974751621484756,0.7522915828740224,1,0.9035087719298245,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.1268181554041803,0.7522915828740224,0,0.9035087719298245,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R3-Brest-101,G1A-R3,test,0.0,Incorrect,Incorrect,0.7566928900778294,0.7522915828740224,1,0.9035087719298245,patients+extra
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-009,G1A-R3,test,0.0,Incorrect,Incorrect,0.3268989234347828,0.5,0,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-029,G1A-R3,test,0.0,Incorrect,Incorrect,0.48675039410591125,0.5,0,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-057,G1A-R3,disputed,,Correct,Incorrect,0.46221712976694107,0.5,0,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.9893520623445511,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.932144045829773,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-078,G1A-R3,disputed,,Correct,Incorrect,0.9973776638507843,0.5,1,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.3627789802849293,0.5,0,,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R3-Brest-101,G1A-R3,test,0.0,Incorrect,Incorrect,0.8664117455482483,0.5,1,,pre+patients
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-009,G1A-R3,test,0.0,Incorrect,Incorrect,0.25792296044528484,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-029,G1A-R3,test,0.0,Incorrect,Incorrect,0.5695085451006889,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-057,G1A-R3,disputed,,Correct,Incorrect,0.5480513125658035,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.9805472642183304,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.8848011344671249,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-078,G1A-R3,disputed,,Correct,Incorrect,0.9852549731731415,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.29487689677625895,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R3-Brest-101,G1A-R3,test,0.0,Incorrect,Incorrect,0.8299197554588318,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-009,G1A-R3,test,0.0,Incorrect,Incorrect,0.25792296044528484,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-029,G1A-R3,test,0.0,Incorrect,Incorrect,0.5695085451006889,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-057,G1A-R3,disputed,,Correct,Incorrect,0.5480513125658035,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-061,G1A-R3,disputed,,Correct,Incorrect,0.9805472642183304,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-066,G1A-R3,test,0.0,Incorrect,Incorrect,0.8848011344671249,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-078,G1A-R3,disputed,,Correct,Incorrect,0.9852549731731415,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-083,G1A-R3,disputed,,Correct,Incorrect,0.29487689677625895,0.5993549940176308,0,0.9912280701754387,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R3-Brest-101,G1A-R3,test,0.0,Incorrect,Incorrect,0.8299197554588318,0.5993549940176308,1,0.9912280701754387,pre+patients+extra
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-003,G1A-R4,test,1.0,Correct,Correct,0.6511923894286156,0.8799206167459488,0,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-014,G1A-R4,test,1.0,Correct,Correct,0.9948121160268784,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-017,G1A-R4,test,1.0,Correct,Correct,0.9870558679103851,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-022,G1A-R4,test,1.0,Correct,Correct,0.9951799809932709,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-031,G1A-R4,test,1.0,Correct,Correct,0.9970091730356216,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-051,G1A-R4,disputed,,Correct,Incorrect,0.9932749569416046,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-065,G1A-R4,test,1.0,Correct,Correct,0.9603441208600998,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-080,G1A-R4,test,1.0,Correct,Correct,0.9341292679309845,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.9109399169683456,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-086,G1A-R4,test,1.0,Correct,Correct,0.9988121390342712,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.9885078221559525,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-090,G1A-R4,test,1.0,Correct,Correct,0.9381184279918671,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-091,G1A-R4,test,1.0,Correct,Correct,0.9935394674539566,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients,RTK,G1A-RTK-R4-Roscoff-096,G1A-R4,test,1.0,Correct,Correct,0.9987395256757736,0.8799206167459488,1,0.8285714285714286,patients
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-003,G1A-R4,test,1.0,Correct,Correct,0.8256480172276497,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-014,G1A-R4,test,1.0,Correct,Correct,0.997695803642273,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-017,G1A-R4,test,1.0,Correct,Correct,0.9582881033420563,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-022,G1A-R4,test,1.0,Correct,Correct,0.9984203428030014,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-031,G1A-R4,test,1.0,Correct,Correct,0.9970928579568863,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-051,G1A-R4,disputed,,Correct,Incorrect,0.9996669441461563,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-065,G1A-R4,test,1.0,Correct,Correct,0.916283056139946,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-080,G1A-R4,test,1.0,Correct,Correct,0.9987148344516754,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.9903893619775772,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-086,G1A-R4,test,1.0,Correct,Correct,0.9986820816993713,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.9959089756011963,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-090,G1A-R4,test,1.0,Correct,Correct,0.8149166628718376,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-091,G1A-R4,test,1.0,Correct,Correct,0.9919826686382294,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R4-Roscoff-096,G1A-R4,test,1.0,Correct,Correct,0.9982220381498337,0.4863586293067783,1,0.9199999999999999,patients+extra
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-003,G1A-R4,test,1.0,Correct,Correct,0.8052716851234436,0.9819215834140778,0,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-014,G1A-R4,test,1.0,Correct,Correct,0.9993413984775543,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-017,G1A-R4,test,1.0,Correct,Correct,0.9979507029056549,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-022,G1A-R4,test,1.0,Correct,Correct,0.991645336151123,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-031,G1A-R4,test,1.0,Correct,Correct,0.9994572252035141,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-051,G1A-R4,disputed,,Correct,Incorrect,0.9991839975118637,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-065,G1A-R4,test,1.0,Correct,Correct,0.9966172426939011,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-080,G1A-R4,test,1.0,Correct,Correct,0.9599752575159073,0.9819215834140778,0,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.8812450468540192,0.9819215834140778,0,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-086,G1A-R4,test,1.0,Correct,Correct,0.9997738748788834,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.9981007128953934,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-090,G1A-R4,test,1.0,Correct,Correct,0.9937247782945633,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-091,G1A-R4,test,1.0,Correct,Correct,0.999046728014946,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R4-Roscoff-096,G1A-R4,test,1.0,Correct,Correct,0.9999252408742905,0.9819215834140778,1,0.9314285714285714,pre+patients
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-003,G1A-R4,test,1.0,Correct,Correct,0.7557355500757694,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-014,G1A-R4,test,1.0,Correct,Correct,0.99686698615551,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-017,G1A-R4,test,1.0,Correct,Correct,0.9953680634498596,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-022,G1A-R4,test,1.0,Correct,Correct,0.9965250492095947,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-031,G1A-R4,test,1.0,Correct,Correct,0.9968792796134949,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-051,G1A-R4,disputed,,Correct,Incorrect,0.9959153085947037,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-065,G1A-R4,test,1.0,Correct,Correct,0.5436231335625052,0.6867785602807999,0,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-080,G1A-R4,test,1.0,Correct,Correct,0.9911865890026093,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.9914125055074692,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-086,G1A-R4,test,1.0,Correct,Correct,0.9953051954507828,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.9950574040412903,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-090,G1A-R4,test,1.0,Correct,Correct,0.6193687990307808,0.6867785602807999,0,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-091,G1A-R4,test,1.0,Correct,Correct,0.9961925745010376,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R4-Roscoff-096,G1A-R4,test,1.0,Correct,Correct,0.9909650534391403,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-003,G1A-R4,test,1.0,Correct,Correct,0.7557355500757694,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-014,G1A-R4,test,1.0,Correct,Correct,0.99686698615551,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-017,G1A-R4,test,1.0,Correct,Correct,0.9953680634498596,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-022,G1A-R4,test,1.0,Correct,Correct,0.9965250492095947,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-031,G1A-R4,test,1.0,Correct,Correct,0.9968792796134949,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-051,G1A-R4,disputed,,Correct,Incorrect,0.9959153085947037,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-065,G1A-R4,test,1.0,Correct,Correct,0.5436231335625052,0.6867785602807999,0,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-080,G1A-R4,test,1.0,Correct,Correct,0.9911865890026093,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-081,G1A-R4,test,1.0,Correct,Correct,0.9914125055074692,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-086,G1A-R4,test,1.0,Correct,Correct,0.9953051954507828,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-087,G1A-R4,test,1.0,Correct,Correct,0.9950574040412903,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-090,G1A-R4,test,1.0,Correct,Correct,0.6193687990307808,0.6867785602807999,0,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-091,G1A-R4,test,1.0,Correct,Correct,0.9961925745010376,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R4-Roscoff-096,G1A-R4,test,1.0,Correct,Correct,0.9909650534391403,0.6867785602807999,1,0.9942857142857143,pre+patients+extra
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-008,G1A-R5,test,1.0,Correct,Correct,0.9949527829885483,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-023,G1A-R5,disputed,,Correct,Incorrect,0.7182994708418846,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.9996015429496765,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-034,G1A-R5,disputed,,Correct,Incorrect,0.9937414973974228,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.9577873349189758,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-054,G1A-R5,disputed,,Correct,Incorrect,0.9997707009315491,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.9917915016412735,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-060,G1A-R5,test,1.0,Correct,Correct,0.9993162155151367,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-064,G1A-R5,test,1.0,Correct,Correct,0.5963470698334277,0.631942066247575,0,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-076,G1A-R5,disputed,,Correct,Incorrect,0.6981540098786354,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-088,G1A-R5,test,1.0,Correct,Correct,0.9993143975734711,0.631942066247575,1,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-098,G1A-R5,disputed,,Correct,Incorrect,0.5386930837994441,0.631942066247575,0,0.9177489177489178,patients
+consensus,cnn patients,RTK,G1A-RTK-R5-Roscoff-099,G1A-R5,disputed,,Correct,Incorrect,0.06445010082097724,0.631942066247575,0,0.9177489177489178,patients
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-008,G1A-R5,test,1.0,Correct,Correct,0.8247514069080353,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-023,G1A-R5,disputed,,Correct,Incorrect,0.5724656544625759,0.6106123819481581,0,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.897816851735115,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-034,G1A-R5,disputed,,Correct,Incorrect,0.9331678599119186,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.8736915588378906,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-054,G1A-R5,disputed,,Correct,Incorrect,0.9910522550344467,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.9790592193603516,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-060,G1A-R5,test,1.0,Correct,Correct,0.9857095777988434,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-064,G1A-R5,test,1.0,Correct,Correct,0.8573234379291534,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-076,G1A-R5,disputed,,Correct,Incorrect,0.617304403334856,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-088,G1A-R5,test,1.0,Correct,Correct,0.9854365289211273,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-098,G1A-R5,disputed,,Correct,Incorrect,0.9365230649709702,0.6106123819481581,1,0.9047619047619048,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R5-Roscoff-099,G1A-R5,disputed,,Correct,Incorrect,0.23956886469386518,0.6106123819481581,0,0.9047619047619048,patients+extra
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-008,G1A-R5,test,1.0,Correct,Correct,0.9997984766960144,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-023,G1A-R5,disputed,,Correct,Incorrect,0.5797312650829554,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.9999881237745285,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-034,G1A-R5,disputed,,Correct,Incorrect,0.9983466565608978,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.9986051172018051,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-054,G1A-R5,disputed,,Correct,Incorrect,0.9999975860118866,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.9992689192295074,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-060,G1A-R5,test,1.0,Correct,Correct,0.9999838620424271,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-064,G1A-R5,test,1.0,Correct,Correct,0.8404560089111328,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-076,G1A-R5,disputed,,Correct,Incorrect,0.7231953889131546,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-088,G1A-R5,test,1.0,Correct,Correct,0.9999936372041702,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-098,G1A-R5,disputed,,Correct,Incorrect,0.7783955708146095,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R5-Roscoff-099,G1A-R5,disputed,,Correct,Incorrect,0.2792224641889334,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-008,G1A-R5,test,1.0,Correct,Correct,0.8020844161510468,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-023,G1A-R5,disputed,,Correct,Incorrect,0.5276397466659546,0.7848348245024681,0,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.9502135068178177,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-034,G1A-R5,disputed,,Correct,Incorrect,0.955994725227356,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.820306770503521,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-054,G1A-R5,disputed,,Correct,Incorrect,0.9943267405033112,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.9749867767095566,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-060,G1A-R5,test,1.0,Correct,Correct,0.9895062744617462,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-064,G1A-R5,test,1.0,Correct,Correct,0.677364882081747,0.7848348245024681,0,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-076,G1A-R5,disputed,,Correct,Incorrect,0.4308092708233744,0.7848348245024681,0,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-088,G1A-R5,test,1.0,Correct,Correct,0.9931962788105011,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-098,G1A-R5,disputed,,Correct,Incorrect,0.9051872789859772,0.7848348245024681,1,0.922077922077922,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R5-Roscoff-099,G1A-R5,disputed,,Correct,Incorrect,0.08423649077303708,0.7848348245024681,0,0.922077922077922,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-008,G1A-R5,test,1.0,Correct,Correct,0.9997984766960144,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-023,G1A-R5,disputed,,Correct,Incorrect,0.5797312650829554,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-028,G1A-R5,disputed,,Correct,Incorrect,0.9999881237745285,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-034,G1A-R5,disputed,,Correct,Incorrect,0.9983466565608978,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-053,G1A-R5,disputed,,Correct,Incorrect,0.9986051172018051,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-054,G1A-R5,disputed,,Correct,Incorrect,0.9999975860118866,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-058,G1A-R5,test,1.0,Correct,Correct,0.9992689192295074,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-060,G1A-R5,test,1.0,Correct,Correct,0.9999838620424271,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-064,G1A-R5,test,1.0,Correct,Correct,0.8404560089111328,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-076,G1A-R5,disputed,,Correct,Incorrect,0.7231953889131546,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-088,G1A-R5,test,1.0,Correct,Correct,0.9999936372041702,0.9616030380129814,1,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-098,G1A-R5,disputed,,Correct,Incorrect,0.7783955708146095,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn,RTK,G1A-RTK-R5-Roscoff-099,G1A-R5,disputed,,Correct,Incorrect,0.2792224641889334,0.9616030380129814,0,0.9696969696969697,pre+patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-001,G1A-R6,test,1.0,Correct,Correct,0.8956298977136612,0.9545883387327194,0,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-002,G1A-R6,test,1.0,Correct,Correct,0.927332878112793,0.9545883387327194,0,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-011,G1A-R6,test,1.0,Correct,Correct,0.9970214664936066,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-013,G1A-R6,test,1.0,Correct,Correct,0.40021999552845955,0.9545883387327194,0,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9990281909704208,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-037,G1A-R6,test,1.0,Correct,Correct,0.9983226656913757,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-040,G1A-R6,test,1.0,Correct,Correct,0.9988825917243958,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-045,G1A-R6,disputed,,Correct,Incorrect,0.5655713696032763,0.9545883387327194,0,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-048,G1A-R6,disputed,,Correct,Incorrect,0.995588019490242,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-056,G1A-R6,test,1.0,Correct,Correct,0.963819295167923,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-068,G1A-R6,test,1.0,Correct,Correct,0.9995875507593155,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.4857623316347599,0.9545883387327194,0,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-070,G1A-R6,test,1.0,Correct,Correct,0.9978098422288895,0.9545883387327194,1,0.8941798941798942,patients
+consensus,cnn patients,RTK,G1A-RTK-R6-Roscoff-075,G1A-R6,test,1.0,Correct,Correct,0.8773606866598129,0.9545883387327194,0,0.8941798941798942,patients
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-001,G1A-R6,test,1.0,Correct,Correct,0.1544164913939312,0.6576094676274806,0,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-002,G1A-R6,test,1.0,Correct,Correct,0.7504294216632843,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-011,G1A-R6,test,1.0,Correct,Correct,0.7933689597994089,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-013,G1A-R6,test,1.0,Correct,Correct,0.5880859568715096,0.6576094676274806,0,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9605890214443207,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-037,G1A-R6,test,1.0,Correct,Correct,0.9944912493228912,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-040,G1A-R6,test,1.0,Correct,Correct,0.988693580031395,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-045,G1A-R6,disputed,,Correct,Incorrect,0.28586472012102604,0.6576094676274806,0,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-048,G1A-R6,disputed,,Correct,Incorrect,0.8014675378799438,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-056,G1A-R6,test,1.0,Correct,Correct,0.24686327087692916,0.6576094676274806,0,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-068,G1A-R6,test,1.0,Correct,Correct,0.9743038415908813,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.6188384518027306,0.6576094676274806,0,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-070,G1A-R6,test,1.0,Correct,Correct,0.993451401591301,0.6576094676274806,1,0.9682539682539681,patients+extra
+consensus,cnn patients+extra,RTK,G1A-RTK-R6-Roscoff-075,G1A-R6,test,1.0,Correct,Correct,0.3146372619085014,0.6576094676274806,0,0.9682539682539681,patients+extra
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-001,G1A-R6,test,1.0,Correct,Correct,0.9726031273603439,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-002,G1A-R6,test,1.0,Correct,Correct,0.9979316145181656,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-011,G1A-R6,test,1.0,Correct,Correct,0.9988427311182022,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-013,G1A-R6,test,1.0,Correct,Correct,0.8725112304091454,0.923789955675602,0,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9997726231813431,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-037,G1A-R6,test,1.0,Correct,Correct,0.9997982233762741,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-040,G1A-R6,test,1.0,Correct,Correct,0.9997593760490417,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-045,G1A-R6,disputed,,Correct,Incorrect,0.9711423218250275,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-048,G1A-R6,disputed,,Correct,Incorrect,0.999565452337265,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-056,G1A-R6,test,1.0,Correct,Correct,0.9959857910871506,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-068,G1A-R6,test,1.0,Correct,Correct,0.999893844127655,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.9584891647100449,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-070,G1A-R6,test,1.0,Correct,Correct,0.999850794672966,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients,RTK,G1A-RTK-R6-Roscoff-075,G1A-R6,test,1.0,Correct,Correct,0.9894775599241257,0.923789955675602,1,0.9259259259259258,pre+patients
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-001,G1A-R6,test,1.0,Correct,Correct,0.6435375064611435,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-002,G1A-R6,test,1.0,Correct,Correct,0.9168555736541748,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-011,G1A-R6,test,1.0,Correct,Correct,0.9373126029968262,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-013,G1A-R6,test,1.0,Correct,Correct,0.9208497852087021,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9720899611711502,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-037,G1A-R6,test,1.0,Correct,Correct,0.9883785992860794,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-040,G1A-R6,test,1.0,Correct,Correct,0.9937682151794434,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-045,G1A-R6,disputed,,Correct,Incorrect,0.788146086037159,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-048,G1A-R6,disputed,,Correct,Incorrect,0.6218170378124341,0.6371629890054464,0,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-056,G1A-R6,test,1.0,Correct,Correct,0.7680894359946251,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-068,G1A-R6,test,1.0,Correct,Correct,0.9862942695617676,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.8642812371253967,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-070,G1A-R6,test,1.0,Correct,Correct,0.9937301874160767,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn pre+patients+extra,RTK,G1A-RTK-R6-Roscoff-075,G1A-R6,test,1.0,Correct,Correct,0.7075636722147465,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-001,G1A-R6,test,1.0,Correct,Correct,0.6435375064611435,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-002,G1A-R6,test,1.0,Correct,Correct,0.9168555736541748,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-011,G1A-R6,test,1.0,Correct,Correct,0.9373126029968262,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-013,G1A-R6,test,1.0,Correct,Correct,0.9208497852087021,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-027,G1A-R6,disputed,,Correct,Incorrect,0.9720899611711502,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-037,G1A-R6,test,1.0,Correct,Correct,0.9883785992860794,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-040,G1A-R6,test,1.0,Correct,Correct,0.9937682151794434,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-045,G1A-R6,disputed,,Correct,Incorrect,0.788146086037159,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-048,G1A-R6,disputed,,Correct,Incorrect,0.6218170378124341,0.6371629890054464,0,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-056,G1A-R6,test,1.0,Correct,Correct,0.7680894359946251,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-068,G1A-R6,test,1.0,Correct,Correct,0.9862942695617676,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-069,G1A-R6,test,1.0,Correct,Correct,0.8642812371253967,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-070,G1A-R6,test,1.0,Correct,Correct,0.9937301874160767,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
+consensus,cnn,RTK,G1A-RTK-R6-Roscoff-075,G1A-R6,test,1.0,Correct,Correct,0.7075636722147465,0.6371629890054464,1,0.9682539682539684,pre+patients+extra
