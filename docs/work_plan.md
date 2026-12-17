@@ -121,6 +121,13 @@ the version 5 skeletons).
   Not G1B (audit N9).
 - Same checks as Phase 4: frame counts, missing frames, patient lock-on.
 
-## Phase 12 — CNN — next
-- Train on the allowed groups, test on unseen group1A patients; compare with 0.79 and the old CNN.
-- Use of group3 / group2A / pre-training chosen by the inner loop on training patients only.
+## Phase 12 — CNN — design fixed 2026-12-18, before any patient was scored
+- `src/cnn.py`: one small CNN for the three exercises, 19 signals per execution. Only the group3 actors were used
+  to try it out (`--dev`, AUC on an unseen actor: CTK .96, ELK .86, RTK .97). Nothing was tuned after that.
+- Four training versions: group1A patients only; with group3 and group2A; each with and without pre-training on
+  unlabelled movements (group2B, group2A, group3; never group1A). Test: unseen group1A patients, 6 folds.
+- The inner loop (training patients only) chooses the version, the training steps and the threshold. The result is
+  the row `cnn`, whatever it is; the four versions are shown only to explain it.
+- `selected+cnn`: the present automatic choice with the CNN as one more candidate. Compared with 0.79.
+- Seed set 0 is the result. Seed sets 1 and 2 only show how much it depends on chance.
+- The final system changes only where the training patients prefer the CNN, never because of its test score.
