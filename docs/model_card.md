@@ -1,6 +1,6 @@
 # Model card: correct or incorrect low back pain exercises from a normal camera
 
-Date: 2026-12-16 (skeletons extracted again with extractor version 5, models retrained; first version 2026-12-14). Files: `models/keraal_final.joblib` (all six patients) and
+Date: 2026-12-18 (models now also trained on the healthy groups; skeletons of extractor version 5; first version 2026-12-14). Files: `models/keraal_final.joblib` (all six patients) and
 `models/without_<patient>.joblib` (the same without one patient, for trying the demo on that patient).
 
 ## What it does
@@ -23,13 +23,15 @@ exercise -> error rules -> message.
 ## The models
 
 For each exercise, the model type that did best in cross-validation inside the training patients is
-used. No type was picked by looking at test results. With all six patients this gives:
+used, and each type may be trained on the patients alone or together with the healthy people of
+group3 and group2A (`config.FINAL_MODEL = "selected+extra"`). No type was picked by looking at test
+results. With all six patients this gives:
 
-| exercise | model in `keraal_final.joblib` | uses |
-|---|---|---|
-| CTK | random forest | all measurements of both executions, including speed and duration |
-| ELK | one limit | largest side lean |
-| RTK | logistic regression | narrowing of the shoulder line and shortening of the arms in the picture (both show how far the torso turns), wrist height, tilt of the hips |
+| exercise | model in `keraal_final.joblib` | trained on | uses |
+|---|---|---|---|
+| CTK | random forest | patients + healthy people | all measurements of both executions, including speed and duration |
+| ELK | one limit | patients + healthy people | largest side lean |
+| RTK | logistic regression | patients only | narrowing of the shoulder line and shortening of the arms in the picture (both show how far the torso turns), wrist height, tilt of the hips |
 
 Lengths are measured in torso lengths **as seen in the picture**. BlazePose depth is not used for size:
 with it, one patient's shoulder width differed by 23% between recordings, without it by 5%. Depth does
@@ -49,26 +51,32 @@ recording. The model is trained on the 168 recordings both call correct or both 
 Not used for training: 52 recordings the physicians disagree on and 30 that at least one of them calls
 incomplete or motionless.
 
-## Results on unseen patients
+Added for CTK and ELK (and wherever the training patients choose it): group3, 3 healthy people acting out each
+error and correct movements (539 recordings, 135 correct), and group2A, 6 healthy adults rated by the physicians
+(43 recordings). Inside each group correct and incorrect weigh the same, so the group says nothing about the label;
+group3 as a whole weighs at most as much as the patients. They are never tested.
 
-Before the new skeletons the same table read 0.71 / 0.84 / 0.83, average 0.79: no real change. 35 of the 250
-group1A skeletons changed, mostly by less than 1% of the torso length.
+## Results on unseen patients
 
 Leave-one-patient-out: each patient is judged by a model trained, and chosen, on the other five.
 Balanced accuracy, 0.50 = guessing. Brackets: 95% interval from drawing patients with replacement.
 
 | | CTK | ELK | RTK | average |
 |---|---|---|---|---|
-| this system | 0.69 [0.47-0.94] | 0.85 [0.44-0.98] | 0.83 [0.71-0.99] | **0.79 [0.59-0.94]** |
+| this system | 0.75 [0.54-0.96] | 0.89 [0.47-1.00] | 0.95 [0.83-1.00] | **0.86 [0.74-0.94]** |
+| the same, patients only (until 2026-12-18) | 0.69 [0.47-0.94] | 0.85 [0.44-0.98] | 0.83 [0.71-0.99] | 0.79 [0.59-0.94] |
 | always the more common answer | 0.37 | 0.50 | 0.50 | 0.46 |
 
-Some single model types score higher in the comparison (random forest 0.86). They are not quoted as the
+The gain from the healthy groups is +0.07 [-0.01 to +0.19]: probably real, not proven. Most of it comes from few
+recordings (ELK R2: 1; RTK R3: 4; CTK R4: 14). It was tested with a design fixed before any patient was scored
+(`results/extra_summary.md`). This 0.86 is **not** the withdrawn 0.86 of 2026-12-14, which came from errors since
+fixed. Some single model types score higher in the comparison. They are not quoted as the
 result, because choosing one for that reason would be choosing on the test patients. The figure may still
 be slightly high: some measurement settings were chosen with all six patients in view (see Limits).
 
 **Good against bad from the same patient.** Of all pairs of one correct and one incorrect recording of the
 same patient, how often does the correct one score higher (0.50 = guessing)? This cannot be explained by
-differences between patients.
+differences between patients. (The same for the system with and without the healthy groups.)
 
 | | pairs | patients | correct one scores higher |
 |---|---|---|---|
@@ -95,18 +103,13 @@ on the training patients. Design fixed before any patient was scored. `results/c
 | | CTK | ELK | RTK | average |
 |---|---|---|---|---|
 | CNN | 0.76 [0.68-0.87] | 0.78 [0.39-0.92] | 0.78 [0.67-0.94] | 0.77 [0.60-0.89] |
-| this system | 0.69 | 0.85 | 0.83 | 0.79 |
+| the system then (patients only) | 0.69 | 0.85 | 0.83 | 0.79 |
+| this system (with healthy groups) | 0.75 | 0.89 | 0.95 | 0.86 |
 
 Not better (difference -0.02 [-0.08 to +0.05]), and less stable: with other random seeds 0.77 and 0.71. It is
 better on CTK, mainly patient R2 (0.67 against 0.08), and worse on ELK and RTK. Over all six patients the
-present models rank recordings better in every exercise, so the saved models stay as they are. The healthy groups
+present models rank recordings better in every exercise, so it is not used. The healthy groups
 clearly help the CNN (+0.10 to +0.16 against the patients alone); pre-training on unlabelled movements does not.
-
-**Healthy groups added to the present models (Phase 13, 2026-12-18).** Same model types, trained on the other five
-patients plus group3 and group2A; the training patients choose between with and without. `results/extra_summary.md`.
-Average 0.86 [0.74-0.94] (CTK 0.75, ELK 0.89, RTK 0.95) against 0.79; difference +0.07 [-0.01 to +0.19], so
-probably better but not proven. Most of the gain comes from a few recordings (ELK R2: 1; RTK R3: 4; CTK R4: 14).
-Not the withdrawn 0.86 of 2026-12-14: that came from errors since fixed. The saved models do not use it yet.
 
 Error messages (physician A's error types, unseen patients):
 
@@ -129,8 +132,8 @@ Full tables: `results/evaluation_summary.md`, `results/feedback_summary.md`, `re
   same label. This is strongest for ELK: it mostly tests whether the patients who lean are told apart
   from those who do not, not whether good and bad tries of one person are told apart.
 - **The physicians disagree** on correct or incorrect in 52 of 220 complete recordings. No model can
-  be more certain than its labels. On those recordings this system sides with physician A in 54% and
-  with the stricter physician B in 46%.
+  be more certain than its labels. On those recordings this system sides with physician A in 62% and
+  with the stricter physician B in 38%.
 - **Whole patients can go wrong.** For CTK, 11 of the 12 recordings of patient R2 are misjudged when the
   system has not seen that patient: incorrect movements are called correct. The skeletons are not the
   cause (the Kinect shows the same movement). This patient opens the elbows too wide, an error the other
@@ -144,9 +147,10 @@ Full tables: `results/evaluation_summary.md`, `results/feedback_summary.md`, `re
   motionless, 12 are told so, mostly as a note that one side was cut short. Of the other 9, 4 are called
   incorrect and 5 correct. The note also appears on 6 of the 38 correct RTK and 1 of the 12 correct ELK
   recordings, so it does not change the verdict. It is off for CTK (no examples).
-- **Live camera.** Tested with a simulated camera (same verdict and score as the video), not a real one.
+- **Live camera.** Tested on 2026-12-18 with a simulated camera (a dataset video played in real time at
+  1280x720): the same verdicts as the video file, scores within 0.08. Not yet with a real webcam.
 - **Demo.** Run on 18 recordings (one per patient and exercise, model without that patient), it agrees with
-  the physicians on 14. Its scores match the main analysis within 0.02 (repeated on 2026-12-16).
+  the physicians on 15 (14 before the healthy groups). Its scores match the main analysis within 0.01 (2026-12-18).
 - **Filming.** All training videos show one seated patient from the front at about the same distance,
   480x360 pixels, with a blurred face. Other views, standing patients or wide clothes are untested.
 - No new patients, other hospitals or healthy people were tested.

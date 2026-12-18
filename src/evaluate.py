@@ -44,7 +44,11 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-from config import EXERCISES, FINAL_MODEL, LABEL_POLICY, PROCESSED, RESULTS, SEED
+from config import EXERCISES, LABEL_POLICY, PROCESSED, RESULTS, SEED
+from config import FINAL_MODEL as _FINAL
+
+# this script tests group1A-only models; with healthy groups (selected+extra) see extra_data.py
+FINAL_MODEL = "selected" if _FINAL == "selected+extra" else _FINAL
 from features import clinical_columns
 from preprocess_skeletons import resample
 from train_baselines import dtw_batch, signals

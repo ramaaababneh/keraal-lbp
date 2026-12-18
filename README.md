@@ -35,8 +35,24 @@ The result is printed and saved in `demo_output` as a video with the skeleton dr
 
 - `--skeleton-only` hides the person in the saved video.
 - `--camera 0` records from a camera. You get 8 seconds to sit down (`--countdown`), and recording stops
-  after 60 seconds (`--seconds`) or when you press q. Tested with a simulated camera only, because the
-  development PC has none.
+  after 60 seconds (`--seconds`) or when you press q. Then it takes about a minute to judge.
+  Tested with a simulated camera (a dataset video played in real time at webcam size): same verdicts as
+  the video file. Not yet tested with a real webcam.
+
+### Using a webcam
+
+```
+.venv\Scripts\python.exe src/demo.py --exercise CTK --camera 0
+```
+
+- `0` is the built-in camera; try `1` for a USB webcam. "Cannot open camera" means another program
+  (Teams, Zoom, the Camera app) is using it, or Windows blocks camera access for desktop apps
+  (Settings > Privacy > Camera).
+- Put the camera at chest height, 2 to 3 m away, so that you are seen from the head to the hips with
+  both arms stretched out to the sides. Good light from the front, nobody else in the picture.
+- Sit down during the countdown, do the exercise twice (CTK: open the arms twice; ELK and RTK: one
+  side, then the other), then press q. Each execution should take a few seconds; at least 6 s in all.
+- The window shows the camera as a mirror; this does not affect the result.
 
 ## Check this copy
 
@@ -53,8 +69,8 @@ exactly the reported scores.
 .venv\Scripts\python.exe src/run_all.py --from preprocess_skeletons
 ```
 
-starts from the extracted skeletons. Without `--from`, it starts from the original recordings, which
-must be in `data/raw/group1A` (from the Keraal website; not included in shared copies). Extracting the
+starts from the extracted skeletons (all groups, in `data/extracted`). Without `--from`, it starts from the
+original recordings, which must be in `data/raw` (from the Keraal website; not included in shared copies). Extracting the
 skeletons then takes several hours and can be stopped and resumed.
 
 ## What is where
@@ -64,6 +80,6 @@ skeletons then takes several hours and can be stopped and resumed.
 | `src` | all scripts; shared settings are in `src/config.py` |
 | `data/extracted` | our skeletons, one file per recording |
 | `data/processed` | ratings, patient folds and cleaned skeletons |
-| `results` | accuracy tables (`evaluation_summary.md`, `feedback_summary.md`) and figures |
+| `results` | accuracy tables (`extra_summary.md`: the final system; `evaluation_summary.md`, `feedback_summary.md`, `cnn_summary.md`) and figures |
 | `models` | the final model, and six versions that each leave one patient out |
 | `docs` | progress report, model card, starting audit and work plan |

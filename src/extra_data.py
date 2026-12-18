@@ -24,12 +24,11 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from config import EXERCISES, LABEL_POLICY, PROCESSED, RESULTS
+from config import EXERCISES, EXTRA_GROUPS, LABEL_POLICY, PROCESSED, RESULTS
 from evaluate import (META, POLICIES, ClinicalRule, Sklearn, boosting, forest, logreg, summarise, svm, table)
 from features import clinical_columns, recording_features
 from preprocess_skeletons import clean, load_blazepose
 
-EXTRA_GROUPS = ["G3", "G2A"]
 
 
 # ------------------------------------------------------------------ weighted versions of the models
@@ -120,38 +119,49 @@ def load() -> dict:
     for ex in EXERCISES:
         d = all_[all_["exercise"] == ex].reset_index(drop=True)
         X = d[feats].dropna(axis=1, how="all")
-        X = X.fillna(X[d["group"] == "G1A"].median())      # a few measurements are missing in the new groups
+        X = X.fillna(X[d["group"] == "G1A"].median())      # safety only: no measurement is missing (checked 2026-12-18)
         data[ex] = (d, {"all": X, "clinical": X[list(clinical_columns(ex))]}, candidates(ex))
     return data
 
 
 # ------------------------------------------------------------------ test
+def fold(d, sets, models, leave_out: str = "") -> dict:
+    """Every candidate trained without the patient `leave_out` ("" = all six patients):
+    "<model> <patients|extra>" -> (fitted model, threshold, inner AUC, columns). final_model.py uses this too."""
+    y_all = d[POLICIES[LABEL_POLICY]].values
+    main = (d["group"] == "G1A").values
+    patients = np.where(main, d["subject_key"].values, "")
+    usable = d["task"].values & ~np.isnan(y_all) & ~(main & (patients == leave_out))
+    out = {}
+    for version, allowed in (("patients", main), ("extra", np.ones(len(d), bool))):
+        train = usable & allowed
+        for name, (cols, settings) in models.items():
+            make, thr, auc = fit(settings, sets[cols], y_all, d, train, main, patients)
+            m = make().fit(sets[cols][train], y_all[train].astype(int), weights(d[train]))
+            out[f"{name} {version}"] = (m, .5 if name == "clinical_rule" else thr, auc, cols)
+    return out
+
+
+def pick(out: dict, versions=("patients", "extra")) -> str:
+    """Best inner AUC among the allowed versions; the simplest model if none could be scored."""
+    scored = {k: v[2] for k, v in out.items() if k.split()[1] in versions and not np.isnan(v[2])}
+    return max(scored, key=scored.get) if scored else "clinical_rule patients"
+
+
 def run(data: dict) -> pd.DataFrame:
     rows = []
     col = POLICIES[LABEL_POLICY]
     for ex in EXERCISES:
         d, sets, models = data[ex]
-        y_all = d[col].values
         main = (d["group"] == "G1A").values
-        patients = np.where(main, d["subject_key"].values, "")
-        usable = d["task"].values & ~np.isnan(y_all)
-        for p in np.unique(patients[main]):
-            fitted = {}
-            for version, allowed in (("patients", main), ("extra", np.ones(len(d), bool))):
-                train = usable & allowed & (patients != p)
-                for name, (cols, settings) in models.items():
-                    fitted[name, version] = (*fit(settings, sets[cols], y_all, d, train, main, patients), cols)
-            test = main & (patients == p) & d["task"].values
-            out = {}
-            for (name, version), (make, thr, auc, cols) in fitted.items():
-                tr = usable & (patients != p) & (main if version == "patients" else True)
-                m = make().fit(sets[cols][tr], y_all[tr].astype(int), weights(d[tr]))
-                out[f"{name} {version}"] = (m.score(sets[cols][test]), .5 if name == "clinical_rule" else thr, auc,
-                                            getattr(m, "column", ""))
+        for p in np.unique(d.loc[main, "subject_key"]):
+            fitted = fold(d, sets, models, p)
+            test = main & (d["subject_key"] == p).values & d["task"].values
+            out = {k: (m.score(sets[cols][test]), thr, auc, getattr(m, "column", ""))
+                   for k, (m, thr, auc, cols) in fitted.items()}
             for tag, versions in (("selected", ["patients"]), ("selected+extra", ["patients", "extra"])):
-                scored = {k: v[2] for k, v in out.items() if " " in k and k.split()[1] in versions and not np.isnan(v[2])}
-                pick = max(scored, key=scored.get) if scored else "clinical_rule patients"
-                out[tag] = (*out[pick][:3], pick)
+                k = pick(fitted, versions)
+                out[tag] = (*out[k][:3], k)
             for name, (s, thr, auc, note) in out.items():
                 for r, sc in zip(d[test].itertuples(), s):
                     yt = getattr(r, col)

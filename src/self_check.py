@@ -83,7 +83,8 @@ def main() -> int:
         print("skipped 2 to 4 (no data/extracted in this copy)")
 
     # 5. saved models against the reported scores
-    P = pd.read_csv(RESULTS / "evaluation_predictions.csv")
+    extra = FINAL_MODEL == "selected+extra"
+    P = pd.read_csv(RESULTS / ("extra_predictions.csv" if extra else "evaluation_predictions.csv"))
     P = P[(P["policy"] == LABEL_POLICY) & (P["model"] == FINAL_MODEL)]
     F = pd.read_csv(RESULTS / "features.csv").set_index("key")
     worst = 0.

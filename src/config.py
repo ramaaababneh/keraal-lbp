@@ -46,7 +46,10 @@ MAX_LENGTH_DIFF_S = 2
 # "selected": per exercise, the model type that does best in the inner loop on the training
 # patients (evaluate.pick_model). Its test score is the score of exactly this procedure, so no
 # model was picked by looking at test results. A model name (e.g. "clinical_logreg") fixes the type.
-FINAL_MODEL = "selected"
+# "selected+extra" (since 2026-12-18, owner's decision after Phase 13): the same choice, but every model
+# type may also be trained with the healthy groups in EXTRA_GROUPS (extra_data.py); result 0.86.
+FINAL_MODEL = "selected+extra"
+EXTRA_GROUPS = ["G3", "G2A"]            # labelled extra people for training; never tested
 
 # ---------------------------------------------------------------- reproducibility
 SEED = 0

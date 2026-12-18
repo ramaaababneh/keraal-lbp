@@ -83,9 +83,11 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
 - Error feedback: rule checks (`src/feedback.py`), limits learned from training folds only.
   CTK: arms too low = Error1, otherwise Error3 (a trained classifier was worse than guessing);
   ELK incorrect = Error2; RTK rules.
-- Final model: chosen automatically per exercise by the inner loop (`FINAL_MODEL = "selected"`), since
-  2026-12-14 (evening); before that `clinical_logreg`, fixed after seeing results. Quote the "selected"
-  row (macro .79). Never switch to a model because its test score is higher.
+- Final model: since 2026-12-18 (owner's decision after Phase 13) `FINAL_MODEL = "selected+extra"`: the inner
+  loop chooses per exercise the model type AND whether it is trained with group3 + group2A (`src/extra_data.py`;
+  `final_model.py` uses `extra_data.fold`). Quote the `selected+extra` row of `results/extra_summary.md`
+  (macro .86 [.74-.94]); .79 is the patients-only system it replaced. Before: "selected" (2026-12-14 evening),
+  before that `clinical_logreg`. Never switch to a model because its test score is higher.
 - Body size: lengths are in torso lengths as seen in the picture, WITHOUT depth (fixed 2026-12-14; old
   outputs in `archive/2026-12-14_before_scale_fix/`). `src/self_check.py` guards this; run it after changes.
 - Extractor version 5 (2026-12-16), used for every group: poses with the hips above the shoulders are rejected, and
@@ -110,7 +112,8 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
   (`src/features.py`) compute features per execution, then combine them into recording-level features
   (e.g. worse of the two, mean, asymmetry) because labels are per recording.
   If splitting fails for a recording, fall back to side-symmetric features and log it.
-- Demo: recorded video or `--camera`; the camera was only tested with a simulated one (no camera here).
+- Demo: recorded video or `--camera`; the camera was only tested with a simulated one (no camera here). The owner
+  will test a real webcam. `results/extra_summary.md` holds the final system's numbers.
 - Tried and dropped: averaging all models (test .85, but the training patients preferred it in 0 of 16
   folds; rule set beforehand; try it on new patients), judging against one correct example of the same
   patient (CTK .65 instead of .71), correcting our elbow angles towards the Kinect (agreement .67 -> .70 on unseen
@@ -119,8 +122,9 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
   prefer the present models in every exercise). group3/group2A help it (+0.10 to +0.16), pre-training does not.
   Better on CTK R2 (0.67 vs 0.08). Do not tune it further on these 6 patients: that would be choosing on the test.
 - Healthy groups in the present models (Phase 13, `src/extra_data.py`, 2026-12-18): `selected+extra` 0.86 [0.74-0.94]
-  vs 0.79, difference +0.07 [-0.01 to +0.19]. The saved models and the quoted headline are still the 0.79 system
-  until the owner decides. Do not confuse this 0.86 with the withdrawn one.
+  vs 0.79, difference +0.07 [-0.01 to +0.19]: adopted by the owner. Do not confuse this 0.86 with the withdrawn
+  one of 2026-12-14. Feedback rules (`feedback.py`) are still learned from the patients only.
+- The owner decided on 2026-12-18 not to contact the Keraal team.
 - Report/presentation: skeleton drawings are preferred; the owner sees no licence limit on video frames.
   Claude still does not open images that show patients (owner's rule).
 

@@ -27,6 +27,7 @@ STEPS = {
     "evaluate": "test all models on unseen patients",
     "feedback": "test the error messages",
     "sequence_model": "neural network comparison",
+    "extra_data": "test the models trained with the healthy groups too",
     "final_model": "train and save the models for the demo",
     "self_check": "check that everything fits together",
 }

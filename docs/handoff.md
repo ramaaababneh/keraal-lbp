@@ -12,8 +12,13 @@ Last updated: 2026-12-18. Update this file at the end of every working session.
   pre-training does not. Rerun: `.venv\Scripts\python.exe src/cnn.py` (about 15 minutes; `--seed-set 1` for a
   repeat; `--dev` tries it on the group3 actors only). No next step was requested.
 - Phase 13 (2026-12-18, asked by the owner): group3 and group2A added to the present models' training:
-  0.86 [0.74-0.94] against 0.79 (difference +0.07 [-0.01 to +0.19]). **Open: the owner decides whether the saved
-  models, the demo and the quoted result switch to it.** Rerun: `.venv\Scripts\python.exe src/extra_data.py`.
+  0.86 [0.74-0.94] against 0.79 (difference +0.07 [-0.01 to +0.19]). **Adopted by the owner the same day**:
+  `config.FINAL_MODEL = "selected+extra"`; saved models, demo and model card switched. Self-check passed; the demo
+  on 18 recordings agrees with the physicians on 15 and repeats the tested scores; a simulated webcam gives the
+  same verdicts as the video file. Rerun: `src/run_all.py --from extra_data`.
+- The owner decided not to contact the Keraal team. **Next for the owner: test a real webcam** (README, "Using a
+  webcam"). Options listed on 2026-12-18 and not started: volunteers acting out errors like group3, KIMORE,
+  lighter pose model, report update.
 - Phase 11, finished 2026-12-16: all skeletons were made with extractor version 5 (commit `9ffce41`): G1A 250,
   G3 539, G2A 51, G2B 136. 14 videos cannot be read: 5 G2B do not open, 9 are cut short (8 G2B and
   G3-RTK-P1T1-E1B3-0). The owner left the choice to Claude, who extracted group1A again too, so that all
@@ -22,10 +27,10 @@ Last updated: 2026-12-18. Update this file at the end of every working session.
   (training), 130 G2B (pre-training, without labels). group1B stays out (owner, 2026-12-15).
 - All phases (0 to 8) and a follow-up review are finished; their results were rerun on the new skeletons.
   `src/self_check.py` passed all 5 checks on 2026-12-16.
-- Result on unseen patients (balanced accuracy, 0.50 = guessing): CTK 0.69, ELK 0.85, RTK 0.83,
-  average **0.79 [0.59-0.94]** (before the new skeletons: 0.71 / 0.84 / 0.83, average 0.79). The old small CNN has
-  0.60 (before: 0.63). An earlier figure of 0.86 is withdrawn; never quote it as the result.
-- `docs/progress_report.pdf` still shows the numbers of 2026-12-14 (same average).
+- Result on unseen patients (balanced accuracy, 0.50 = guessing), since 2026-12-18: CTK 0.75, ELK 0.89, RTK 0.95,
+  average **0.86 [0.74-0.94]** (models also trained on the healthy groups). Patients only: 0.79. New CNN: 0.77.
+  The 0.86 of 2026-12-14 was withdrawn (errors since fixed): it is a different figure; say so when quoting.
+- `docs/progress_report.pdf` still shows the numbers of 2026-12-14 (0.79): not updated yet.
 - Old versions: `archive/2026-12-16_before_extractor_v5/` (skeletons), `archive/2026-12-16_before_v5_results/`.
 - The raw data is in `data/raw`: all five groups plus poppyMovements (about 35 GB), checked on 2026-12-15.
 - The owner has run the demo on a dataset video. Not tried yet: a video of their own, and a real webcam.
@@ -51,7 +56,8 @@ Last updated: 2026-12-18. Update this file at the end of every working session.
 
 Video at 15 frames per second -> MediaPipe Pose Landmarker heavy (33 body points) -> split into the two
 executions -> clinical measurements -> one model per exercise -> rules that explain the error.
-Final models: CTK random forest, ELK one limit on the side lean, RTK logistic regression. The choice was
+Final models: CTK random forest and ELK one limit on the side lean (both also trained on the healthy groups),
+RTK logistic regression (patients only). The choice was
 made automatically from the training patients. One recording takes about a minute, nearly all of it
 for finding the skeleton.
 
