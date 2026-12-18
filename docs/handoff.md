@@ -11,6 +11,9 @@ Last updated: 2026-12-18. Update this file at the end of every working session.
   seeds 0.77, 0.71). Not adopted; the saved models are unchanged. The healthy groups help it a lot (+0.10 to +0.16);
   pre-training does not. Rerun: `.venv\Scripts\python.exe src/cnn.py` (about 15 minutes; `--seed-set 1` for a
   repeat; `--dev` tries it on the group3 actors only). No next step was requested.
+- Phase 13 (2026-12-18, asked by the owner): group3 and group2A added to the present models' training:
+  0.86 [0.74-0.94] against 0.79 (difference +0.07 [-0.01 to +0.19]). **Open: the owner decides whether the saved
+  models, the demo and the quoted result switch to it.** Rerun: `.venv\Scripts\python.exe src/extra_data.py`.
 - Phase 11, finished 2026-12-16: all skeletons were made with extractor version 5 (commit `9ffce41`): G1A 250,
   G3 539, G2A 51, G2B 136. 14 videos cannot be read: 5 G2B do not open, 9 are cut short (8 G2B and
   G3-RTK-P1T1-E1B3-0). The owner left the choice to Claude, who extracted group1A again too, so that all

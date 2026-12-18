@@ -149,7 +149,7 @@ def run(data: dict) -> pd.DataFrame:
                 out[f"{name} {version}"] = (m.score(sets[cols][test]), .5 if name == "clinical_rule" else thr, auc,
                                             getattr(m, "column", ""))
             for tag, versions in (("selected", ["patients"]), ("selected+extra", ["patients", "extra"])):
-                scored = {k: v[2] for k, v in out.items() if k.split()[1] in versions and not np.isnan(v[2])}
+                scored = {k: v[2] for k, v in out.items() if " " in k and k.split()[1] in versions and not np.isnan(v[2])}
                 pick = max(scored, key=scored.get) if scored else "clinical_rule patients"
                 out[tag] = (*out[pick][:3], pick)
             for name, (s, thr, auc, note) in out.items():

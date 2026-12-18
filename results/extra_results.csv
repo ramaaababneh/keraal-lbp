@@ -1,0 +1,57 @@
+policy,model,exercise,n,n_correct,n_incorrect,bal_acc,f1_macro,auc,fold_acc_mean,fold_acc_sd,ci_low,ci_high
+consensus,clinical_rule patients,CTK,71,39.0,32.0,0.7897,0.7936,0.8478,0.7947,0.2455,0.6428,0.9502
+consensus,clinical_rule patients,ELK,52,12.0,40.0,0.8917,0.8917,0.9333,0.8632,0.2668,0.4667,1.0
+consensus,clinical_rule patients,RTK,45,38.0,7.0,0.8308,0.8308,0.9398,0.8853,0.1946,0.7206,0.9841
+consensus,clinical_rule patients,MACRO,168,,,0.8374,0.8387,0.907,0.8478,0.1709,0.6805,0.9463
+consensus,clinical_logreg patients,CTK,71,39.0,32.0,0.6647,0.6538,0.7404,0.6671,0.3756,0.5131,0.9231
+consensus,clinical_logreg patients,ELK,52,12.0,40.0,0.875,0.9105,0.8083,0.7222,0.4431,0.5,1.0
+consensus,clinical_logreg patients,RTK,45,38.0,7.0,0.9868,0.96,1.0,0.9667,0.0816,0.9483,1.0
+consensus,clinical_logreg patients,MACRO,168,,,0.8422,0.8414,0.8496,0.7853,0.262,0.6755,0.9594
+consensus,logreg patients,CTK,71,39.0,32.0,0.7087,0.704,0.7139,0.716,0.3476,0.5526,0.9223
+consensus,logreg patients,ELK,52,12.0,40.0,0.8083,0.8271,0.3208,0.6781,0.4144,0.4434,0.9291
+consensus,logreg patients,RTK,45,38.0,7.0,0.9023,0.88,0.9361,0.8694,0.1492,0.8066,0.9915
+consensus,logreg patients,MACRO,168,,,0.8064,0.8037,0.657,0.7545,0.2926,0.6379,0.9387
+consensus,svm patients,CTK,71,39.0,32.0,0.7584,0.7609,0.726,0.7649,0.3474,0.549,0.9606
+consensus,svm patients,ELK,52,12.0,40.0,0.5417,0.5165,0.1812,0.7222,0.4431,0.5,1.0
+consensus,svm patients,RTK,45,38.0,7.0,0.2895,0.3284,0.8045,0.4193,0.3879,0.1383,0.4444
+consensus,svm patients,MACRO,168,,,0.5299,0.5353,0.5706,0.6355,0.2509,0.4674,0.6684
+consensus,random_forest patients,CTK,71,39.0,32.0,0.8193,0.8163,0.895,0.8165,0.1635,0.6787,0.9434
+consensus,random_forest patients,ELK,52,12.0,40.0,0.8458,0.7743,0.725,0.7863,0.3314,0.5119,1.0
+consensus,random_forest patients,RTK,45,38.0,7.0,0.9286,0.955,0.9887,0.9583,0.1021,0.875,1.0
+consensus,random_forest patients,MACRO,168,,,0.8646,0.8486,0.8696,0.8537,0.1722,0.7042,0.9667
+consensus,boosting patients,CTK,71,39.0,32.0,0.8678,0.8707,0.8798,0.8622,0.0999,0.7326,0.93
+consensus,boosting patients,ELK,52,12.0,40.0,0.8542,0.8249,0.8042,0.8248,0.2857,0.4077,1.0
+consensus,boosting patients,RTK,45,38.0,7.0,0.7462,0.7462,0.9624,0.865,0.1831,0.4286,0.9868
+consensus,boosting patients,MACRO,168,,,0.8227,0.8139,0.8821,0.8506,0.0839,0.676,0.8933
+consensus,clinical_rule extra,CTK,71,39.0,32.0,0.9018,0.9007,0.9191,0.8919,0.0966,0.7708,0.9632
+consensus,clinical_rule extra,ELK,52,12.0,40.0,0.8917,0.8917,0.975,0.8632,0.2668,0.4667,1.0
+consensus,clinical_rule extra,RTK,45,38.0,7.0,0.9342,0.8332,0.9962,0.8761,0.1649,0.825,0.9878
+consensus,clinical_rule extra,MACRO,168,,,0.9092,0.8752,0.9634,0.8771,0.0987,0.753,0.9498
+consensus,clinical_logreg extra,CTK,71,39.0,32.0,0.7484,0.7509,0.9151,0.7616,0.3123,0.5541,0.9516
+consensus,clinical_logreg extra,ELK,52,12.0,40.0,0.8125,0.7949,0.8333,0.6581,0.4222,0.3585,0.9737
+consensus,clinical_logreg extra,RTK,45,38.0,7.0,0.7331,0.72,0.9737,0.8123,0.2913,0.5662,0.9682
+consensus,clinical_logreg extra,MACRO,168,,,0.7647,0.7552,0.9074,0.744,0.255,0.5463,0.9265
+consensus,logreg extra,CTK,71,39.0,32.0,0.8321,0.8301,0.855,0.8291,0.1113,0.73,0.9247
+consensus,logreg extra,ELK,52,12.0,40.0,0.8,0.7749,0.7604,0.6453,0.4107,0.3558,0.9538
+consensus,logreg extra,RTK,45,38.0,7.0,0.8102,0.6992,0.891,0.8064,0.1046,0.7409,0.9024
+consensus,logreg extra,MACRO,168,,,0.8141,0.7681,0.8355,0.7603,0.1431,0.6389,0.8972
+consensus,svm extra,CTK,71,39.0,32.0,0.7228,0.7245,0.8502,0.7327,0.3072,0.519,0.9196
+consensus,svm extra,ELK,52,12.0,40.0,0.6625,0.5853,0.6708,0.5043,0.4069,0.1774,0.9122
+consensus,svm extra,RTK,45,38.0,7.0,0.9605,0.8912,0.9098,0.9615,0.0942,0.9082,1.0
+consensus,svm extra,MACRO,168,,,0.7819,0.7337,0.8103,0.7328,0.1975,0.6057,0.886
+consensus,random_forest extra,CTK,71,39.0,32.0,0.8862,0.8862,0.9607,0.878,0.0983,0.7874,0.96
+consensus,random_forest extra,ELK,52,12.0,40.0,0.8542,0.8249,0.9312,0.8248,0.2857,0.4077,1.0
+consensus,random_forest extra,RTK,45,38.0,7.0,0.8628,0.7917,0.9887,0.8942,0.1693,0.7312,1.0
+consensus,random_forest extra,MACRO,168,,,0.8677,0.8343,0.9602,0.8657,0.1648,0.6885,0.9744
+consensus,boosting extra,CTK,71,39.0,32.0,0.8321,0.8301,0.9287,0.8218,0.0963,0.7122,0.8869
+consensus,boosting extra,ELK,52,12.0,40.0,0.9625,0.925,0.9562,0.9188,0.138,0.8667,1.0
+consensus,boosting extra,RTK,45,38.0,7.0,0.8628,0.7917,0.9474,0.8885,0.1378,0.7589,0.9841
+consensus,boosting extra,MACRO,168,,,0.8858,0.8489,0.9441,0.8764,0.1135,0.7853,0.9484
+consensus,selected,CTK,71,39.0,32.0,0.6943,0.6955,0.7989,0.7054,0.3443,0.4736,0.9383
+consensus,selected,ELK,52,12.0,40.0,0.85,0.8604,0.5562,0.6966,0.428,0.4434,0.9846
+consensus,selected,RTK,45,38.0,7.0,0.8308,0.8308,0.9662,0.8648,0.1963,0.7083,0.989
+consensus,selected,MACRO,168,,,0.7917,0.7956,0.7738,0.7556,0.2498,0.5865,0.9366
+consensus,selected+extra,CTK,71,39.0,32.0,0.7456,0.7478,0.8285,0.753,0.3418,0.5417,0.9583
+consensus,selected+extra,ELK,52,12.0,40.0,0.8917,0.8917,0.8958,0.8632,0.2668,0.4667,1.0
+consensus,selected+extra,RTK,45,38.0,7.0,0.9474,0.8611,1.0,0.9111,0.144,0.8283,1.0
+consensus,selected+extra,MACRO,168,,,0.8615,0.8335,0.9081,0.8425,0.1125,0.7355,0.9407

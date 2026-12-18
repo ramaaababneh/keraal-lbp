@@ -118,6 +118,9 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
 - CNN (Phase 12, `src/cnn.py`, 2026-12-18): 0.77 against 0.79, seeds 0.71-0.77; not adopted (the training patients
   prefer the present models in every exercise). group3/group2A help it (+0.10 to +0.16), pre-training does not.
   Better on CTK R2 (0.67 vs 0.08). Do not tune it further on these 6 patients: that would be choosing on the test.
+- Healthy groups in the present models (Phase 13, `src/extra_data.py`, 2026-12-18): `selected+extra` 0.86 [0.74-0.94]
+  vs 0.79, difference +0.07 [-0.01 to +0.19]. The saved models and the quoted headline are still the 0.79 system
+  until the owner decides. Do not confuse this 0.86 with the withdrawn one.
 - Report/presentation: skeleton drawings are preferred; the owner sees no licence limit on video frames.
   Claude still does not open images that show patients (owner's rule).
 

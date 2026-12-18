@@ -135,7 +135,11 @@ the version 5 skeletons).
 - Seed set 0 is the result. Seed sets 1 and 2 only show how much it depends on chance.
 - The final system changes only where the training patients prefer the CNN, never because of its test score.
 
-## Phase 13 — Healthy groups for the present models — design fixed 2026-12-18, before any patient was scored
+## Phase 13 — Healthy groups for the present models — done 2026-12-18 (design fixed before any patient was scored)
+- Result (`results/extra_summary.md`): `selected+extra` 0.86 [0.74-0.94] (CTK .75, ELK .89, RTK .95) against
+  `selected` 0.79, repeated exactly. Difference +0.07 [-0.01 to +0.19]. The gain rests on few recordings: ELK R2
+  (1 recording), RTK R3 (4), CTK R4 (14). Over all six patients the training patients prefer the extra data for
+  CTK and ELK. Saved models and headline NOT changed yet: waiting for the owner.
 - Asked by the owner after Phase 12. `src/extra_data.py`: the same measurements for group3 and group2A; every model
   type of `evaluate.py` (not dtw_1nn) trained on the patients only and on patients plus the extra people. Classes
   weigh the same inside every group; group3 weighs at most as much as the patients.

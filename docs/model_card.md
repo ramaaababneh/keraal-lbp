@@ -102,6 +102,12 @@ better on CTK, mainly patient R2 (0.67 against 0.08), and worse on ELK and RTK. 
 present models rank recordings better in every exercise, so the saved models stay as they are. The healthy groups
 clearly help the CNN (+0.10 to +0.16 against the patients alone); pre-training on unlabelled movements does not.
 
+**Healthy groups added to the present models (Phase 13, 2026-12-18).** Same model types, trained on the other five
+patients plus group3 and group2A; the training patients choose between with and without. `results/extra_summary.md`.
+Average 0.86 [0.74-0.94] (CTK 0.75, ELK 0.89, RTK 0.95) against 0.79; difference +0.07 [-0.01 to +0.19], so
+probably better but not proven. Most of the gain comes from a few recordings (ELK R2: 1; RTK R3: 4; CTK R4: 14).
+Not the withdrawn 0.86 of 2026-12-14: that came from errors since fixed. The saved models do not use it yet.
+
 Error messages (physician A's error types, unseen patients):
 
 | message | found | false alarm on correct recordings |
