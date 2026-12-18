@@ -134,3 +134,11 @@ the version 5 skeletons).
 - `selected+cnn`: the present automatic choice with the CNN as one more candidate. Compared with 0.79.
 - Seed set 0 is the result. Seed sets 1 and 2 only show how much it depends on chance.
 - The final system changes only where the training patients prefer the CNN, never because of its test score.
+
+## Phase 13 — Healthy groups for the present models — design fixed 2026-12-18, before any patient was scored
+- Asked by the owner after Phase 12. `src/extra_data.py`: the same measurements for group3 and group2A; every model
+  type of `evaluate.py` (not dtw_1nn) trained on the patients only and on patients plus the extra people. Classes
+  weigh the same inside every group; group3 weighs at most as much as the patients.
+- The inner loop on the training patients chooses (best inner AUC, as before). The result is `selected+extra`,
+  whatever it is; `selected` must repeat 0.79. The saved models change only if the training patients prefer it
+  over all six patients, never because of the test score.
