@@ -76,11 +76,13 @@ def candidates(exercise: str) -> dict:
             "boosting": ("all", grid(boosting, [5, 10]))}
 
 
-def weights(d: pd.DataFrame) -> np.ndarray:
-    """Classes equal inside every group; a group weighs as much as its size, at most as much as group1A."""
+def weights(d: pd.DataFrame, y=None) -> np.ndarray:
+    """Classes equal inside every group; a group weighs as much as its size, at most as much as group1A.
+    y: the labels being learned (default d["y"], the consensus label)."""
+    d = d.reset_index(drop=True).assign(y=d["y"].values if y is None else np.asarray(y))
     w = np.zeros(len(d))
     n_main = (d["group"] == "G1A").sum()
-    for g, part in d.reset_index(drop=True).groupby("group"):
+    for g, part in d.groupby("group"):
         size = len(part) if g == "G1A" else min(len(part), n_main or len(part))
         for _, c in part.groupby("y"):
             w[c.index] = size / 2 / len(c)
@@ -104,7 +106,21 @@ def extra_features() -> pd.DataFrame:
     return F
 
 
-def load() -> dict:
+def disputed_extra() -> pd.DataFrame:
+    """group2A recordings with a label under rule A or strict but none under consensus (the physicians
+    disagree): only the comparison of label rules uses them; extra_features.csv stays as it is."""
+    S = pd.read_csv(PROCESSED / "splits_all.csv", low_memory=False)
+    d = S[S["group"].isin(EXTRA_GROUPS) & S["y_consensus"].isna() & (S["y_A"].notna() | S["y_strict"].notna())]
+    rows = []
+    for r in d.itertuples():
+        f, _, sp = recording_features(clean(load_blazepose(r.path_skeleton)[0], r.group), r.exercise)
+        rows.append({"key": r.key, "group": r.group, "exercise": r.exercise, "subject_key": r.subject_key,
+                     "y": np.nan, "split_ok": int(sp["ok"])} | f)
+    return pd.DataFrame(rows)
+
+
+def load(all_rules: bool = False) -> dict:
+    """all_rules: also give the extra people their label under rule A and strict (comparison of label rules)."""
     sp = pd.read_csv(PROCESSED / "splits.csv")
     F = pd.read_csv(RESULTS / "features.csv").set_index("key")
     sp = sp[sp["key"].isin(F.index)].copy()
@@ -112,6 +128,12 @@ def load() -> dict:
     G = sp.join(F.drop(columns=[c for c in META if c in F and c != "key"]), on="key")
     G["group"] = "G1A"
     E = extra_features()
+    E = E.copy()
+    if all_rules:
+        E = pd.concat([E, disputed_extra()], ignore_index=True)
+        S = pd.read_csv(PROCESSED / "splits_all.csv", low_memory=False).set_index("key")
+        for c in ("y_A", "y_strict", "eval_A", "eval_B"):
+            E[c] = E["key"].map(S[c])
     E["task"], E["y_consensus"] = True, E["y"]
     all_ = pd.concat([G, E], ignore_index=True)
     feats = [c for c in F.columns if c not in META]
@@ -125,10 +147,10 @@ def load() -> dict:
 
 
 # ------------------------------------------------------------------ test
-def fold(d, sets, models, leave_out: str = "") -> dict:
+def fold(d, sets, models, leave_out: str = "", policy: str = LABEL_POLICY) -> dict:
     """Every candidate trained without the patient `leave_out` ("" = all six patients):
     "<model> <patients|extra>" -> (fitted model, threshold, inner AUC, columns). final_model.py uses this too."""
-    y_all = d[POLICIES[LABEL_POLICY]].values
+    y_all = d[POLICIES[policy]].values
     main = (d["group"] == "G1A").values
     patients = np.where(main, d["subject_key"].values, "")
     usable = d["task"].values & ~np.isnan(y_all) & ~(main & (patients == leave_out))
@@ -137,7 +159,7 @@ def fold(d, sets, models, leave_out: str = "") -> dict:
         train = usable & allowed
         for name, (cols, settings) in models.items():
             make, thr, auc = fit(settings, sets[cols], y_all, d, train, main, patients)
-            m = make().fit(sets[cols][train], y_all[train].astype(int), weights(d[train]))
+            m = make().fit(sets[cols][train], y_all[train].astype(int), weights(d[train], y_all[train]))
             out[f"{name} {version}"] = (m, .5 if name == "clinical_rule" else thr, auc, cols)
     return out
 
@@ -148,14 +170,14 @@ def pick(out: dict, versions=("patients", "extra")) -> str:
     return max(scored, key=scored.get) if scored else "clinical_rule patients"
 
 
-def run(data: dict) -> pd.DataFrame:
+def run(data: dict, policy: str = LABEL_POLICY) -> pd.DataFrame:
     rows = []
-    col = POLICIES[LABEL_POLICY]
+    col = POLICIES[policy]
     for ex in EXERCISES:
         d, sets, models = data[ex]
         main = (d["group"] == "G1A").values
         for p in np.unique(d.loc[main, "subject_key"]):
-            fitted = fold(d, sets, models, p)
+            fitted = fold(d, sets, models, p, policy)
             test = main & (d["subject_key"] == p).values & d["task"].values
             out = {k: (m.score(sets[cols][test]), thr, auc, getattr(m, "column", ""))
                    for k, (m, thr, auc, cols) in fitted.items()}
@@ -165,7 +187,7 @@ def run(data: dict) -> pd.DataFrame:
             for name, (s, thr, auc, note) in out.items():
                 for r, sc in zip(d[test].itertuples(), s):
                     yt = getattr(r, col)
-                    rows.append({"policy": LABEL_POLICY, "model": name, "exercise": ex, "key": r.key,
+                    rows.append({"policy": policy, "model": name, "exercise": ex, "key": r.key,
                                  "subject_key": p, "role": "test" if not np.isnan(yt) else "disputed",
                                  "y_true": yt, "eval_A": r.eval_A, "eval_B": r.eval_B, "score": sc, "threshold": thr,
                                  "y_pred": int(sc >= thr), "inner_auc": auc, "note": note})
@@ -182,7 +204,7 @@ def fit(settings, X, y_all, d, train, main, patients):
             tr = train & (patients != q)
             if len(np.unique(y_all[tr])) == 2:
                 te = train & (patients == q)
-                s[te] = make().fit(X[tr], y_all[tr].astype(int), weights(d[tr])).score(X[te])
+                s[te] = make().fit(X[tr], y_all[tr].astype(int), weights(d[tr], y_all[tr])).score(X[te])
         ok = ~np.isnan(s) & main
         if len(np.unique(y_all[ok])) < 2:
             continue
@@ -219,11 +241,61 @@ def report(P: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     return "\n".join(L), R
 
 
+RULE_NAMES = {"consensus": "both physicians agree", "strict": "incorrect if either says so",
+              "A": "physician A alone"}
+
+
+def rules_report() -> str:
+    """The present system (selected+extra) and the patients-only one under each label rule."""
+    P = pd.concat([pd.read_csv(RESULTS / "extra_predictions.csv")]
+                  + [pd.read_csv(RESULTS / f"extra_predictions_{r}.csv") for r in POLICIES if r != "consensus"],
+                  ignore_index=True).fillna({"note": ""})
+    P = P[P["model"].isin(["selected", "selected+extra"])]
+    R, _ = summarise(P)
+    cell = lambda r: f"{r.bal_acc:.2f} [{r.ci_low:.2f}-{r.ci_high:.2f}]"  # noqa: E731
+    rows = []
+    for rule in POLICIES:
+        r = R[R["policy"] == rule]
+        n = P[(P["policy"] == rule) & (P["model"] == "selected") & (P["role"] == "test")]["key"].nunique()
+        for m in ("selected+extra", "selected"):
+            get = lambda ex: r[(r["model"] == m) & (r["exercise"] == ex)].iloc[0]  # noqa: E731
+            rows.append([f"{rule} ({RULE_NAMES[rule]})", n, m] + [cell(get(ex)) for ex in EXERCISES + ["MACRO"]])
+    L = ["# The present system under the three label rules", "",
+         "Balanced accuracy on unseen group1A patients (0.50 = guessing), 95% interval from drawing patients. "
+         "**consensus is the rule in use** (`config.LABEL_POLICY`); the other two only show how much the result "
+         "depends on it. `selected+extra` is the present system, `selected` the patients-only one (0.79). "
+         "Under each rule the training data, the inner-loop choices and the test labels all follow that rule; "
+         "group3 has the same label under every rule (from its file names), group2A follows the rule.", ""]
+    L += table(["label rule", "group1A recordings", "model"] + EXERCISES + ["average"], rows)
+    for rule in POLICIES:
+        from cnn import difference
+        x, lo, hi = difference(P[P["policy"] == rule], "selected+extra", "selected")
+        L.append(f"- {rule}: selected+extra minus selected {x:+.2f} [{lo:+.2f} to {hi:+.2f}]")
+    s = P[(P["policy"] == "consensus") & (P["model"] == "selected+extra")]
+    d = s[s["role"] == "disputed"]
+    if len(d):
+        a = ((d["y_pred"] == 1) == (d["eval_A"] == "Correct")).mean()
+        L += ["", f"On the {len(d)} recordings the physicians disagree on (consensus rule, not used for training) "
+                  f"the present system sides with physician A in {a:.0%} and with physician B in {1 - a:.0%}."]
+    return "\n".join(L) + "\n"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--policy", choices=[r for r in POLICIES if r != LABEL_POLICY],
+                    help="test under another label rule (comparison only); writes extra_predictions_<rule>.csv")
+    ap.add_argument("--rules-report", action="store_true", help="write extra_rules.md from the three rule runs")
     args = ap.parse_args()
     warnings.filterwarnings("ignore")
+    if args.policy:
+        run(load(all_rules=True), args.policy).to_csv(RESULTS / f"extra_predictions_{args.policy}.csv", index=False)
+        return
+    if args.rules_report:
+        text = rules_report()
+        (RESULTS / "extra_rules.md").write_text(text, encoding="utf-8")
+        print(text)
+        return
     if not args.report:
         run(load()).to_csv(RESULTS / "extra_predictions.csv", index=False)
     text, R = report(pd.read_csv(RESULTS / "extra_predictions.csv").fillna({"note": ""}))

@@ -1,7 +1,7 @@
 # Handoff: where the project stands
 
 For a new Claude session, possibly on another computer, and for the project owner.
-Last updated: 2026-12-18. Update this file at the end of every working session.
+Last updated: 2026-12-22. Update this file at the end of every working session.
 
 ## Status in short
 
@@ -16,6 +16,11 @@ Last updated: 2026-12-18. Update this file at the end of every working session.
   `config.FINAL_MODEL = "selected+extra"`; saved models, demo and model card switched. Self-check passed; the demo
   on 18 recordings agrees with the physicians on 15 and repeats the tested scores; a simulated webcam gives the
   same verdicts as the video file. Rerun: `src/run_all.py --from extra_data`.
+- 2026-12-22, asked by the owner (for questions from the supervisor): the present system under the other two
+  label rules, comparison only (consensus stays the rule): strict 0.80, physician A 0.89, consensus 0.86.
+  `results/extra_rules.md`; rerun `src/extra_data.py --policy strict`, `--policy A` (about 1 h each),
+  then `--rules-report`. Self-check passed afterwards. Since 2026-12-21 the owner has also been going through
+  the project step by step in Arabic (steps 1-4 explained so far; nothing changed by that).
 - The owner decided not to contact the Keraal team. **Next for the owner: test a real webcam** (README, "Using a
   webcam"). Options listed on 2026-12-18 and not started: volunteers acting out errors like group3, KIMORE,
   lighter pose model, report update.

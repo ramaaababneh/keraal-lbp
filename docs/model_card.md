@@ -74,6 +74,18 @@ fixed. Some single model types score higher in the comparison. They are not quot
 result, because choosing one for that reason would be choosing on the test patients. The figure may still
 be slightly high: some measurement settings were chosen with all six patients in view (see Limits).
 
+**Other label rules.** Consensus (both physicians agree) is the rule in use, as the supervisor asked. For
+comparison only, the same procedure with the other two rules (`results/extra_rules.md`, 2026-12-22):
+
+| label rule | group1A recordings | CTK | ELK | RTK | average |
+|---|---|---|---|---|---|
+| consensus (in use) | 168 | 0.75 | 0.89 | 0.95 | **0.86** |
+| strict: incorrect if either says so | 220 | 0.81 | 0.86 | 0.74 | 0.80 |
+| physician A alone | 220 | 0.86 | 0.93 | 0.87 | 0.89 |
+
+The result does not hinge on the rule (0.80 to 0.89), and the healthy groups help under every rule (+0.05 to
++0.08). Strict is lowest because the stricter physician B's extra "incorrect" calls are the hardest cases.
+
 **Good against bad from the same patient.** Of all pairs of one correct and one incorrect recording of the
 same patient, how often does the correct one score higher (0.50 = guessing)? This cannot be explained by
 differences between patients. (The same for the system with and without the healthy groups.)
