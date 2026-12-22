@@ -139,6 +139,9 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
 ## Conventions
 - Python 3.11 in `.venv` (create with `py -3.11 -m venv .venv`). Python 3.14 is also installed: never use it.
 - Pin versions in `requirements.txt`. Fixed random seeds.
+- Every model's test scores come from `scores()` in `src/evaluate.py` (balanced accuracy, precision, recall, F1,
+  F1 macro, AUC, counts; positive = incorrect). The supervisor wants these for every model: a new model
+  script uses this function, never its own metric code (owner, 2026-12-22).
 - Shared settings (FPS, groups, label rule, paths, seed) live in `src/config.py` only.
 - Scripts live in `src/`, run from the project root, e.g. `python src/build_splits.py`.
 - Paths: relative, built with pathlib, stored with forward slashes in CSVs.
