@@ -33,7 +33,8 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
   `splits_all.csv` holds every group with its role. `config.EXTRACT_GROUPS` says which videos are extracted.
 - Exercises: CTK (hiding face / breathing), ELK (flank stretch), RTK (torso rotation).
 - Never modify, move or delete anything in `data/raw`. Fix code, not data.
-- Everything runs locally on this PC. Do not upload data or videos anywhere.
+- Everything runs locally on this PC. Do not upload data or videos anywhere. The only exception is the git
+  repository on GitHub (see Conventions): it holds what git tracks, never the files that `.gitignore` excludes.
 
 ## Data facts (verified in the audit)
 - BlazePose JSON: `{"positions": {"1.0": {"Nose": [x, y, z], ...}}}`, 33 joints, x/y = image
@@ -145,8 +146,10 @@ All Keraal groups are now in `data/raw`, each with a fixed role:
 - Shared settings (FPS, groups, label rule, paths, seed) live in `src/config.py` only.
 - Scripts live in `src/`, run from the project root, e.g. `python src/build_splits.py`.
 - Paths: relative, built with pathlib, stored with forward slashes in CSVs.
-- Local git only (no remote). Commit after each completed phase with a clear message.
-  Do not commit `data/raw/`, `data/extracted/`, `*.npz`, `*.mp4`, `.venv/`, `__pycache__/`, `archive/`.
+- Git: since 2026-12-23 (owner's decision) the repository is pushed to GitHub so the supervisor and others can
+  read it (before: local git only). Commit after each completed phase with a clear message; push only when the
+  owner asks. Do not commit `data/raw/`, `data/extracted/`, `*.npz`, `*.mp4`, `.venv/`, `__pycache__/`, `archive/`,
+  `results/camera_tests/` (the owner's webcam tests).
 - Before overwriting pipeline outputs, copy the old ones into `archive/<date>_<phase>/`.
 - After each phase: report what changed, before/after numbers, anything surprising, then stop.
 - If something in the data contradicts this file, stop and say so instead of working around it.
