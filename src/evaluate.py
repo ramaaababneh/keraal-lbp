@@ -39,7 +39,8 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import balanced_accuracy_score, f1_score, roc_auc_score
+from sklearn.metrics import (accuracy_score, balanced_accuracy_score, f1_score, precision_score, recall_score,
+                             roc_auc_score)
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -205,10 +206,55 @@ def pick_model(fitted: dict) -> str:
 
 # ------------------------------------------------------------------ scoring
 def scores(y, score, pred) -> dict:
+    """Every model's test scores. Positive = incorrect (0): the system's job is to catch incorrect exercises.
+    recall_incorrect    of the incorrect recordings, the share called incorrect ("caught")
+    precision_incorrect of the recordings called incorrect, the share that really are
+    f1_incorrect        combines the two; the same three for correct; f1_macro = mean of both F1
+    bal_acc             mean of recall_incorrect and recall_correct (0.50 = guessing): the headline figure
+    caught / missed / false_alarms / correct_passed: the counts behind them."""
+    y, pred = np.asarray(y).astype(int), np.asarray(pred).astype(int)
     two = len(np.unique(y)) == 2
-    return {"bal_acc": balanced_accuracy_score(y, pred) if two else np.nan,
-            "f1_macro": f1_score(y, pred, average="macro", zero_division=0) if two else np.nan,
-            "auc": roc_auc_score(y, score) if two else np.nan}
+    kw = {"zero_division": 0}
+    out = {"bal_acc": balanced_accuracy_score(y, pred) if two else np.nan,
+           "f1_macro": f1_score(y, pred, average="macro", **kw) if two else np.nan,
+           "auc": roc_auc_score(y, score) if two else np.nan,
+           "accuracy": accuracy_score(y, pred)}
+    for name, label in (("incorrect", 0), ("correct", 1)):
+        out[f"precision_{name}"] = precision_score(y, pred, pos_label=label, **kw) if two else np.nan
+        out[f"recall_{name}"] = recall_score(y, pred, pos_label=label, **kw) if two else np.nan
+        out[f"f1_{name}"] = f1_score(y, pred, pos_label=label, **kw) if two else np.nan
+    out |= {"caught": int(((y == 0) & (pred == 0)).sum()), "missed": int(((y == 0) & (pred == 1)).sum()),
+            "false_alarms": int(((y == 1) & (pred == 0)).sum()),
+            "correct_passed": int(((y == 1) & (pred == 1)).sum())}
+    return out
+
+
+RATES = ["bal_acc", "f1_macro", "auc", "accuracy", "precision_incorrect", "recall_incorrect", "f1_incorrect",
+         "precision_correct", "recall_correct", "f1_correct"]
+COUNTS = ["caught", "missed", "false_alarms", "correct_passed"]
+
+
+def metrics_table(R: pd.DataFrame, models: list, policy: str = LABEL_POLICY) -> list[str]:
+    """Summary section: precision, recall and F1 of each model, per exercise and averaged."""
+    R = R[R["policy"] == policy].set_index(["model", "exercise"])
+    f = lambda v: f"{v:.2f}"  # noqa: E731
+    L = ["## Precision, recall and F1", "",
+         "Positive = incorrect. Recall = share of the incorrect recordings caught; precision = share of the "
+         "recordings called incorrect that really are; F1 combines the two. Balanced accuracy = mean of the share "
+         "of incorrect caught and the share of correct passed (0.50 = guessing). Average = mean of the three "
+         "exercises.", ""]
+    rows = []
+    for m in models:
+        for ex in EXERCISES + ["MACRO"]:
+            if (m, ex) not in R.index:
+                continue
+            r = R.loc[(m, ex)]
+            counts = "" if ex == "MACRO" else f"{r.caught:.0f} of {r.n_incorrect:.0f}"
+            rows.append([m, "average" if ex == "MACRO" else ex, f(r.bal_acc), f(r.precision_incorrect),
+                         f(r.recall_incorrect), f(r.f1_incorrect), f(r.f1_macro), counts,
+                         "" if ex == "MACRO" else f"{r.false_alarms:.0f}"])
+    return L + table(["model", "exercise", "balanced accuracy", "precision", "recall", "F1", "F1 macro",
+                      "incorrect caught", "correct called incorrect"], rows)
 
 
 def same_patient_pairs(g: pd.DataFrame, n_shuffles: int = 2000) -> dict:
@@ -268,7 +314,8 @@ def summarise(P: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                         "n_correct": int((d["y_true"] == 1).sum()), "n_incorrect": int((d["y_true"] == 0).sum()),
                         **scores(d["y_true"], d["score"], d["y_pred"]),
                         "fold_acc_mean": acc.mean(), "fold_acc_sd": acc.std()})
-        macro = {c: np.mean([r[c] for r in per]) for c in ("bal_acc", "f1_macro", "auc", "fold_acc_mean")}
+        macro = {c: np.mean([r[c] for r in per]) for c in RATES + ["fold_acc_mean"]}
+        macro |= {c: sum(r[c] for r in per) for c in COUNTS}
         f = pd.DataFrame(pats)
         f = f[(f["policy"] == policy) & (f["model"] == model)].groupby("subject_key")["accuracy"].mean()
         per.append({"policy": policy, "model": model, "exercise": "MACRO", "n": len(g), **macro,
@@ -457,7 +504,8 @@ def main() -> None:
     P.to_csv(RESULTS / "evaluation_predictions.csv", index=False)
     R.round(4).to_csv(RESULTS / "evaluation_results.csv", index=False)
     T.round(4).to_csv(RESULTS / "evaluation_patients.csv", index=False)
-    text = report(P, R, T)
+    text = report(P, R, T) + "\n\n" + "\n".join(
+        metrics_table(R, [m for m in P["model"].unique() if m != "selected"] + ["selected"]))
     (RESULTS / "evaluation_summary.md").write_text(text, encoding="utf-8")
     print(text)
 

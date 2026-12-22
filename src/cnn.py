@@ -39,7 +39,7 @@ from sklearn.metrics import roc_auc_score
 from torch import nn
 
 from config import EXERCISES, LABEL_POLICY, PROCESSED, RESULTS, SEED
-from evaluate import N_BOOT, POLICIES, best_threshold, same_patient_pairs, scores, summarise, table
+from evaluate import N_BOOT, POLICIES, best_threshold, metrics_table, same_patient_pairs, scores, summarise, table
 from features import (L_EL, L_HIP, L_SH, L_WR, NOSE, R_EL, R_HIP, R_SH, R_WR, SIGNALS, execution_signals,
                       neutral_pose, split_executions, visible_arm)
 from preprocess_skeletons import clean, load_blazepose, resample
@@ -397,6 +397,7 @@ def report(P, C) -> tuple[str, pd.DataFrame]:
             w = same_patient_pairs(Q[(Q["model"] == m) & (Q["exercise"] == ex) & (Q["role"] == "test")])
             rows.append([m, ex, w["pairs"], f"{w['share']:.2f}"])
     L += table(["model", "exercise", "pairs", "correct one scores higher"], rows)
+    L += metrics_table(R, [m for m in order if (R["model"] == m).any()])
     return "\n".join(L), R
 
 

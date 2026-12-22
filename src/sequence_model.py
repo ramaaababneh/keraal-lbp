@@ -4,7 +4,8 @@ Phase 6 - A small neural network that reads the movement frame by frame.
 Usage:
     python src/sequence_model.py
 
-Same folds, labels and scoring as evaluate.py (run that first). Writes into results/:
+Same folds, labels and scoring as evaluate.py (run that first). --report only rewrites the summary
+from the saved predictions. Writes into results/:
 
   sequence_predictions.csv   test predictions
   sequence_summary.md        comparison with the feature models
@@ -15,6 +16,7 @@ results are averaged, so it does not matter which came first. With about 60 trai
 per exercise it is kept tiny (a few thousand weights) and every prediction is the mean of SEEDS
 networks. The number of training rounds and the threshold are chosen on the training patients.
 """
+import sys
 from functools import partial
 
 import numpy as np
@@ -23,7 +25,7 @@ import torch
 from torch import nn
 
 from config import EXERCISES, LABEL_POLICY, PROCESSED, RESULTS, SEED
-from evaluate import POLICIES, choose, load, summarise, table
+from evaluate import POLICIES, choose, load, metrics_table, summarise, table
 from features import SIGNALS, execution_signals, neutral_pose, split_executions
 from preprocess_skeletons import resample
 
@@ -91,6 +93,8 @@ def signal_array(keys, raw, exercise: str) -> np.ndarray:
 
 
 def main() -> None:
+    if "--report" in sys.argv:
+        return write_summary(pd.read_csv(RESULTS / "sequence_predictions.csv"))
     torch.set_num_threads(1)
     raw = np.load(PROCESSED / "skeletons_raw.npz")
     data, rows = load(), []
@@ -111,6 +115,10 @@ def main() -> None:
         print(f"done: {ex}", flush=True)
     P = pd.DataFrame(rows)
     P.to_csv(RESULTS / "sequence_predictions.csv", index=False)
+    write_summary(P)
+
+
+def write_summary(P: pd.DataFrame) -> None:
     R, _ = summarise(P)
     E = pd.read_csv(RESULTS / "evaluation_results.csv")
     R = pd.concat([E[E["policy"] == LABEL_POLICY], R])
@@ -121,6 +129,7 @@ def main() -> None:
     L += table(["model"] + EXERCISES + ["macro average", "macro AUC"],
                [[m] + [f"{r.bal_acc:.2f} [{r.ci_low:.2f}-{r.ci_high:.2f}]" for r in g.itertuples()]
                 + [f"{g['auc'].iloc[-1]:.2f}"] for m, g in R.groupby("model", sort=False)])
+    L += metrics_table(R, ["majority", "selected", "cnn"])
     text = "\n".join(L)
     (RESULTS / "sequence_summary.md").write_text(text, encoding="utf-8")
     print(text)

@@ -25,7 +25,8 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from config import EXERCISES, EXTRA_GROUPS, LABEL_POLICY, PROCESSED, RESULTS
-from evaluate import (META, POLICIES, ClinicalRule, Sklearn, boosting, forest, logreg, summarise, svm, table)
+from evaluate import (META, POLICIES, ClinicalRule, Sklearn, boosting, forest, logreg, metrics_table, summarise, svm,
+                      table)
 from features import clinical_columns, recording_features
 from preprocess_skeletons import clean, load_blazepose
 
@@ -238,6 +239,7 @@ def report(P: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     L += ["## Accuracy per test patient (selected+extra / selected)", ""]
     L += table(["patient"] + EXERCISES, [[p] + [f"{acc['selected+extra', ex, p]:.2f} / {acc['selected', ex, p]:.2f}"
                                                 for ex in EXERCISES] for p in sorted(s["subject_key"].unique())])
+    L += metrics_table(R, names)
     return "\n".join(L), R
 
 

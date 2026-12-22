@@ -28,7 +28,6 @@ STEPS = {
     "feedback": "test the error messages",
     "sequence_model": "neural network comparison",
     "extra_data": "test the models trained with the healthy groups too",
-    "model_metrics": "precision, recall and F1 of every model (from the saved predictions)",
     "final_model": "train and save the models for the demo",
     "self_check": "check that everything fits together",
 }

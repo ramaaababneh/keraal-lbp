@@ -135,7 +135,7 @@ Error messages (physician A's error types, unseen patients):
 CTK "arms too low" against "elbows not at 90 degrees": balanced accuracy 0.87 on 31 recordings.
 The other errors have no or one example, so their rules are untested.
 
-Precision, recall and F1 of every model (positive = incorrect), with the counts behind them: `results/model_metrics.md` (`src/model_metrics.py`, 2026-12-22). The system in use: precision 0.80, recall 0.85, F1 0.81, F1 macro 0.83 (average of the three exercises).
+Precision, recall and F1 of every model (positive = incorrect), with the counts behind them: the section "Precision, recall and F1" at the end of `results/evaluation_summary.md` (patients only), `results/extra_summary.md` (with the healthy groups and the system in use), `results/cnn_summary.md` and `results/sequence_summary.md`; computed for every model by `scores()` in `src/evaluate.py` (2026-12-22). The system in use: precision 0.80, recall 0.85, F1 0.81, F1 macro 0.83 (average of the three exercises).
 
 Full tables: `results/evaluation_summary.md`, `results/feedback_summary.md`, `results/sequence_summary.md`.
 
