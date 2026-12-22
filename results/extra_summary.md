@@ -1,179 +1,172 @@
-# Results of every model on unseen patients
+# Results
 
-## How to read this
+## In short
 
-- **Test:** each of the 6 patients of group1A is left out in turn. The models learn from the other 5 patients (and, where it says *patients + healthy*, also from group3 and group2A) and are then tested on the patient left out. Nothing from the test patient is used for learning or for any choice.
-- **Test recordings:** CTK 71 (32 incorrect), ELK 52 (40 incorrect), RTK 45 (7 incorrect); 168 in all. Labels: both physicians agree.
-- **What the system has to find: the incorrect recordings** (positive class = incorrect).
-- **Balanced accuracy** (main score): the mean of *share of incorrect recordings found* and *share of correct recordings passed*. 0.50 = guessing, 1.00 = perfect. Used because the classes are unbalanced (e.g. RTK has 7 incorrect out of 45).
-- **Precision:** of the recordings the model called incorrect, the share that really are incorrect.
-- **Recall:** of the incorrect recordings, the share the model found.
-- **F1:** precision and recall combined into one number (for the incorrect class). **F1 macro:** the mean of the F1 for incorrect and the F1 for correct.
-- **[95% range]:** how far the score could move with other patients (drawing patients again). With 6 patients it is wide.
-- **Average:** the mean of the three exercises, so that no exercise counts more than another.
-- *patients only* = trained on the 5 training patients; *patients + healthy* = also on group3 (3 healthy people acting out the errors) and group2A (6 healthy adults rated by the physicians).
-- All numbers come from one function, `scores()` in `src/evaluate.py`, for every model.
+The system watches a patient doing a low back pain exercise and says **correct** or **incorrect**. It was tested on 6 real patients; each patient was judged by a model that had never seen that patient.
 
-## 1. The system in use
+- It finds **85%** of the incorrect exercises (recall 0.85).
+- When it says "incorrect", it is right **80%** of the time (precision 0.80).
+- Balanced accuracy **0.86** (0.50 = guessing, 1.00 = perfect). With only 6 patients the true value could be anywhere from 0.74 to 0.94.
 
-In every fold and for every exercise, the 5 training patients choose the model type, its settings, the decision threshold and whether the healthy people are added (inner cross-validation). The test patient plays no part in these choices. **This is the result to quote.**
+All numbers are averages of the three exercises (CTK, ELK, RTK).
 
-| exercise | balanced accuracy [95% range] | precision | recall | F1 | F1 macro | incorrect found | correct called incorrect |
-|---|---|---|---|---|---|---|---|
-| CTK | 0.75 [0.54-0.96] | 0.83 | 0.59 | 0.69 | 0.75 | 19 of 32 | 4 of 39 |
-| ELK | 0.89 [0.47-1.00] | 0.95 | 0.95 | 0.95 | 0.89 | 38 of 40 | 2 of 12 |
-| RTK | 0.95 [0.83-1.00] | 0.64 | 1.00 | 0.78 | 0.86 | 7 of 7 | 4 of 38 |
-| **Average** | 0.86 [0.74-0.94] | 0.80 | 0.85 | 0.81 | 0.83 |  |  |
+## The four scores
 
-### Compared with the patients-only version
-
-The same procedure without the healthy people gave 0.79. Average of the three exercises:
-
-|  | patients-only version | system in use |
-|---|---|---|
-| balanced accuracy | 0.79 [0.59-0.94] | 0.86 [0.74-0.94] |
-| precision | 0.78 | 0.80 |
-| recall | 0.75 | 0.85 |
-| F1 | 0.77 | 0.81 |
-| F1 macro | 0.80 | 0.83 |
-
-Difference in balanced accuracy: +0.07, 95% range -0.01 to +0.19 (the same patients drawn for both). Probably a real gain, but with 6 patients it is not proven.
-
-### What the training patients chose (6 folds per exercise)
-
-| exercise | chosen model (number of folds) |
+| score | question it answers |
 |---|---|
-| CTK | Random forest, patients + healthy (4); SVM (support vector machine), patients only (1); Clinical rule, patients only (1) |
-| ELK | Clinical rule, patients + healthy (5); Gradient boosting, patients + healthy (1) |
-| RTK | Clinical logistic regression, patients only (3); Clinical rule, patients + healthy (2); Random forest, patients only (1) |
+| recall | Of all incorrect exercises, how many did the system find? |
+| precision | When the system said "incorrect", how often was that true? |
+| F1 | Recall and precision together in one number. |
+| balanced accuracy | Average of "incorrect ones found" and "correct ones passed". The main score, because there are far more of one kind in some exercises. |
 
-## 2. All models side by side (average of the three exercises)
+## Table 1: the system in use, exercise by exercise
 
-Each single model was also tested on its own, with its settings and threshold chosen by the training patients. Some single models score higher than the system in use, but **choosing a model because of these test scores would make the result look better than it is**, so they are shown for comparison only. The majority baseline always gives the answer most common in the training data.
+For each exercise the system picks one of the models in Tables 2 and 3, using the training patients only.
 
-| model | training data | balanced accuracy [95% range] | precision | recall | F1 | F1 macro |
+| exercise | recordings | incorrect found | correct wrongly called incorrect | balanced accuracy | precision | recall | F1 |
+|---|---|---|---|---|---|---|---|
+| CTK | 71 | 19 of 32 | 4 of 39 | 0.75 | 0.83 | 0.59 | 0.69 |
+| ELK | 52 | 38 of 40 | 2 of 12 | 0.89 | 0.95 | 0.95 | 0.95 |
+| RTK | 45 | 7 of 7 | 4 of 38 | 0.95 | 0.64 | 1.00 | 0.78 |
+| **Average** | 168 |  |  | 0.86 | 0.80 | 0.85 | 0.81 |
+
+## Table 2: every model, trained on patients and healthy people
+
+Training data: the 5 other patients plus healthy people (group3, group2A).
+
+| model | balanced accuracy | precision | recall | F1 |
+|---|---|---|---|---|
+| Clinical rule | 0.91 | 0.80 | 0.95 | 0.86 |
+| Clinical logistic regression | 0.76 | 0.74 | 0.69 | 0.71 |
+| Logistic regression | 0.81 | 0.70 | 0.85 | 0.75 |
+| SVM | 0.78 | 0.78 | 0.73 | 0.73 |
+| Random forest | 0.87 | 0.79 | 0.87 | 0.82 |
+| Gradient boosting | 0.89 | 0.78 | 0.88 | 0.82 |
+
+## Table 3: every model, trained on patients only
+
+Training data: the 5 other patients only.
+
+| model | balanced accuracy | precision | recall | F1 |
+|---|---|---|---|---|
+| Earlier version of the system (picks among these) | 0.79 | 0.78 | 0.75 | 0.77 |
+| Clinical rule | 0.84 | 0.85 | 0.77 | 0.80 |
+| Clinical logistic regression | 0.84 | 0.87 | 0.80 | 0.81 |
+| Logistic regression | 0.81 | 0.85 | 0.76 | 0.78 |
+| SVM | 0.53 | 0.55 | 0.53 | 0.53 |
+| Random forest | 0.86 | 0.91 | 0.83 | 0.86 |
+| Gradient boosting | 0.82 | 0.80 | 0.75 | 0.78 |
+| Majority (always gives the most common answer) | 0.46 | 0.28 | 0.34 | 0.30 |
+
+## The models in one sentence
+
+| model | what it does |
+|---|---|
+| **System in use** | For each exercise, picks the model below that works best on the training patients, and whether healthy people help. |
+| Clinical rule | One measurement and one limit, e.g. "wrists lower than X = incorrect". |
+| Clinical logistic regression | Weighs together the few measurements a physician would look at (8-12). |
+| Logistic regression | Weighs together all measurements (44-50). |
+| SVM | Draws the widest possible border between correct and incorrect, using all measurements. |
+| Random forest | 300 decision trees that vote, using all measurements. |
+| Gradient boosting | Many small decision trees, each one fixing the mistakes of the ones before. |
+
+---
+
+# Details (for questions)
+
+## Why not take the model with the highest score?
+
+Some single models score higher than the system in use (Table 2). But the test patients must not decide which model is used: that would make the result look better than it really is. The system chooses using the training patients only.
+
+## Did the healthy people help?
+
+Balanced accuracy 0.86 with them, 0.79 without: +0.07. The 95% range of the difference is -0.01 to +0.19, so it is probably a real gain, but with 6 patients not proven.
+
+## Every model, exercise by exercise
+
+*(+ healthy)* = trained on patients and healthy people; *(patients)* = patients only.
+
+### CTK (71 recordings, 32 incorrect)
+
+| model | balanced accuracy | precision | recall | F1 | incorrect found | false alarms |
 |---|---|---|---|---|---|---|
-| **System in use** (`selected+extra`) | chosen in each fold | 0.86 [0.74-0.94] | 0.80 | 0.85 | 0.81 | 0.83 |
-| Patients-only version (`selected`) | patients only | 0.79 [0.59-0.94] | 0.78 | 0.75 | 0.77 | 0.80 |
-| Majority baseline | patients only | 0.46 [0.40-0.50] | 0.28 | 0.34 | 0.30 | 0.40 |
-| Clinical rule | patients only | 0.84 [0.68-0.95] | 0.85 | 0.77 | 0.80 | 0.84 |
-| Clinical rule | patients + healthy | 0.91 [0.75-0.95] | 0.80 | 0.95 | 0.86 | 0.88 |
-| Clinical logistic regression | patients only | 0.84 [0.68-0.96] | 0.87 | 0.80 | 0.81 | 0.84 |
-| Clinical logistic regression | patients + healthy | 0.76 [0.55-0.93] | 0.74 | 0.69 | 0.71 | 0.76 |
-| Logistic regression | patients only | 0.81 [0.64-0.94] | 0.85 | 0.76 | 0.78 | 0.80 |
-| Logistic regression | patients + healthy | 0.81 [0.64-0.90] | 0.70 | 0.85 | 0.75 | 0.77 |
-| SVM (support vector machine) | patients only | 0.53 [0.47-0.67] | 0.55 | 0.53 | 0.53 | 0.54 |
-| SVM (support vector machine) | patients + healthy | 0.78 [0.61-0.89] | 0.78 | 0.73 | 0.73 | 0.73 |
-| Random forest | patients only | 0.86 [0.70-0.97] | 0.91 | 0.83 | 0.86 | 0.85 |
-| Random forest | patients + healthy | 0.87 [0.69-0.97] | 0.79 | 0.87 | 0.82 | 0.83 |
-| Gradient boosting | patients only | 0.82 [0.68-0.89] | 0.80 | 0.75 | 0.78 | 0.81 |
-| Gradient boosting | patients + healthy | 0.89 [0.79-0.95] | 0.78 | 0.88 | 0.82 | 0.85 |
+| **System in use** | 0.75 | 0.83 | 0.59 | 0.69 | 19 of 32 | 4 of 39 |
+| Earlier version of the system | 0.69 | 0.70 | 0.59 | 0.64 | 19 of 32 | 8 of 39 |
+| Clinical rule (+ healthy) | 0.90 | 0.88 | 0.91 | 0.89 | 29 of 32 | 4 of 39 |
+| Clinical rule (patients) | 0.79 | 0.88 | 0.66 | 0.75 | 21 of 32 | 3 of 39 |
+| Clinical logistic regression (+ healthy) | 0.75 | 0.80 | 0.62 | 0.70 | 20 of 32 | 5 of 39 |
+| Clinical logistic regression (patients) | 0.66 | 0.81 | 0.41 | 0.54 | 13 of 32 | 3 of 39 |
+| Logistic regression (+ healthy) | 0.83 | 0.79 | 0.84 | 0.82 | 27 of 32 | 7 of 39 |
+| Logistic regression (patients) | 0.71 | 0.88 | 0.47 | 0.61 | 15 of 32 | 2 of 39 |
+| SVM (+ healthy) | 0.72 | 0.74 | 0.62 | 0.68 | 20 of 32 | 7 of 39 |
+| SVM (patients) | 0.76 | 0.86 | 0.59 | 0.70 | 19 of 32 | 3 of 39 |
+| Random forest (+ healthy) | 0.89 | 0.88 | 0.88 | 0.88 | 28 of 32 | 4 of 39 |
+| Random forest (patients) | 0.82 | 0.77 | 0.84 | 0.81 | 27 of 32 | 8 of 39 |
+| Gradient boosting (+ healthy) | 0.83 | 0.79 | 0.84 | 0.82 | 27 of 32 | 7 of 39 |
+| Gradient boosting (patients) | 0.87 | 0.90 | 0.81 | 0.85 | 26 of 32 | 3 of 39 |
+| Majority | 0.37 | 0.08 | 0.03 | 0.05 | 1 of 32 | 11 of 39 |
 
-## 3. Each model in detail
+### ELK (52 recordings, 40 incorrect)
 
-Per exercise and for both kinds of training data. *Incorrect found* = recall as counts; *false alarms* = correct recordings called incorrect.
+| model | balanced accuracy | precision | recall | F1 | incorrect found | false alarms |
+|---|---|---|---|---|---|---|
+| **System in use** | 0.89 | 0.95 | 0.95 | 0.95 | 38 of 40 | 2 of 12 |
+| Earlier version of the system | 0.85 | 0.93 | 0.95 | 0.94 | 38 of 40 | 3 of 12 |
+| Clinical rule (+ healthy) | 0.89 | 0.95 | 0.95 | 0.95 | 38 of 40 | 2 of 12 |
+| Clinical rule (patients) | 0.89 | 0.95 | 0.95 | 0.95 | 38 of 40 | 2 of 12 |
+| Clinical logistic regression (+ healthy) | 0.81 | 0.92 | 0.88 | 0.90 | 35 of 40 | 3 of 12 |
+| Clinical logistic regression (patients) | 0.88 | 0.93 | 1.00 | 0.96 | 40 of 40 | 3 of 12 |
+| Logistic regression (+ healthy) | 0.80 | 0.92 | 0.85 | 0.88 | 34 of 40 | 3 of 12 |
+| Logistic regression (patients) | 0.81 | 0.90 | 0.95 | 0.93 | 38 of 40 | 4 of 12 |
+| SVM (+ healthy) | 0.66 | 0.88 | 0.57 | 0.70 | 23 of 40 | 3 of 12 |
+| SVM (patients) | 0.54 | 0.78 | 1.00 | 0.88 | 40 of 40 | 11 of 12 |
+| Random forest (+ healthy) | 0.85 | 0.95 | 0.88 | 0.91 | 35 of 40 | 2 of 12 |
+| Random forest (patients) | 0.85 | 0.97 | 0.78 | 0.86 | 31 of 40 | 1 of 12 |
+| Gradient boosting (+ healthy) | 0.96 | 1.00 | 0.93 | 0.96 | 37 of 40 | 0 of 12 |
+| Gradient boosting (patients) | 0.85 | 0.95 | 0.88 | 0.91 | 35 of 40 | 2 of 12 |
+| Majority | 0.50 | 0.77 | 1.00 | 0.87 | 40 of 40 | 12 of 12 |
 
-### Clinical rule
+### RTK (45 recordings, 7 incorrect)
 
-One clinical measurement and one cut-off: on the wrong side of the cut-off the recording is called incorrect. The training patients choose the measurement and the cut-off.
+| model | balanced accuracy | precision | recall | F1 | incorrect found | false alarms |
+|---|---|---|---|---|---|---|
+| **System in use** | 0.95 | 0.64 | 1.00 | 0.78 | 7 of 7 | 4 of 38 |
+| Earlier version of the system | 0.83 | 0.71 | 0.71 | 0.71 | 5 of 7 | 2 of 38 |
+| Clinical rule (+ healthy) | 0.93 | 0.58 | 1.00 | 0.74 | 7 of 7 | 5 of 38 |
+| Clinical rule (patients) | 0.83 | 0.71 | 0.71 | 0.71 | 5 of 7 | 2 of 38 |
+| Clinical logistic regression (+ healthy) | 0.73 | 0.50 | 0.57 | 0.53 | 4 of 7 | 4 of 38 |
+| Clinical logistic regression (patients) | 0.99 | 0.88 | 1.00 | 0.93 | 7 of 7 | 1 of 38 |
+| Logistic regression (+ healthy) | 0.81 | 0.40 | 0.86 | 0.55 | 6 of 7 | 9 of 38 |
+| Logistic regression (patients) | 0.90 | 0.75 | 0.86 | 0.80 | 6 of 7 | 2 of 38 |
+| SVM (+ healthy) | 0.96 | 0.70 | 1.00 | 0.82 | 7 of 7 | 3 of 38 |
+| SVM (patients) | 0.29 | 0.00 | 0.00 | 0.00 | 0 of 7 | 16 of 38 |
+| Random forest (+ healthy) | 0.86 | 0.55 | 0.86 | 0.67 | 6 of 7 | 5 of 38 |
+| Random forest (patients) | 0.93 | 1.00 | 0.86 | 0.92 | 6 of 7 | 0 of 38 |
+| Gradient boosting (+ healthy) | 0.86 | 0.55 | 0.86 | 0.67 | 6 of 7 | 5 of 38 |
+| Gradient boosting (patients) | 0.75 | 0.57 | 0.57 | 0.57 | 4 of 7 | 3 of 38 |
+| Majority | 0.50 | 0.00 | 0.00 | 0.00 | 0 of 7 | 0 of 38 |
 
-| exercise | training data | balanced accuracy [95% range] | precision | recall | F1 | F1 macro | incorrect found | false alarms |
-|---|---|---|---|---|---|---|---|---|
-| CTK | patients only | 0.79 [0.64-0.95] | 0.88 | 0.66 | 0.75 | 0.79 | 21 of 32 | 3 of 39 |
-| CTK | patients + healthy | 0.90 [0.77-0.96] | 0.88 | 0.91 | 0.89 | 0.90 | 29 of 32 | 4 of 39 |
-| ELK | patients only | 0.89 [0.47-1.00] | 0.95 | 0.95 | 0.95 | 0.89 | 38 of 40 | 2 of 12 |
-| ELK | patients + healthy | 0.89 [0.47-1.00] | 0.95 | 0.95 | 0.95 | 0.89 | 38 of 40 | 2 of 12 |
-| RTK | patients only | 0.83 [0.72-0.98] | 0.71 | 0.71 | 0.71 | 0.83 | 5 of 7 | 2 of 38 |
-| RTK | patients + healthy | 0.93 [0.82-0.99] | 0.58 | 1.00 | 0.74 | 0.83 | 7 of 7 | 5 of 38 |
-| **Average** | patients only | 0.84 [0.68-0.95] | 0.85 | 0.77 | 0.80 | 0.84 |  |  |
-| **Average** | patients + healthy | 0.91 [0.75-0.95] | 0.80 | 0.95 | 0.86 | 0.88 |  |  |
+## Which model the system picked
 
-### Clinical logistic regression
+Each exercise was tested 6 times (once per patient).
 
-Logistic regression on the clinical measurements only (CTK 12, ELK 8, RTK 8): each measurement gets a weight, and the weighted sum gives the chance that the recording is correct.
+| exercise | picked (times) |
+|---|---|
+| CTK | Random forest (+ healthy) x4; SVM (patients) x1; Clinical rule (patients) x1 |
+| ELK | Clinical rule (+ healthy) x5; Gradient boosting (+ healthy) x1 |
+| RTK | Clinical logistic regression (patients) x3; Clinical rule (+ healthy) x2; Random forest (patients) x1 |
 
-| exercise | training data | balanced accuracy [95% range] | precision | recall | F1 | F1 macro | incorrect found | false alarms |
-|---|---|---|---|---|---|---|---|---|
-| CTK | patients only | 0.66 [0.51-0.92] | 0.81 | 0.41 | 0.54 | 0.65 | 13 of 32 | 3 of 39 |
-| CTK | patients + healthy | 0.75 [0.55-0.95] | 0.80 | 0.62 | 0.70 | 0.75 | 20 of 32 | 5 of 39 |
-| ELK | patients only | 0.88 [0.50-1.00] | 0.93 | 1.00 | 0.96 | 0.91 | 40 of 40 | 3 of 12 |
-| ELK | patients + healthy | 0.81 [0.36-0.97] | 0.92 | 0.88 | 0.90 | 0.79 | 35 of 40 | 3 of 12 |
-| RTK | patients only | 0.99 [0.95-1.00] | 0.88 | 1.00 | 0.93 | 0.96 | 7 of 7 | 1 of 38 |
-| RTK | patients + healthy | 0.73 [0.57-0.97] | 0.50 | 0.57 | 0.53 | 0.72 | 4 of 7 | 4 of 38 |
-| **Average** | patients only | 0.84 [0.68-0.96] | 0.87 | 0.80 | 0.81 | 0.84 |  |  |
-| **Average** | patients + healthy | 0.76 [0.55-0.93] | 0.74 | 0.69 | 0.71 | 0.76 |  |  |
+## Each patient
 
-### Logistic regression
-
-The same method on all measurements (CTK 44, ELK 47, RTK 50).
-
-| exercise | training data | balanced accuracy [95% range] | precision | recall | F1 | F1 macro | incorrect found | false alarms |
-|---|---|---|---|---|---|---|---|---|
-| CTK | patients only | 0.71 [0.55-0.92] | 0.88 | 0.47 | 0.61 | 0.70 | 15 of 32 | 2 of 39 |
-| CTK | patients + healthy | 0.83 [0.73-0.92] | 0.79 | 0.84 | 0.82 | 0.83 | 27 of 32 | 7 of 39 |
-| ELK | patients only | 0.81 [0.44-0.93] | 0.90 | 0.95 | 0.93 | 0.83 | 38 of 40 | 4 of 12 |
-| ELK | patients + healthy | 0.80 [0.36-0.95] | 0.92 | 0.85 | 0.88 | 0.77 | 34 of 40 | 3 of 12 |
-| RTK | patients only | 0.90 [0.81-0.99] | 0.75 | 0.86 | 0.80 | 0.88 | 6 of 7 | 2 of 38 |
-| RTK | patients + healthy | 0.81 [0.74-0.90] | 0.40 | 0.86 | 0.55 | 0.70 | 6 of 7 | 9 of 38 |
-| **Average** | patients only | 0.81 [0.64-0.94] | 0.85 | 0.76 | 0.78 | 0.80 |  |  |
-| **Average** | patients + healthy | 0.81 [0.64-0.90] | 0.70 | 0.85 | 0.75 | 0.77 |  |  |
-
-### SVM (support vector machine)
-
-All measurements; looks for the boundary that separates correct from incorrect recordings with the widest margin.
-
-| exercise | training data | balanced accuracy [95% range] | precision | recall | F1 | F1 macro | incorrect found | false alarms |
-|---|---|---|---|---|---|---|---|---|
-| CTK | patients only | 0.76 [0.55-0.96] | 0.86 | 0.59 | 0.70 | 0.76 | 19 of 32 | 3 of 39 |
-| CTK | patients + healthy | 0.72 [0.52-0.92] | 0.74 | 0.62 | 0.68 | 0.72 | 20 of 32 | 7 of 39 |
-| ELK | patients only | 0.54 [0.50-1.00] | 0.78 | 1.00 | 0.88 | 0.52 | 40 of 40 | 11 of 12 |
-| ELK | patients + healthy | 0.66 [0.18-0.91] | 0.88 | 0.57 | 0.70 | 0.59 | 23 of 40 | 3 of 12 |
-| RTK | patients only | 0.29 [0.14-0.44] | 0.00 | 0.00 | 0.00 | 0.33 | 0 of 7 | 16 of 38 |
-| RTK | patients + healthy | 0.96 [0.91-1.00] | 0.70 | 1.00 | 0.82 | 0.89 | 7 of 7 | 3 of 38 |
-| **Average** | patients only | 0.53 [0.47-0.67] | 0.55 | 0.53 | 0.53 | 0.54 |  |  |
-| **Average** | patients + healthy | 0.78 [0.61-0.89] | 0.78 | 0.73 | 0.73 | 0.73 |  |  |
-
-### Random forest
-
-300 decision trees on all measurements, each grown on a random part of the training data; the trees vote.
-
-| exercise | training data | balanced accuracy [95% range] | precision | recall | F1 | F1 macro | incorrect found | false alarms |
-|---|---|---|---|---|---|---|---|---|
-| CTK | patients only | 0.82 [0.68-0.94] | 0.77 | 0.84 | 0.81 | 0.82 | 27 of 32 | 8 of 39 |
-| CTK | patients + healthy | 0.89 [0.79-0.96] | 0.88 | 0.88 | 0.88 | 0.89 | 28 of 32 | 4 of 39 |
-| ELK | patients only | 0.85 [0.51-1.00] | 0.97 | 0.78 | 0.86 | 0.77 | 31 of 40 | 1 of 12 |
-| ELK | patients + healthy | 0.85 [0.41-1.00] | 0.95 | 0.88 | 0.91 | 0.82 | 35 of 40 | 2 of 12 |
-| RTK | patients only | 0.93 [0.88-1.00] | 1.00 | 0.86 | 0.92 | 0.96 | 6 of 7 | 0 of 38 |
-| RTK | patients + healthy | 0.86 [0.73-1.00] | 0.55 | 0.86 | 0.67 | 0.79 | 6 of 7 | 5 of 38 |
-| **Average** | patients only | 0.86 [0.70-0.97] | 0.91 | 0.83 | 0.86 | 0.85 |  |  |
-| **Average** | patients + healthy | 0.87 [0.69-0.97] | 0.79 | 0.87 | 0.82 | 0.83 |  |  |
-
-### Gradient boosting
-
-Small decision trees (depth 3) on all measurements, added one after another, each one correcting the mistakes of the ones before.
-
-| exercise | training data | balanced accuracy [95% range] | precision | recall | F1 | F1 macro | incorrect found | false alarms |
-|---|---|---|---|---|---|---|---|---|
-| CTK | patients only | 0.87 [0.73-0.93] | 0.90 | 0.81 | 0.85 | 0.87 | 26 of 32 | 3 of 39 |
-| CTK | patients + healthy | 0.83 [0.71-0.89] | 0.79 | 0.84 | 0.82 | 0.83 | 27 of 32 | 7 of 39 |
-| ELK | patients only | 0.85 [0.41-1.00] | 0.95 | 0.88 | 0.91 | 0.82 | 35 of 40 | 2 of 12 |
-| ELK | patients + healthy | 0.96 [0.87-1.00] | 1.00 | 0.93 | 0.96 | 0.92 | 37 of 40 | 0 of 12 |
-| RTK | patients only | 0.75 [0.43-0.99] | 0.57 | 0.57 | 0.57 | 0.75 | 4 of 7 | 3 of 38 |
-| RTK | patients + healthy | 0.86 [0.76-0.98] | 0.55 | 0.86 | 0.67 | 0.79 | 6 of 7 | 5 of 38 |
-| **Average** | patients only | 0.82 [0.68-0.89] | 0.80 | 0.75 | 0.78 | 0.81 |  |  |
-| **Average** | patients + healthy | 0.89 [0.79-0.95] | 0.78 | 0.88 | 0.82 | 0.85 |  |  |
-
-## 4. Each test patient
-
-Share of the patient's recordings judged right, system in use / patients-only version.
+Share of the patient's recordings the system in use judged right.
 
 | patient | CTK | ELK | RTK |
 |---|---|---|---|
-| G1A-R1 | 1.00 / 1.00 | 1.00 / 1.00 | 0.67 / 0.89 |
-| G1A-R2 | 0.08 / 0.08 | 1.00 / 0.00 | 1.00 / 1.00 |
-| G1A-R3 | 0.78 / 0.78 | 0.33 / 0.33 | 1.00 / 0.50 |
-| G1A-R4 | 0.86 / 0.57 | 0.85 / 0.85 | 1.00 / 1.00 |
-| G1A-R5 | 1.00 / 1.00 | 1.00 / 1.00 | 0.80 / 0.80 |
-| G1A-R6 | 0.80 / 0.80 | 1.00 / 1.00 | 1.00 / 1.00 |
+| G1A-R1 | 1.00 | 1.00 | 0.67 |
+| G1A-R2 | 0.08 | 1.00 | 1.00 |
+| G1A-R3 | 0.78 | 0.33 | 1.00 |
+| G1A-R4 | 0.86 | 0.85 | 1.00 |
+| G1A-R5 | 1.00 | 1.00 | 0.80 |
+| G1A-R6 | 0.80 | 1.00 | 1.00 |
 
-Other models: DTW and the patients-only results in `results/evaluation_summary.md`, the CNN in `results/cnn_summary.md` and `results/sequence_summary.md`, the error messages in `results/feedback_summary.md`, the three label rules in `results/extra_rules.md`.
+Code names: the system in use is `selected+extra`, the earlier version `selected`. Every score comes from `scores()` in `src/evaluate.py`. Other models (DTW, CNN) are in `results/evaluation_summary.md` and `results/cnn_summary.md`.
