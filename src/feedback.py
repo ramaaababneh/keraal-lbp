@@ -34,7 +34,7 @@ import pandas as pd
 from sklearn.metrics import balanced_accuracy_score
 
 from config import EXERCISES, PROCESSED, RESULTS
-from evaluate import best_threshold, table
+from evaluate import best_threshold, scores, table
 
 MIN_EXAMPLES, EDGE = 5, 5  # recordings; percent of the correct training recordings
 # exercise -> error -> (measurement, direction that is better, message)
@@ -160,15 +160,23 @@ def main() -> None:
     L = ["# Error feedback, tested on unseen patients", "",
          "Limits are learned from the other five patients. Error types come from physician A; recordings "
          "both physicians rated the same way are used.", "", "## Rule checks", "",
-         "Hit: the rule fires on recordings with that error. False alarm: it fires on correct recordings.", ""]
+         "Hit: the rule fires on recordings with that error. False alarm: it fires on correct recordings. "
+         "Precision, recall and F1 (evaluate.scores(), positive = has this error) compare the recordings with "
+         "that error against the correct ones: recall = hit; precision = of the recordings the rule fires on, "
+         "the share that have the error.", ""]
     out, inc = [], P[P["include"] == 1]
     for ex in EXERCISES:
         g = inc[inc["exercise"] == ex]
         for e, (col, _, msg) in RULES[ex].items():
             bad, good = g[(g["y"] == 0) & (g["type_A"] == e)], g[g["y"] == 1]
             hit = f"{(bad[f'excess_{e}'] > 0).mean():.0%} of {len(bad)}" if len(bad) else "no examples"
-            out.append([ex, e, col, msg, hit, f"{(good[f'excess_{e}'] > 0).mean():.0%} of {len(good)}"])
-    L += table(["exercise", "error", "measurement", "message", "hit", "false alarm"], out)
+            both = pd.concat([bad, good])
+            s = scores(both["y"].astype(int), -both[f"excess_{e}"].fillna(0), (~(both[f"excess_{e}"] > 0)).astype(int))
+            prf = [f"{s[k]:.2f}" if len(bad) else "-" for k in ("precision_incorrect", "recall_incorrect",
+                                                               "f1_incorrect")]
+            out.append([ex, e, col, msg, hit, f"{(good[f'excess_{e}'] > 0).mean():.0%} of {len(good)}"] + prf)
+    L += table(["exercise", "error", "measurement", "message", "hit", "false alarm", "precision", "recall", "F1"],
+               out)
 
     g = inc[(inc["exercise"] == "CTK") & (inc["y"] == 0) & inc["type_A"].isin(["Error1", "Error3"])]
     ba = balanced_accuracy_score(g["type_A"], g["ctk_error"])
@@ -179,6 +187,12 @@ def main() -> None:
                [[i, r["Error1"], r["Error3"]] for i, r in ct.iterrows()])
     pt = g.assign(ok=g["type_A"] == g["ctk_error"]).groupby("subject_key")["ok"].agg(["sum", "size"])
     L += ["Right per patient: " + ", ".join(f"{p} {r['sum']}/{r['size']}" for p, r in pt.iterrows()) + ".", ""]
+    s = scores((g["type_A"] == "Error3").astype(int), np.zeros(len(g)), (g["ctk_error"] == "Error3").astype(int))
+    L += table(["error", "precision", "recall", "F1"],
+               [["Error1 (arms too low)", f"{s['precision_incorrect']:.2f}", f"{s['recall_incorrect']:.2f}",
+                 f"{s['f1_incorrect']:.2f}"],
+                ["Error3 (elbows not at 90 degrees)", f"{s['precision_correct']:.2f}", f"{s['recall_correct']:.2f}",
+                 f"{s['f1_correct']:.2f}"]])
 
     L += ["## Incomplete movements", "", "Recordings where the patient is told that the movement was incomplete or one side was cut short, "
           "by what the physicians said. A side cut short is a note next to the verdict.", ""]

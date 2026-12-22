@@ -279,6 +279,9 @@ def rules_report() -> str:
         a = ((d["y_pred"] == 1) == (d["eval_A"] == "Correct")).mean()
         L += ["", f"On the {len(d)} recordings the physicians disagree on (consensus rule, not used for training) "
                   f"the present system sides with physician A in {a:.0%} and with physician B in {1 - a:.0%}."]
+    for rule in POLICIES:
+        part = metrics_table(R, ["selected+extra", "selected"], rule)
+        L += ["", part[0].replace("F1", f"F1: rule {rule} ({RULE_NAMES[rule]})")] + part[1:]
     return "\n".join(L) + "\n"
 
 

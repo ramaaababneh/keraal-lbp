@@ -3,14 +3,16 @@ Step 6 - Baseline models for correct vs incorrect, leave-one-patient-out.
 
 Usage:
     python src/train_baselines.py
+    python src/train_baselines.py --report   only rewrite results and summary from the saved predictions
 
 Reads skeletons_fixed.npz (Step 5) and results/features.csv (features.py). The feature models
 run twice: on simple statistics of the whole recording ("whole") and on the features measured
 per execution ("execution"). Writes into the results folder:
 
-  baseline_results.csv         one row per model x features x exercise: balanced accuracy
-                               (+95% bootstrap CI), macro-F1, ROC-AUC; plus the
-                               macro average over exercises
+  baseline_results.csv         one row per model x features x exercise: the scores of
+                               evaluate.scores() (balanced accuracy, precision, recall, F1,
+                               macro-F1, ROC-AUC, counts) + 95% bootstrap CI of balanced
+                               accuracy; plus the macro average over exercises
   baseline_predictions.csv     every test prediction (for later error analysis)
   feature_importance.csv       which execution features the random forest relies on
   baseline_summary.txt         the same results as readable tables
@@ -21,6 +23,7 @@ Protocol (fixed for the whole project):
   - one model per exercise
   - predictions from the 6 folds are pooled, then scored per exercise
 """
+import sys
 from itertools import product
 from pathlib import Path
 
@@ -28,7 +31,7 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import balanced_accuracy_score, f1_score, roc_auc_score
+from sklearn.metrics import balanced_accuracy_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -115,13 +118,11 @@ def dtw_scores(S_train, y_train, S_test):
 
 # ------------------------------------------------------------------ evaluation
 def metrics(y, score, pred, n_boot=1000):
+    from evaluate import scores  # the one scoring function of the project (evaluate imports this file)
     out = {"n": len(y), "n_correct": int((y == 1).sum()), "n_incorrect": int((y == 0).sum())}
     if len(y) == 0:
         return out
-    out["bal_acc"] = balanced_accuracy_score(y, pred)
-    out["f1_macro"] = f1_score(y, pred, average="macro", zero_division=0)
-    two = len(np.unique(y)) == 2
-    out["auc"] = roc_auc_score(y, score) if two else np.nan
+    out |= scores(y, score, pred)
     rng = np.random.default_rng(SEED)
     boots = []
     for _ in range(n_boot):
@@ -192,36 +193,43 @@ def main(proc: Path, out: Path) -> None:
 
     P = pd.DataFrame(preds)
     P.to_csv(out / "baseline_predictions.csv", index=False)
+    imp = pd.concat(importances, axis=1)
+    fi = pd.DataFrame({ex: imp[[c for c in imp.columns if c.startswith(ex)]].mean(axis=1) for ex in EXERCISES})
+    fi.to_csv(out / "feature_importance.csv")
+    write_results(P, fi, out, len(folds))
 
+
+def write_results(P: pd.DataFrame, fi: pd.DataFrame, out: Path, n_folds: int) -> None:
+    from evaluate import COUNTS, RATES
     rows = []
     for (model, feats), g in P.groupby(["model", "features"]):
         per_ex = [{"model": model, "features": feats, "exercise": ex,
                    **metrics(gg["y_true"].values, gg["score"].values, gg["y_pred"].values)}
                   for ex, gg in g.groupby("exercise")]
-        macro = {c: np.mean([r[c] for r in per_ex]) for c in ("bal_acc", "f1_macro", "auc")}
+        macro = {c: np.mean([r[c] for r in per_ex]) for c in RATES}
+        macro |= {c: sum(r[c] for r in per_ex) for c in COUNTS}
         rows += per_ex + [{"model": model, "features": feats, "exercise": "MACRO", "n": len(g),
                            "n_correct": int((g["y_true"] == 1).sum()),
                            "n_incorrect": int((g["y_true"] == 0).sum()), **macro}]
     R = pd.DataFrame(rows)
     R.to_csv(out / "baseline_results.csv", index=False)
 
-    imp = pd.concat(importances, axis=1)
-    fi = pd.DataFrame({ex: imp[[c for c in imp.columns if c.startswith(ex)]].mean(axis=1) for ex in EXERCISES})
-    fi.to_csv(out / "feature_importance.csv")
-
     # ------------------------------------------------ readable summary
     L = ["Patients only (G1A), leave-one-patient-out: each fold trains on the other 5 patients.",
-         f"Label policy: {LABEL_POLICY}. Predictions pooled over the {len(folds)} folds, scored per exercise.",
+         f"Label policy: {LABEL_POLICY}. Predictions pooled over the {n_folds} folds, scored per exercise.",
          "bal_acc = balanced accuracy (0.5 = chance). CI = 95% bootstrap over recordings",
          "(too narrow: recordings of one patient are correlated; patient-level CI comes in Phase 3).",
-         "MACRO = plain mean of the three exercises.", "", "=== 1. All models ==="]
+         "MACRO = plain mean of the three exercises.",
+         "P / R / F1 = precision, recall and F1 with incorrect as positive (catching incorrect exercises).",
+         "", "=== 1. All models ==="]
     for ex in EXERCISES + ["MACRO"]:
         tt = R[R["exercise"] == ex]
         n = tt.iloc[0]
         L.append(f"-- {ex}  (n={n.n}: {n.n_correct} correct / {n.n_incorrect} incorrect)")
         for r in tt.sort_values(["model", "features"]).itertuples():
             ci = "" if pd.isna(r.bal_acc_ci_low) else f" [{r.bal_acc_ci_low:.2f}-{r.bal_acc_ci_high:.2f}]"
-            L.append(f"   {r.model:14} {r.features:10} {r.bal_acc:.2f}{ci}  F1 {r.f1_macro:.2f}  AUC {r.auc:.2f}")
+            L.append(f"   {r.model:14} {r.features:10} {r.bal_acc:.2f}{ci}  F1 {r.f1_macro:.2f}  AUC {r.auc:.2f}"
+                     f"  P {r.precision_incorrect:.2f}  R {r.recall_incorrect:.2f}  F1(incorrect) {r.f1_incorrect:.2f}")
     L += ["", "=== 2. Top 8 features per exercise (random forest) ==="]
     for ex in fi.columns:
         top = fi[ex].dropna().sort_values(ascending=False).head(8)
@@ -232,4 +240,9 @@ def main(proc: Path, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(PROCESSED, RESULTS)
+    if "--report" in sys.argv:
+        write_results(pd.read_csv(RESULTS / "baseline_predictions.csv"),
+                      pd.read_csv(RESULTS / "feature_importance.csv", index_col=0), RESULTS,
+                      pd.read_csv(RESULTS / "baseline_predictions.csv")["fold"].nunique())
+    else:
+        main(PROCESSED, RESULTS)
