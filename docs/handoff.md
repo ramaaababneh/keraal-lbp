@@ -21,6 +21,7 @@ Last updated: 2026-12-22. Update this file at the end of every working session.
   `results/extra_rules.md`; rerun `src/extra_data.py --policy strict`, `--policy A` (about 1 h each),
   then `--rules-report`. Self-check passed afterwards. Since 2026-12-21 the owner has also been going through
   the project step by step in Arabic (steps 1-4 explained so far; nothing changed by that).
+- 2026-12-22, asked by the owner for the supervisor: precision, recall and F1 of every model in `results/model_metrics.md` (`src/model_metrics.py`; reads saved predictions, trains nothing, checks that balanced accuracy and F1 macro repeat the saved files). System in use: precision 0.80, recall 0.85, F1 0.81.
 - The owner decided not to contact the Keraal team. **Next for the owner: test a real webcam** (README, "Using a
   webcam"). Options listed on 2026-12-18 and not started: volunteers acting out errors like group3, KIMORE,
   lighter pose model, report update.
