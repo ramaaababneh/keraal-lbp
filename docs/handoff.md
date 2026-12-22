@@ -75,6 +75,11 @@ new phases 9-12 in `docs/work_plan.md` and the split in `CLAUDE.md`.
 
 For the owner: test a video of their own and a real webcam; add an author name to the report if wanted.
 
+Waiting on the supervisor (2026-12-22): the owner will ask her about KIMORE (public Kinect + RGB data, 78 people,
+5 low back pain exercises; trunk side tilt is like ELK, trunk rotation like RTK, arm lifting only partly like CTK;
+standing; clinician scores, not correct/incorrect, so a cut-off must be agreed). If she agrees: training only,
+like group3, inner loop decides; audit the data first. Do not download it before the owner says so.
+
 Ideas discussed but **not requested**. Do not start them without a clear request:
 
 | idea | what was said |
