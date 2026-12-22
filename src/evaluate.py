@@ -257,6 +257,76 @@ def metrics_table(R: pd.DataFrame, models: list, policy: str = LABEL_POLICY) -> 
                       "incorrect caught", "correct called incorrect"], rows)
 
 
+# ---- Readable reports: the same layout and words in extra_summary.md, evaluation_summary.md, cnn_summary.md ----
+MODEL_NAMES = {"clinical_rule": "Clinical rule", "clinical_logreg": "Clinical logistic regression",
+               "logreg": "Logistic regression", "svm": "SVM", "random_forest": "Random forest",
+               "boosting": "Gradient boosting", "dtw_1nn": "DTW nearest neighbour",
+               "majority": "Majority (always gives the most common answer)"}
+MODEL_TEXT = {
+    "clinical_rule": "One measurement and one limit, e.g. \"wrists lower than X = incorrect\".",
+    "clinical_logreg": "Weighs together the few measurements a physician would look at (8-12).",
+    "logreg": "Weighs together all measurements (44-50).",
+    "svm": "Draws the widest possible border between correct and incorrect, using all measurements.",
+    "random_forest": "300 decision trees that vote, using all measurements.",
+    "boosting": "Many small decision trees, each one fixing the mistakes of the ones before.",
+    "dtw_1nn": "Compares the movement curve with every training recording and copies the label of the most "
+               "similar one.",
+    "majority": "A reference: no learning at all, so anything useful must beat it.",
+}
+SCORE_HEAD = ["balanced accuracy", "precision", "recall", "F1"]
+
+
+def score_words() -> list[str]:
+    return ["## The four scores", ""] + table(["score", "question it answers"], [
+        ["recall", "Of all incorrect exercises, how many did the system find?"],
+        ["precision", "When the system said \"incorrect\", how often was that true?"],
+        ["F1", "Recall and precision together in one number."],
+        ["balanced accuracy", "Average of \"incorrect ones found\" and \"correct ones passed\". The main score, "
+                              "because there are far more of one kind in some exercises. 0.50 = guessing."]])
+
+
+def four(r) -> list[str]:
+    return [f"{r.bal_acc:.2f}", f"{r.precision_incorrect:.2f}", f"{r.recall_incorrect:.2f}", f"{r.f1_incorrect:.2f}"]
+
+
+def in_short(r, what: str) -> list[str]:
+    return [f"- {what} finds **{r.recall_incorrect:.0%}** of the incorrect exercises (recall {r.recall_incorrect:.2f}).",
+            f"- When it says \"incorrect\", it is right **{r.precision_incorrect:.0%}** of the time "
+            f"(precision {r.precision_incorrect:.2f}).",
+            f"- Balanced accuracy **{r.bal_acc:.2f}** (0.50 = guessing, 1.00 = perfect). With only 6 patients the "
+            f"true value could be anywhere from {r.ci_low:.2f} to {r.ci_high:.2f}.", "",
+            "All numbers are averages of the three exercises (CTK, ELK, RTK).", ""]
+
+
+def exercise_table(get, model: str) -> list[str]:
+    """One model, exercise by exercise, with the counts behind the scores. get(model, exercise) -> row."""
+    rows = []
+    for ex in EXERCISES:
+        r = get(model, ex)
+        rows.append([ex, f"{r.n:.0f}", f"{r.caught:.0f} of {r.n_incorrect:.0f}",
+                     f"{r.false_alarms:.0f} of {r.n_correct:.0f}"] + four(r))
+    total = sum(get(model, ex).n for ex in EXERCISES)
+    return table(["exercise", "recordings", "incorrect found", "correct wrongly called incorrect"] + SCORE_HEAD,
+                 rows + [["**Average**", f"{total:.0f}", "", ""] + four(get(model, "MACRO"))])
+
+
+def detail_tables(get, rows: list) -> list[str]:
+    """For each exercise, every model in rows [(model, shown name)]."""
+    L = ["## Every model, exercise by exercise", ""]
+    for ex in EXERCISES:
+        r0 = get(rows[0][0], ex)
+        L += [f"### {ex} ({r0.n:.0f} recordings, {r0.n_incorrect:.0f} incorrect)", ""]
+        L += table(["model"] + SCORE_HEAD + ["incorrect found", "false alarms"],
+                   [[name] + four(get(m, ex)) + [f"{get(m, ex).caught:.0f} of {get(m, ex).n_incorrect:.0f}",
+                                                 f"{get(m, ex).false_alarms:.0f} of {get(m, ex).n_correct:.0f}"]
+                    for m, name in rows])
+    return L
+
+
+def getter(R: pd.DataFrame):
+    return lambda m, ex="MACRO": R[(R["model"] == m) & (R["exercise"] == ex)].iloc[0]
+
+
 def same_patient_pairs(g: pd.DataFrame, n_shuffles: int = 2000) -> dict:
     """Of all pairs of one correct and one incorrect recording of the SAME patient, the share in which the
     correct one scores higher (0.5 = guessing). p: how often shuffling the labels inside each patient does
@@ -396,30 +466,50 @@ def table(head: list, rows: list) -> list[str]:
 
 
 def report(P: pd.DataFrame, R: pd.DataFrame, T: pd.DataFrame) -> str:
+    """evaluation_summary.md, written for readers outside the project. Every number comes from scores() via
+    summarise(); this function only lays them out."""
     main = R[R["policy"] == LABEL_POLICY]
-    order = ["majority", "clinical_rule", "clinical_logreg", "logreg", "svm", "random_forest", "boosting",
-             "dtw_1nn", "selected"]
-    L = ["# Correct or incorrect: model comparison on unseen patients", "",
-         f"Main label rule: {LABEL_POLICY} ({POLICY_NAMES[LABEL_POLICY]}). Leave-one-patient-out, 6 patients. "
-         "Balanced accuracy: 0.50 is guessing, 1.00 is perfect. Brackets: 95% interval from drawing patients "
-         "with replacement; with 6 patients it is rough.", "",
-         f"**Final model: `{FINAL_MODEL}`.** With `selected`, the model type is chosen automatically inside the "
-         "training patients, per exercise, and the saved model is made the same way. Quote this row. Single models "
-         "can score higher, but choosing one for that reason would be choosing on the test patients.", "",
-         "## Balanced accuracy per exercise", ""]
-    cell = lambda r: f"{r.bal_acc:.2f} [{r.ci_low:.2f}-{r.ci_high:.2f}]"  # noqa: E731
-    get = lambda R, m, ex: next(R[(R["model"] == m) & (R["exercise"] == ex)].itertuples())  # noqa: E731
-    n = {ex: get(main, "majority", ex) for ex in EXERCISES}
-    L += table(["model"] + [f"{ex} ({n[ex].n_correct:.0f} correct, {n[ex].n_incorrect:.0f} incorrect)"
-                            for ex in EXERCISES] + ["macro average"],
-               [[m] + [cell(get(main, m, ex)) for ex in EXERCISES + ["MACRO"]] for m in order])
-    L += ["## AUC and macro-F1", ""]
-    L += table(["model"] + [f"{ex} {s}" for ex in EXERCISES + ["macro"] for s in ("AUC", "F1")],
-               [[m] + [f"{getattr(get(main, m, ex), s):.2f}" for ex in EXERCISES + ["MACRO"]
-                       for s in ("auc", "f1_macro")] for m in order])
-    L += [f"## Accuracy per test patient ({FINAL_MODEL})", "",
-          "Correct / incorrect recordings in brackets. Most patients have only one kind per exercise, so a "
-          "model can score well or badly on a whole patient at once.", ""]
+    get = getter(main)
+    singles = ["clinical_rule", "clinical_logreg", "logreg", "svm", "random_forest", "boosting", "dtw_1nn"]
+    me = get("selected")
+    L = ["# Results with patients only (earlier version of the system)", "",
+         "## In short", "",
+         "Here every model learns from the patients only: each of the 6 patients is tested in turn, by a model "
+         "trained on the other 5. The **earlier version of the system** picks, for each exercise, the model that "
+         "works best on the training patients.", ""]
+    L += in_short(me, "The earlier version")
+    L += ["The **system now in use** also learns from healthy people and reaches a higher score: see "
+          "`results/extra_summary.md`.", ""]
+    L += score_words()
+    L += ["## Table 1: the earlier version, exercise by exercise", ""]
+    L += exercise_table(get, "selected")
+    L += ["## Table 2: every model (average of the three exercises)", ""]
+    L += table(["model"] + SCORE_HEAD,
+               [["**Earlier version of the system** (picks among the models below)"] + four(me)] +
+               [[MODEL_NAMES[m]] + four(get(m)) for m in singles + ["majority"]])
+    L += ["## The models in one sentence", ""]
+    L += table(["model", "what it does"],
+               [["**Earlier version of the system**", "For each exercise, picks the model below that works best "
+                                                      "on the training patients."]] +
+               [[MODEL_NAMES[m], MODEL_TEXT[m]] for m in singles + ["majority"]])
+
+    L += ["---", "", "# Details (for questions)", "",
+          "## Why not take the model with the highest score?", "",
+          "Some single models score higher than the earlier version (Table 2). But the test patients must not "
+          "decide which model is used: that would make the result look better than it really is. The system "
+          "chooses using the training patients only.", ""]
+    L += detail_tables(get, [("selected", "**Earlier version of the system**")] +
+                       [(m, MODEL_NAMES[m]) for m in singles + ["majority"]])
+    L += ["## AUC and F1 macro (average of the three exercises)", "",
+          "AUC: how well the model's score ranks incorrect above correct, whatever the threshold (0.50 = guessing). "
+          "F1 macro: the mean of the F1 for incorrect and the F1 for correct.", ""]
+    L += table(["model", "AUC", "F1 macro"],
+               [[MODEL_NAMES.get(m, "Earlier version of the system"), f"{get(m).auc:.2f}", f"{get(m).f1_macro:.2f}"]
+                for m in ["selected"] + singles + ["majority"]])
+
+    L += ["## Each patient (earlier version)", "",
+          "Share of the patient's recordings judged right; in brackets how many were correct / incorrect. Most "
+          "patients have only one kind per exercise, so a whole patient can go right or wrong at once.", ""]
     t = T[(T["policy"] == LABEL_POLICY) & (T["model"] == FINAL_MODEL)]
     rows = []
     for p in sorted(t["subject_key"].unique()):
@@ -429,47 +519,51 @@ def report(P: pd.DataFrame, R: pd.DataFrame, T: pd.DataFrame) -> str:
             row.append(f"{c['accuracy'].iat[0]:.2f} ({c['n_correct'].iat[0]}/{c['n_incorrect'].iat[0]})"
                        if len(c) else "-")
         rows.append(row)
-    ms = [f"{r.fold_acc_mean:.2f} ± {r.fold_acc_sd:.2f}" for r in (get(main, FINAL_MODEL, ex) for ex in EXERCISES)]
+    ms = [f"{r.fold_acc_mean:.2f} ± {r.fold_acc_sd:.2f}" for r in (get(FINAL_MODEL, ex) for ex in EXERCISES)]
     L += table(["patient"] + EXERCISES, rows + [["mean ± SD over patients"] + ms])
 
     q = P[(P["policy"] == LABEL_POLICY) & (P["role"] == "test")]
-    L += [f"## Good against bad from the same patient ({FINAL_MODEL})", "",
-          "The scores above can be high just because patients differ. Here only pairs of one correct and one "
-          "incorrect recording of the same patient count: how often does the correct one score higher? "
-          "0.50 is guessing; p is the chance of doing as well with shuffled labels.", ""]
+    L += ["## Does it see the movement, or only tell patients apart?", "",
+          "A score can be high just because patients differ. Here only pairs of one correct and one incorrect "
+          "recording of the same patient count: how often does the correct one get the higher score? "
+          "0.50 = guessing; p = the chance of doing as well with shuffled labels.", ""]
     rows = []
     for ex in EXERCISES:
         w = same_patient_pairs(q[(q["model"] == FINAL_MODEL) & (q["exercise"] == ex)])
-        rows.append([ex, w["pairs"], w["patients"], f"{w['share']:.2f}", ("below 0.001" if w['p'] < .001 else f"{w['p']:.3f}") if w["pairs"] >= 10 else
-                     "too few pairs"])
+        rows.append([ex, w["pairs"], w["patients"], f"{w['share']:.2f}",
+                     ("below 0.001" if w['p'] < .001 else f"{w['p']:.3f}") if w["pairs"] >= 10 else "too few pairs"])
     L += table(["exercise", "pairs", "patients", "correct one scores higher", "p"], rows)
-    L += ["## Which model and measurement were chosen per fold", ""]
+
+    L += ["## Which model and measurement were picked", "", "Each exercise was tested 6 times (once per patient).", ""]
     a = q[q["model"] == "selected"].drop_duplicates(["exercise", "subject_key"])
     b = q[q["model"] == "clinical_rule"].drop_duplicates(["exercise", "subject_key"])
     rows = []
     for ex in EXERCISES:
-        rows += [[ex, "selected model", ", ".join(f"{k} x{v}" for k, v in
-                                                  a[a["exercise"] == ex]["note"].value_counts().items())],
-                 [ex, "clinical rule uses", ", ".join(f"{k} x{v}" for k, v in
-                                                      b[b["exercise"] == ex]["note"].value_counts().items())]]
-    L += table(["exercise", "", "folds"], rows)
+        rows += [[ex, "model picked", "; ".join(f"{MODEL_NAMES.get(k, k)} x{v}" for k, v in
+                                                a[a["exercise"] == ex]["note"].value_counts().items())],
+                 [ex, "measurement of the clinical rule", "; ".join(f"{k} x{v}" for k, v in
+                                                                    b[b["exercise"] == ex]["note"].value_counts().items())]]
+    L += table(["exercise", "", "times"], rows)
     none = a[a["inner_auc"].isna()]
     if len(none):
-        L += [f"Folds where the inner loop could not be scored (default settings used): "
+        L += [f"Tests where the training patients could not compare the models (default settings used): "
               f"{', '.join(none['exercise'] + ' ' + none['subject_key'])}.", ""]
 
+    cell = lambda r: f"{r.bal_acc:.2f} [{r.ci_low:.2f}-{r.ci_high:.2f}]"  # noqa: E731
     if R["policy"].nunique() > 1:
-        L += ["## Other label rules (balanced accuracy)", ""]
+        L += ["## Other label rules (balanced accuracy, earlier version)", "",
+              "The rule in use is: both physicians agree. The other two only show how much the result depends on it. "
+              "Brackets: 95% range.", ""]
         rows = []
         for pol in POLICIES:
-            r = R[R["policy"] == pol]
-            rows += [[f"{pol} ({POLICY_NAMES[pol]})", f"{get(r, 'majority', 'MACRO').n:.0f}", m]
-                     + [cell(get(r, m, ex)) for ex in EXERCISES + ["MACRO"]] for m in dict.fromkeys((FINAL_MODEL, "selected"))]
-        L += table(["label rule", "recordings", "model"] + EXERCISES + ["macro average"], rows)
+            g = getter(R[R["policy"] == pol])
+            rows.append([f"{pol} ({POLICY_NAMES[pol]})", f"{g('majority').n:.0f}"]
+                        + [cell(g(FINAL_MODEL, ex)) for ex in EXERCISES + ["MACRO"]])
+        L += table(["label rule", "recordings"] + EXERCISES + ["average"], rows)
 
     L += ["## Recordings the physicians disagree on", "",
-          "Not used for training. Share the model calls incorrect, next to the recordings both physicians agree on.",
-          ""]
+          "Not used for training. Share the earlier version calls incorrect, next to the recordings both "
+          "physicians agree on.", ""]
     s = P[(P["policy"] == "consensus") & (P["model"] == FINAL_MODEL)].copy()
     if len(s):
         s["kind"] = np.select([s["role"] == "disputed", s["y_true"] == 1], ["disputed", "both correct"],
@@ -482,9 +576,10 @@ def report(P: pd.DataFrame, R: pd.DataFrame, T: pd.DataFrame) -> str:
         L += table(["exercise", "both say correct", "disputed", "both say incorrect"], rows)
         d = s[s["role"] == "disputed"]
         sayA, sayB = (d["eval_A"] == "Correct").astype(int), (d["eval_B"] == "Correct").astype(int)
-        L += [f"On the {len(d)} disputed recordings the model sides with physician A in "
+        L += [f"On the {len(d)} disputed recordings the earlier version sides with physician A in "
               f"{(d['y_pred'] == sayA).mean():.0%} and with physician B in {(d['y_pred'] == sayB).mean():.0%}.", ""]
-    return "\n".join(L)
+    L += ["Code names: the earlier version is `selected`. Every score comes from `scores()` in `src/evaluate.py`."]
+    return "\n".join(L) + "\n"
 
 
 def main() -> None:
@@ -504,8 +599,7 @@ def main() -> None:
     P.to_csv(RESULTS / "evaluation_predictions.csv", index=False)
     R.round(4).to_csv(RESULTS / "evaluation_results.csv", index=False)
     T.round(4).to_csv(RESULTS / "evaluation_patients.csv", index=False)
-    text = report(P, R, T) + "\n\n" + "\n".join(
-        metrics_table(R, [m for m in P["model"].unique() if m != "selected"] + ["selected"]))
+    text = report(P, R, T)
     (RESULTS / "evaluation_summary.md").write_text(text, encoding="utf-8")
     print(text)
 

@@ -56,7 +56,7 @@ Training data: the 5 other patients only.
 | SVM | 0.53 | 0.55 | 0.53 | 0.53 |
 | Random forest | 0.86 | 0.91 | 0.83 | 0.86 |
 | Gradient boosting | 0.82 | 0.80 | 0.75 | 0.78 |
-| Majority (always gives the most common answer) | 0.46 | 0.28 | 0.34 | 0.30 |
+| Majority (always gives the most common answer) | 0.46 | 0.28 | 0.34 | 0.31 |
 
 ## The models in one sentence
 

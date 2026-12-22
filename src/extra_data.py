@@ -25,7 +25,8 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from config import EXERCISES, EXTRA_GROUPS, LABEL_POLICY, PROCESSED, RESULTS
-from evaluate import (META, POLICIES, ClinicalRule, Sklearn, boosting, forest, logreg, metrics_table, summarise, svm,
+from evaluate import (META, MODEL_NAMES, MODEL_TEXT, POLICIES, ClinicalRule, Sklearn, boosting, forest, logreg,
+                      metrics_table, summarise, svm,
                       table)
 from features import clinical_columns, recording_features
 from preprocess_skeletons import clean, load_blazepose
@@ -215,17 +216,7 @@ def fit(settings, X, y_all, d, train, main, patients):
     return best
 
 
-MODEL_NAMES = {"clinical_rule": "Clinical rule", "clinical_logreg": "Clinical logistic regression",
-               "logreg": "Logistic regression", "svm": "SVM", "random_forest": "Random forest",
-               "boosting": "Gradient boosting"}
-MODEL_TEXT = {
-    "clinical_rule": "One measurement and one limit, e.g. \"wrists lower than X = incorrect\".",
-    "clinical_logreg": "Weighs together the few measurements a physician would look at (8-12).",
-    "logreg": "Weighs together all measurements (44-50).",
-    "svm": "Draws the widest possible border between correct and incorrect, using all measurements.",
-    "random_forest": "300 decision trees that vote, using all measurements.",
-    "boosting": "Many small decision trees, each one fixing the mistakes of the ones before.",
-}
+KINDS = ["clinical_rule", "clinical_logreg", "logreg", "svm", "random_forest", "boosting"]
 
 
 def report(P: pd.DataFrame) -> tuple[str, pd.DataFrame]:
@@ -233,9 +224,9 @@ def report(P: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     summarise(); this function only lays them out."""
     from cnn import difference
     R, T = summarise(P)
-    E = pd.read_csv(RESULTS / "evaluation_results.csv")
-    E = E[E["policy"] == LABEL_POLICY]
-    both = pd.concat([R[R["policy"] == LABEL_POLICY], E[E["model"] == "majority"]], ignore_index=True)
+    E = pd.read_csv(RESULTS / "evaluation_predictions.csv").fillna({"note": ""})
+    E = E[(E["policy"] == LABEL_POLICY) & (E["model"] == "majority")]
+    both = pd.concat([R[R["policy"] == LABEL_POLICY], summarise(E)[0]], ignore_index=True)
     get = lambda m, ex="MACRO": both[(both["model"] == m) & (both["exercise"] == ex)].iloc[0]  # noqa: E731
     f = lambda v: f"{v:.2f}"  # noqa: E731
     four = lambda r: [f(r.bal_acc), f(r.precision_incorrect), f(r.recall_incorrect), f(r.f1_incorrect)]  # noqa: E731
@@ -270,18 +261,18 @@ def report(P: pd.DataFrame) -> tuple[str, pd.DataFrame]:
     L += ["## Table 2: every model, trained on patients and healthy people", "",
           "Training data: the 5 other patients plus healthy people (group3, group2A).", ""]
     L += table(["model"] + head,
-               [[MODEL_NAMES[k]] + four(get(f"{k} extra")) for k in MODEL_NAMES])
+               [[MODEL_NAMES[k]] + four(get(f"{k} extra")) for k in KINDS])
     L += ["## Table 3: every model, trained on patients only", "",
           "Training data: the 5 other patients only.", ""]
     L += table(["model"] + head,
                [["Earlier version of the system (picks among these)"] + four(old)] +
-               [[MODEL_NAMES[k]] + four(get(f"{k} patients")) for k in MODEL_NAMES] +
+               [[MODEL_NAMES[k]] + four(get(f"{k} patients")) for k in KINDS] +
                [["Majority (always gives the most common answer)"] + four(get("majority"))])
     L += ["## The models in one sentence", ""]
     L += table(["model", "what it does"],
                [["**System in use**", "For each exercise, picks the model below that works best on the "
                                       "training patients, and whether healthy people help."]] +
-               [[MODEL_NAMES[k], MODEL_TEXT[k]] for k in MODEL_NAMES])
+               [[MODEL_NAMES[k], MODEL_TEXT[k]] for k in KINDS])
 
     L += ["---", "", "# Details (for questions)", "",
           "## Why not take the model with the highest score?", "",
@@ -295,7 +286,7 @@ def report(P: pd.DataFrame) -> tuple[str, pd.DataFrame]:
           "*(+ healthy)* = trained on patients and healthy people; *(patients)* = patients only.", ""]
     rows = [("selected+extra", "**System in use**"), ("selected", "Earlier version of the system")] + \
            [(f"{k} {d}", f"{MODEL_NAMES[k]} ({'+ healthy' if d == 'extra' else 'patients'})")
-            for k in MODEL_NAMES for d in ("extra", "patients")] + [("majority", "Majority")]
+            for k in KINDS for d in ("extra", "patients")] + [("majority", "Majority")]
     for ex in EXERCISES:
         L += [f"### {ex} ({n[ex].n:.0f} recordings, {n[ex].n_incorrect:.0f} incorrect)", ""]
         L += table(["model"] + head + ["incorrect found", "false alarms"],

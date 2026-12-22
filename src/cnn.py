@@ -39,7 +39,8 @@ from sklearn.metrics import roc_auc_score
 from torch import nn
 
 from config import EXERCISES, LABEL_POLICY, PROCESSED, RESULTS, SEED
-from evaluate import N_BOOT, POLICIES, best_threshold, metrics_table, same_patient_pairs, scores, summarise, table
+from evaluate import (N_BOOT, POLICIES, SCORE_HEAD, best_threshold, detail_tables, exercise_table, four, getter,
+                      in_short, same_patient_pairs, score_words, scores, summarise, table)
 from features import (L_EL, L_HIP, L_SH, L_WR, NOSE, R_EL, R_HIP, R_SH, R_WR, SIGNALS, execution_signals,
                       neutral_pose, split_executions, visible_arm)
 from preprocess_skeletons import clean, load_blazepose, resample
@@ -351,7 +352,27 @@ def difference(P: pd.DataFrame, a: str, b: str) -> tuple[float, float, float]:
     return real[0] - real[1], lo, hi
 
 
+CNN_NAMES = {"cnn": "**CNN** (version picked by the training patients)",
+             "cnn patients": "CNN, patients only",
+             "cnn patients+extra": "CNN, patients + healthy",
+             "cnn pre+patients": "CNN, pre-trained + patients",
+             "cnn pre+patients+extra": "CNN, pre-trained + patients + healthy",
+             "old small cnn": "Old small CNN (first try)",
+             "selected+cnn": "Earlier version or CNN, whichever the training patients prefer",
+             "selected": "Earlier version of the system (patients only)",
+             "majority": "Majority (always gives the most common answer)",
+             "selected+extra": "System in use"}
+CNN_TEXT = [("patients only", "learns from the 5 training patients only"),
+            ("patients + healthy", "also from group3 and group2A (healthy people)"),
+            ("pre-trained", "first learns what the movements look like from group2B (no labels), then from the "
+                            "labelled people"),
+            ("version picked", "the training patients pick one of these four, and the training length, for each "
+                               "exercise")]
+
+
 def report(P, C) -> tuple[str, pd.DataFrame]:
+    """cnn_summary.md, written for readers outside the project. Every number comes from scores() via
+    summarise(); this function only lays them out."""
     E = pd.read_csv(RESULTS / "evaluation_predictions.csv")
     E = E[E["policy"] == LABEL_POLICY]
     P = add_selected(P, E)
@@ -360,45 +381,80 @@ def report(P, C) -> tuple[str, pd.DataFrame]:
     if old.exists():
         Q = pd.concat([Q, pd.read_csv(old).assign(model="old small cnn")], ignore_index=True)
     R, T = summarise(Q)
-    get = lambda m, ex: R[(R["model"] == m) & (R["exercise"] == ex)].iloc[0]  # noqa: E731
+    get = getter(R)
+    show = R
+    X = RESULTS / "extra_predictions.csv"
+    if X.exists():   # shown for comparison only; not part of cnn_results.csv
+        x = pd.read_csv(X).fillna({"note": ""})
+        show = pd.concat([R, summarise(x[x["model"] == "selected+extra"])[0]], ignore_index=True)
+    sget = getter(show)
     n = sum(w.numel() for k, w in Net().named_parameters() if not k.startswith("fill"))
-    L = ["# CNN trained on all Keraal groups, tested on unseen group1A patients", "",
-         f"{n} weights, {len(CHANNELS)} signals, mean of {SEEDS} networks. Balanced accuracy (0.50 = guessing), "
-         "95% interval from drawing patients.", "",
-         "**Quote only `cnn`** (version chosen on the training patients) and `selected`, the current system. "
-         "The other rows show what each part does; choosing one of them for its score would be choosing on "
-         "the test patients.", ""]
-    order = ["majority", "selected", "cnn", "selected+cnn", "old small cnn"] + [f"cnn {v}" for v in VERSIONS]
-    L += table(["model"] + EXERCISES + ["average", "average AUC"],
-               [[m] + [f"{get(m, ex).bal_acc:.2f} [{get(m, ex).ci_low:.2f}-{get(m, ex).ci_high:.2f}]"
-                       for ex in EXERCISES + ["MACRO"]] + [f"{get(m, 'MACRO').auc:.2f}"]
-                for m in order if (R["model"] == m).any()])
-    L += ["Differences in the average (same patients drawn for both):", ""]
+    me, base = get("cnn"), get("selected")
+    L = ["# Results of the CNN (deep learning)", "",
+         "## In short", "",
+         f"The CNN is a deep-learning network that reads the movement curves of the skeleton directly ({len(CHANNELS)} "
+         f"curves, {n} weights, the average of {SEEDS} networks), instead of measurements chosen by us. Each of the "
+         "6 patients was tested by networks that had never seen that patient.", ""]
+    L += in_short(me, "The CNN")
+    sys_txt = (f" The system now in use reaches {sget('selected+extra').bal_acc:.2f} (`results/extra_summary.md`)."
+               if X.exists() else "")
+    L += [f"**Not adopted:** the earlier version of the system reached {base.bal_acc:.2f} on the same test.{sys_txt} "
+          "With only 6 patients a deep network has too little to learn from.", ""]
+    L += score_words()
+    L += ["## Table 1: the CNN, exercise by exercise", ""]
+    L += exercise_table(get, "cnn")
+    order = ["cnn"] + [f"cnn {v}" for v in VERSIONS] + ["old small cnn"]
+    L += ["## Table 2: every CNN version (average of the three exercises)", ""]
+    L += table(["model"] + SCORE_HEAD, [[CNN_NAMES[m]] + four(get(m)) for m in order if (R["model"] == m).any()])
+    L += ["## Table 3: compared with the other systems", ""]
+    others = (["selected+extra"] if X.exists() else []) + ["cnn", "selected", "selected+cnn", "majority"]
+    L += table(["model"] + SCORE_HEAD, [[CNN_NAMES[m]] + four(sget(m)) for m in others])
+    L += ["## The CNN versions in one sentence", ""]
+    L += table(["version", "what it means"], [[a, b] for a, b in CNN_TEXT])
+
+    L += ["---", "", "# Details (for questions)", "",
+          "## Why not take the version with the highest score?", "",
+          "Some versions score higher than the picked one (Table 2). But the test patients must not decide which "
+          "version is used: that would make the result look better than it really is.", "",
+          "## Differences in balanced accuracy", "",
+          "The same patients drawn for both; 95% range in brackets. A range that contains 0 means no proven difference.", ""]
+    rows = []
     for a, b in (("cnn", "selected"), ("selected+cnn", "selected"), ("cnn patients+extra", "cnn patients"),
                  ("cnn pre+patients", "cnn patients")):
-        x, lo, hi = difference(Q, a, b)
-        L.append(f"- {a} minus {b}: {x:+.2f} [{lo:+.2f} to {hi:+.2f}]")
-    L += ["", "## What the training patients chose", ""]
+        x_, lo, hi = difference(Q, a, b)
+        rows.append([CNN_NAMES[a].replace("**", ""), CNN_NAMES[b], f"{x_:+.2f} [{lo:+.2f} to {hi:+.2f}]"])
+    L += table(["", "minus", "difference"], rows)
+    L += ["## What the training patients picked", "", "Each exercise was tested 6 times (once per patient).", ""]
     c = C[C["model"] == "cnn"]
     s = P[P["model"] == "selected+cnn"].drop_duplicates(["exercise", "subject_key"])
-    L += table(["exercise", "version", "steps", "CNN preferred to the current system"],
-               [[ex, ", ".join(f"{k} x{v}" for k, v in g["version"].value_counts().items()),
-                 ", ".join(f"{k} x{v}" for k, v in g["steps"].value_counts().items()),
+    L += table(["exercise", "CNN version (times)", "training length in steps (times)", "CNN preferred to the earlier version"],
+               [[ex, "; ".join(f"{k} x{v}" for k, v in g["version"].value_counts().items()),
+                 "; ".join(f"{k} x{v}" for k, v in g["steps"].value_counts().items()),
                  f"{(s[s['exercise'] == ex]['note'] == 'cnn').sum()} of {len(g)} patients"]
                 for ex, g in c.groupby("exercise")])
-    L += ["## Accuracy per test patient (cnn / selected)", ""]
+    L += detail_tables(get, [(m, CNN_NAMES[m]) for m in ["cnn", "selected"] + order[1:] + ["selected+cnn", "majority"]
+                             if (R["model"] == m).any()])
+    L += ["## Each patient", "", "Share of the patient's recordings judged right: CNN / earlier version.", ""]
     acc = T.set_index(["model", "exercise", "subject_key"])["accuracy"]
     L += table(["patient"] + EXERCISES, [[p] + [f"{acc['cnn', ex, p]:.2f} / {acc['selected', ex, p]:.2f}"
                                                 for ex in EXERCISES] for p in sorted(c["subject_key"].unique())])
-    L += ["## Good against bad from the same patient", ""]
+    L += ["## Does it see the movement, or only tell patients apart?", "",
+          "Only pairs of one correct and one incorrect recording of the same patient: how often does the correct "
+          "one get the higher score? 0.50 = guessing.", ""]
     rows = []
     for m in ("cnn", "selected"):
         for ex in EXERCISES:
             w = same_patient_pairs(Q[(Q["model"] == m) & (Q["exercise"] == ex) & (Q["role"] == "test")])
-            rows.append([m, ex, w["pairs"], f"{w['share']:.2f}"])
+            rows.append([CNN_NAMES[m].replace("**", ""), ex, w["pairs"], f"{w['share']:.2f}"])
     L += table(["model", "exercise", "pairs", "correct one scores higher"], rows)
-    L += metrics_table(R, [m for m in order if (R["model"] == m).any()])
-    return "\n".join(L), R
+    L += ["## AUC (average of the three exercises)", "",
+          "How well the score ranks incorrect above correct, whatever the threshold (0.50 = guessing).", ""]
+    L += table(["model", "AUC", "F1 macro"], [[CNN_NAMES[m].replace("**", ""), f"{get(m).auc:.2f}", f"{get(m).f1_macro:.2f}"]
+                                              for m in ["cnn", "selected"] + order[1:] + ["selected+cnn", "majority"]
+                                              if (R["model"] == m).any()])
+    L += ["Code names: `cnn`, `selected` (earlier version), `selected+cnn`, `cnn <version>`. Every score comes "
+          "from `scores()` in `src/evaluate.py`."]
+    return "\n".join(L) + "\n", R
 
 
 def main() -> None:
