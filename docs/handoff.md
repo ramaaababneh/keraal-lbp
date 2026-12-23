@@ -93,6 +93,15 @@ Ideas discussed but **not requested**. Do not start them without a clear request
 
 Already tried and dropped: see "Tried and dropped" in `CLAUDE.md`. Do not repeat these.
 
+## GitHub (since 2026-12-23)
+
+The repository is on GitHub, private: `https://github.com/ramaaababneh/keraal-lbp` (remote `origin`, branch
+`main`). It holds only what git tracks; `.gitignore` keeps out the raw data, skeletons, videos, `archive/` and
+the owner's webcam tests (`results/camera_tests/`). The owner gives people access under
+Settings → Collaborators. The owner pushes from their own terminal with
+`git -c credential.helper=manager push` (Claude Code's auto mode blocks the push). The commit history shows the
+authors' email addresses to everyone with access.
+
 ## Moving to another computer
 
 **Copy the whole project folder.** A git clone is not enough: git leaves out the skeletons, the cleaned data,
